@@ -29,7 +29,7 @@
 <h2>Correct blending</h2>
 <p>Blending two baked animations moves vertices in straight lines, so arms shrink. The worst case I measured was 39 cm. Nearby characters blend joint rotations on the GPU instead, which reduces it to 1.3 cm.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-fade-linear.jpg" alt="Blending baked matrices" loading="lazy" /><span>Blending baked matrices</span></div><div><img src="assets/rendering/gpu-fade-joint.jpg" alt="Blending joints on the GPU" loading="lazy" /><span>Blending joints on the GPU</span></div></div></figure><div class="table-wrapper"><table><thead><tr><th>Crowd size</th><th>Drawn</th><th>GPU</th><th>Whole frame</th><th>CPU script</th></tr></thead><tbody><tr><td>1,000</td><td>547</td><td>1.41 ms</td><td>1.52 ms</td><td>0.044 ms</td></tr><tr><td>10,000</td><td>2,940</td><td>2.21 ms</td><td>2.37 ms</td><td>0.048 ms</td></tr><tr><td>160,000</td><td>35,523</td><td>12.74 ms</td><td>12.86 ms</td><td>0.111 ms</td></tr></tbody></table></div>
 <p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work. All timings: RTX 5080 Laptop, 1920 × 1080.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="shadow-system.html" class="button">Next: Cascaded and Per-Character Shadows in Two Engines</a></li></ul>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="skyward.html" class="button">Next: Skyward</a></li></ul>
 				</div>
 			</section>
 		</div>

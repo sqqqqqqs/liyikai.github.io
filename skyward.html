@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Skyward: Procedural Sky, Clouds and Weather - Yikai Li</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/project.css" />
+	</head>
+	<body>
+		<header id="header">
+			<a href="index.html" class="title">Yikai Li</a>
+			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
+		</header>
+		<div id="wrapper">
+			<section class="wrapper style1 project">
+				<div class="inner">
+<h1>Skyward: Procedural Sky, Clouds and Weather</h1>
+<p>Unity 6 / URP, compute shaders, HLSL. Solo final project for CIS 5660 Procedural Computer Graphics</p>
+<figure><video controls preload="none" playsinline poster="assets/rendering/sky-poster.jpg"><source src="videos/skyward.mp4" type="video/mp4" /></video><figcaption>Sunset, day-night cycle, weather, toon mode and each optimisation switched off in turn</figcaption></figure>
+<h2>Highlights</h2>
+<ul><li>A complete sky system: <b>atmosphere, volumetric clouds, weather and a day-night cycle</b>.</li><li>Reduced the sky pass from <b>27.7 to 0.12 ms</b> at the second milestone. I then spent part of the saved time on more detailed clouds.</li><li>One cloud field with <b>two looks</b>: physically based and toon.</li></ul>
+<h2>Atmosphere from lookup textures</h2>
+<p>The sky follows Hillaire 2020: Rayleigh, Mie and ozone scattering are precomputed into small transmittance, multiple-scattering and sky-view textures. The same data colours the sun light and the ambient light, so the ground always matches the sky. A moon, stars and automatic exposure complete the cycle.</p><figure><div class="pics"><div><img src="assets/rendering/sky-day.jpg" alt="Day" loading="lazy" /><span>Day</span></div><div><img src="assets/rendering/sky-sunset.jpg" alt="Sunset" loading="lazy" /><span>Sunset</span></div><div><img src="assets/rendering/sky-night.jpg" alt="Night" loading="lazy" /><span>Night</span></div></div></figure>
+<h2>Volumetric clouds and weather</h2>
+<p>A weather map, distorted by curl noise, decides where clouds are and what type they are. The shader then ray marches a cloud layer shaped by baked Perlin-Worley noise, with Beer-Lambert extinction, a dual-lobe phase function and a multiple-scattering approximation. Five presets blend into each other, including a storm with rain shafts and lightning.</p><figure><div class="pics"><div><img src="assets/rendering/sky-cloudy.jpg" alt="Cloudy" loading="lazy" /><span>Cloudy</span></div><div><img src="assets/rendering/sky-overcast.jpg" alt="Overcast" loading="lazy" /><span>Overcast</span></div></div></figure><figure><div class="pics"><div><img src="assets/rendering/sky-storm.jpg" alt="Storm" loading="lazy" /><span>Storm</span></div><div><img src="assets/rendering/sky-thunderhead.jpg" alt="Thunderhead" loading="lazy" /><span>Thunderhead</span></div></div></figure>
+<h2>Two looks from one density field</h2>
+<figure><div class="pics"><div><img src="assets/rendering/sky-pbr.jpg" alt="Physically based" loading="lazy" /><span>Physically based</span></div><div><img src="assets/rendering/sky-toon.jpg" alt="Toon" loading="lazy" /><span>Toon</span></div></div></figure>
+<h2>Finding the real bottleneck</h2>
+<p>I expected the 3D noise to be the main cost. I built my own timing panel and found that the small 2D weather map was also expensive, because it was recomputed hundreds of times per pixel. Baking it once per frame cut the time from 8.89 to 0.89 ms.</p><div class="table-wrapper"><table><thead><tr><th>Sky pass, heavy cloud cover, 1080p</th><th>GPU time</th></tr></thead><tbody><tr><td>Everything per pixel</td><td>27.72 ms</td></tr><tr><td>+ baked 3D noise</td><td>8.89 ms</td></tr><tr><td>+ weather map baked once per frame</td><td>0.89 ms</td></tr><tr><td>+ atmosphere lookup textures</td><td>0.59 ms</td></tr><tr><td>+ half-resolution clouds</td><td>0.12 ms</td></tr></tbody></table></div><figure><div class="pics"><div><img src="assets/rendering/sky-debug.jpg" alt="Timing panel, atmosphere textures and weather map" loading="lazy" /><span>Timing panel, atmosphere textures and weather map</span></div></div></figure>
+<h2>Improving it after feedback</h2>
+<p>In the class critique, people said the cloud tops looked too smooth. The noise texture stored three octaves of Worley noise, but my shader used only one. I added the others, and made the billows shadow each other.</p><p>The extra detail has a cost: about 0.75 ms for the cloud pass on a cloudy day and 1.7 ms in a storm, measured in the editor at 1566 × 880. This is still within the 3 ms budget.</p><figure><div class="pics"><div><img src="assets/rendering/sky-tops.jpg" alt="Before (left) and after (right)" loading="lazy" /><span>Before (left) and after (right)</span></div></div></figure>
+<h2>Limits</h2>
+<p>Thin, distant clouds still flicker a little when the camera moves. Temporal accumulation is the next step. Clouds do not cast shadows on the terrain yet.</p>
+<p class="credit">Based on published work by Hillaire (2016, 2020), Schneider and Vos (2015), Wrenninge et al. (2013) and Bridson et al. (2007). Full references are in the <a href="https://github.com/sqqqqqqs/5660-final-project">repository</a>. A <a href="https://github.com/sqqqqqqs/5660-final-project/releases">Windows build</a> of the original submission is also available.</p>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="shadow-system.html" class="button">Next: Shadow System</a></li></ul>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>
