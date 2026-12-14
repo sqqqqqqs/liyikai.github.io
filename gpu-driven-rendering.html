@@ -1,37 +1,84 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>GPU-Driven Rendering: Million-Instance Culling and Crowds - Yikai Li</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/project.css" />
-	</head>
-	<body>
-		<header id="header">
-			<a href="index.html" class="title">Yikai Li</a>
-			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
-		</header>
-		<div id="wrapper">
-			<section class="wrapper style1 project">
-				<div class="inner">
-<h1>GPU-Driven Rendering: Million-Instance Culling and Crowds</h1>
-<p>Unity 6 / URP 17, RenderGraph, compute shaders, D3D12</p>
-<div class="pics videos"><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-ruins.jpg"><source src="videos/gpu-culling.mp4" type="video/mp4" /></video><figcaption>Two-phase Hi-Z culling of 1.05 million grass clumps</figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-run.jpg"><source src="videos/gpu-crowd.mp4" type="video/mp4" /></video><figcaption>Animated crowd of 10,000 characters</figcaption></figure></div>
-<h2>Highlights</h2>
-<ul><li>Culls <b>1.05 million grass clumps and 20,000 rocks</b> on the GPU. In the occluded view only 18,400 instances are drawn, and the GPU frame drops from <b>3.47 to 0.42 ms</b>.</li><li>Animates <b>10,000 characters in a 2.4 ms frame</b> at 1080p, with about 0.05 ms of CPU script time.</li><li>Results are checked against a reference: culling pixel by pixel, skinning vertex by vertex.</li></ul>
-<h2>Two-phase occlusion culling</h2>
-<p>Instance data stays on the GPU. A compute shader does frustum and Hi-Z tests, and indirect draws use the result without any CPU readback.</p><p>Testing only against last frame's depth makes objects pop: in my moving-camera test, 33 of 60 frames had errors. The second phase rebuilds Hi-Z and tests the rejected objects again, and all 60 frames matched the reference.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-top-frustum.jpg" alt="Frustum culling only" loading="lazy" /><span>Frustum culling only</span></div><div><img src="assets/rendering/gpu-top-hiz.jpg" alt="Two-phase Hi-Z" loading="lazy" /><span>Two-phase Hi-Z</span></div><div><img src="assets/rendering/gpu-hiz.jpg" alt="One level of the Hi-Z pyramid" loading="lazy" /><span>One level of the Hi-Z pyramid</span></div></div><figcaption>Top view. Green is drawn. Red is inside the frustum but hidden by walls, so it is skipped.</figcaption></figure>
-<h2>Performance</h2>
-<div class="table-wrapper"><table><thead><tr><th>GPU frame time</th><th>Wide view</th><th>Meadow</th><th>Ruins</th></tr></thead><tbody><tr><td>Draw everything</td><td>3.53 ms</td><td>3.48 ms</td><td>3.47 ms</td></tr><tr><td>GPU frustum</td><td>2.18 ms</td><td>1.61 ms</td><td>1.60 ms</td></tr><tr><td>Two-phase Hi-Z</td><td>1.46 ms</td><td>0.83 ms</td><td>0.42 ms</td></tr></tbody></table></div><p>In the ruins view the main thread takes 0.92 ms, compared with 5.83 ms for a multithreaded Burst version. With only 65,000 clumps the pyramid costs more than it saves, so this is not worth using everywhere.</p>
-<h2>Three ways to animate a crowd</h2>
-<p>I implemented vertex animation textures (VAT), bone textures and compute skinning on the same character, then combined them by distance: compute skinning nearby, bone textures in the middle, VAT far away.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-crowd.jpg" alt="10,000 characters" loading="lazy" /><span>10,000 characters</span></div><div><img src="assets/rendering/gpu-tech.jpg" alt="Technique used per character" loading="lazy" /><span>Technique used per character</span></div></div><figcaption>Red: compute skinning. Yellow: bone texture. Blue: VAT.</figcaption></figure>
-<h2>Correct blending</h2>
-<p>Blending two baked animations moves vertices in straight lines, so arms shrink. The worst case I measured was 39 cm. Nearby characters blend joint rotations on the GPU instead, which reduces it to 1.3 cm.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-fade-linear.jpg" alt="Blending baked matrices" loading="lazy" /><span>Blending baked matrices</span></div><div><img src="assets/rendering/gpu-fade-joint.jpg" alt="Blending joints on the GPU" loading="lazy" /><span>Blending joints on the GPU</span></div></div></figure><div class="table-wrapper"><table><thead><tr><th>Crowd size</th><th>Drawn</th><th>GPU</th><th>Whole frame</th><th>CPU script</th></tr></thead><tbody><tr><td>1,000</td><td>547</td><td>1.41 ms</td><td>1.52 ms</td><td>0.044 ms</td></tr><tr><td>10,000</td><td>2,940</td><td>2.21 ms</td><td>2.37 ms</td><td>0.048 ms</td></tr><tr><td>160,000</td><td>35,523</td><td>12.74 ms</td><td>12.86 ms</td><td>0.111 ms</td></tr></tbody></table></div>
-<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work. All timings: RTX 5080 Laptop, 1920 × 1080.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="skyward.html" class="button">Next: Skyward</a></li></ul>
-				</div>
-			</section>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="GPU 驱动渲染 — 李一锴">GPU-Driven Rendering — Yikai Li</title>
+  <meta name="description" content="Two-phase Hi-Z culling cut GPU frame time from 1.60 to 0.42 ms in a scene with 1.07 million instances.">
+  <meta property="og:title" content="GPU-Driven Rendering — Yikai Li">
+  <meta property="og:description" content="Two-phase Hi-Z culling cut GPU frame time from 1.60 to 0.42 ms in a scene with 1.07 million instances.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/gpu-ruins.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content gpu-driven-rendering">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">GPU-Driven Rendering</span><span lang="zh-CN">GPU 驱动渲染</span></h1>
+  <p class="sub"><span lang="en">Two Unity 6 studies in occlusion culling and crowd animation. Timings use D3D12 at 1920 × 1080 on an RTX 5080 Laptop GPU.</span><span lang="zh-CN">在 Unity 6 中实现遮挡剔除与群体动画。测试使用 D3D12、1920 × 1080 分辨率和 RTX 5080 Laptop GPU。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">Grass and rock instances</span><span lang="zh-CN">草丛与岩石实例总数</span></dt><dd><span lang="en">1.07 M</span><span lang="zh-CN">107 万</span></dd></div><div><dt><span lang="en">GPU frame · ruins view</span><span lang="zh-CN">整帧 GPU 时间 · 废墟视角</span></dt><dd>1.60 → 0.42 ms</dd></div><div><dt><span lang="en">Mismatched frames out of 60</span><span lang="zh-CN">60 帧转镜中的错误帧数</span></dt><dd>33 → 0</dd></div></dl>
+  <div class="reel clips2"><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-ruins.jpg" aria-label="Hi-Z · Occlusion culling" data-zh-aria-label="Hi-Z · 遮挡剔除"><source src="videos/gpu-culling.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Hi-Z · Occlusion culling</span><span lang="zh-CN">Hi-Z · 遮挡剔除</span></figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-run.jpg" aria-label="Animation · 10,000 characters" data-zh-aria-label="动画 · 万名角色的群体动画"><source src="videos/gpu-crowd.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Animation · 10,000 characters</span><span lang="zh-CN">动画 · 万名角色的群体动画</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">Recovering newly visible instances</span><span lang="zh-CN">找回转镜时被误剔除的物体</span></h2>
+    <p><span lang="en">A compute shader tests 1.05 million grass clumps and 20,000 rocks, selects LODs and writes indirect draw arguments on the GPU. Only 18,400 instances are drawn from the occluded ruins viewpoint.</span><span lang="zh-CN">计算着色器对 105 万丛草和 2 万块岩石做视锥与遮挡测试，选择 LOD 后在 GPU 上生成间接绘制参数。废墟高遮挡视角下，实际只绘制 1.84 万个实例。</span></p>
+    <p><span lang="en">Testing against the previous frame’s depth alone produced errors in 33 of 60 frames during a fast turn. Phase two rebuilds the Hi-Z pyramid from current depth and retests rejected instances. All 60 frames then matched the full-draw reference pixel by pixel.</span><span lang="zh-CN">快速转镜时，只参考上一帧深度会让 60 帧中有 33 帧出现错误。第二阶段用当前深度重建 Hi-Z 金字塔，复测先前剔除的物体并补绘。该序列的 60 帧均与全量绘制结果逐像素一致。</span></p>
+    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/gpu-top-frustum.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/gpu-top-frustum.jpg" alt="Frustum only" data-zh-alt="仅视锥剔除"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Frustum only</span><span lang="zh-CN">仅视锥剔除</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/gpu-top-hiz.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/gpu-top-hiz.jpg" alt="Two-phase Hi-Z" data-zh-alt="双阶段 Hi-Z"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Two-phase Hi-Z</span><span lang="zh-CN">双阶段 Hi-Z</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/gpu-hiz.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/gpu-hiz.jpg" alt="Depth pyramid level" data-zh-alt="深度金字塔中的一层"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Depth pyramid level</span><span lang="zh-CN">深度金字塔中的一层</span></figcaption></figure></div><p class="note"><span lang="en">Green instances are drawn. Red instances are inside the frustum but hidden behind walls.</span><span lang="zh-CN">绿色实例参与绘制，红色实例在视锥内但被墙体遮挡。</span></p>
+  </section><section class="chapter"><h2><span lang="en">How much does occlusion save?</span><span lang="zh-CN">遮挡率如何影响收益？</span></h2>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">GPU frame time</span><span lang="zh-CN">整帧 GPU 耗时</span></th><th><span lang="en">Wide view</span><span lang="zh-CN">开阔视角</span></th><th><span lang="en">Meadow</span><span lang="zh-CN">草地</span></th><th><span lang="en">Ruins</span><span lang="zh-CN">废墟</span></th></tr></thead>
+      <tbody><tr><td><span lang="en">Draw everything</span><span lang="zh-CN">全量绘制</span></td><td>3.53 ms</td><td>3.48 ms</td><td>3.47 ms</td></tr><tr><td><span lang="en">GPU frustum</span><span lang="zh-CN">GPU 视锥剔除</span></td><td>2.18 ms</td><td>1.61 ms</td><td>1.60 ms</td></tr><tr><td><span lang="en">Two-phase Hi-Z</span><span lang="zh-CN">双阶段 Hi-Z</span></td><td>1.46 ms</td><td>0.83 ms</td><td>0.42 ms</td></tr></tbody>
+    </table></div>
+    <p><span lang="en">The 1.60 ms baseline uses frustum culling. Drawing everything took 3.47 ms. In the same ruins view, main-thread time fell from 5.83 ms with multithreaded Burst culling to 0.92 ms. With only 65,000 grass clumps, building the pyramid cost more than it saved.</span><span lang="zh-CN">废墟视角下，1.60 ms 的基线已经开启视锥剔除，全量绘制为 3.47 ms。相较于 Burst 多线程剔除，主线程耗时从 5.83 降至 0.92 ms。将场景缩减到 6.5 万丛草时，构建深度金字塔的开销反而超过收益。</span></p>
+  </section><section class="chapter"><h2><span lang="en">Three animation paths for one crowd</span><span lang="zh-CN">群体动画的三种执行路径</span></h2>
+    <p><span lang="en">Nearby characters use compute skinning, mid-range characters sample bone textures, and distant characters sample vertex animation textures (VAT). The 10,000-character scene draws 2,940 characters from the benchmark camera.</span><span lang="zh-CN">近景角色使用计算着色器蒙皮，中景采样骨骼贴图，远景采样顶点动画贴图（VAT）。万人场景中，测试相机下实际绘制了 2,940 名角色。</span></p>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/gpu-crowd.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/gpu-crowd.jpg" alt="Crowd benchmark" data-zh-alt="群体动画测试"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Crowd benchmark</span><span lang="zh-CN">群体动画测试</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/gpu-tech.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/gpu-tech.jpg" alt="Animation LODs" data-zh-alt="动画细节层级"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Animation LODs</span><span lang="zh-CN">动画细节层级</span></figcaption></figure></div><p class="note"><span lang="en">Red marks compute skinning, yellow bone textures and blue VAT.</span><span lang="zh-CN">红色表示计算蒙皮，黄色表示骨骼贴图，蓝色表示 VAT。</span></p>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">Crowd size</span><span lang="zh-CN">场景人数</span></th><th><span lang="en">Drawn</span><span lang="zh-CN">绘制人数</span></th><th><span lang="en">GPU</span><span lang="zh-CN">GPU</span></th><th><span lang="en">Whole frame</span><span lang="zh-CN">整帧</span></th><th><span lang="en">CPU script</span><span lang="zh-CN">CPU 脚本</span></th></tr></thead>
+      <tbody><tr><td>1,000</td><td>547</td><td>1.41 ms</td><td>1.52 ms</td><td>0.044 ms</td></tr><tr><td>10,000</td><td>2,940</td><td>2.21 ms</td><td>2.37 ms</td><td>0.048 ms</td></tr><tr><td>160,000</td><td>35,523</td><td>12.74 ms</td><td>12.86 ms</td><td>0.111 ms</td></tr></tbody>
+    </table></div>
+  </section><section class="chapter"><h2><span lang="en">Preserving arm length in transitions</span><span lang="zh-CN">保持动画过渡时的手臂长度</span></h2>
+    <p><span lang="en">Linear blending of baked matrices makes the arms shrink during transitions. Blending joint rotations on the GPU for nearby characters reduced the worst measured deviation from 39 cm to 1.3 cm.</span><span lang="zh-CN">烘焙矩阵直接线性混合会让手臂在过渡时缩短。近景改为在 GPU 上混合关节旋转后，测得的最大偏差从 39 cm 降至 1.3 cm。</span></p>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/gpu-fade-linear.jpg"><img loading="lazy" width="600" height="750" src="assets/rendering/gpu-fade-linear.jpg" alt="Matrix blending" data-zh-alt="矩阵混合"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Matrix blending</span><span lang="zh-CN">矩阵混合</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/gpu-fade-joint.jpg"><img loading="lazy" width="600" height="750" src="assets/rendering/gpu-fade-joint.jpg" alt="Joint rotation blending" data-zh-alt="关节旋转混合"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Joint rotation blending</span><span lang="zh-CN">关节旋转混合</span></figcaption></figure></div>
+  </section>
+  <div class="reading-links"><span lang="en">Character model</span><span lang="zh-CN">角色模型</span> <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> alex94i60 · CC Attribution</div>
+  <a class="next-case" href="mobile-vfx.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Mobile VFX Optimization</span><span lang="zh-CN">移动端特效优化</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>

@@ -1,37 +1,79 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>Toon Character Rendering - Yikai Li</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/project.css" />
-	</head>
-	<body>
-		<header id="header">
-			<a href="index.html" class="title">Yikai Li</a>
-			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
-		</header>
-		<div id="wrapper">
-			<section class="wrapper style1 project">
-				<div class="inner">
-<h1>Toon Character Rendering</h1>
-<p>Unity URP 14 (HLSL / C#) and Unreal Engine 5.7 source build (C++ / RDG)</p>
-<div class="pics videos"><figure><video controls preload="none" playsinline poster="assets/rendering/toon-full.jpg"><source src="videos/toon-unity.mp4" type="video/mp4" /></video><figcaption>Unity version: lighting, close-ups, animation, hit flash and dissolve</figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/toon-ue-poster.jpg"><source src="videos/toon-ue5.mp4" type="video/mp4" /></video><figcaption>Unreal Engine 5 version: custom shading model and outline (captions in Chinese)</figcaption></figure></div>
-<h2>Highlights</h2>
-<ul><li>Built the same anime look in two engines: a forward shader stack in Unity, and a new <b>shading model inside the UE5 deferred renderer</b>.</li><li>Reduced the character from <b>159 to 39 draw calls</b> with no change in the image.</li><li>The UE5 outline costs <b>0.10 to 0.18 ms at 4K</b> (RTX 5080 Laptop).</li></ul>
-<h2>Face shadow from an SDF</h2>
-<p>Real normals give a face broken, noisy shadows. I bake a signed distance field from a few painted shadow shapes, then compare it with the light angle, so the shadow edge stays clean and moves smoothly.</p><figure><div class="pics"><div><img src="assets/rendering/toon-face-ndotl.jpg" alt="Normal-based lighting" loading="lazy" /><span>Normal-based lighting</span></div><div><img src="assets/rendering/toon-face-sdf.jpg" alt="SDF face shadow" loading="lazy" /><span>SDF face shadow</span></div></div></figure>
-<h2>Hair, eyebrows and outlines</h2>
-<p>The fringe casts a short screen-space shadow on the face, and eyebrows show through the hair. The outline uses an inverted hull with smoothed normals baked into the mesh, so it does not split at hard edges.</p><figure><div class="pics"><div><img src="assets/rendering/toon-hair-off.jpg" alt="Without hair shadow" loading="lazy" /><span>Without hair shadow</span></div><div><img src="assets/rendering/toon-hair-on.jpg" alt="With hair shadow" loading="lazy" /><span>With hair shadow</span></div><div><img src="assets/rendering/toon-outline-off.jpg" alt="Without outline" loading="lazy" /><span>Without outline</span></div><div><img src="assets/rendering/toon-outline-on.jpg" alt="With outline" loading="lazy" /><span>With outline</span></div></div></figure>
-<h2>A new shading model in UE5</h2>
-<p>In a deferred renderer the material cannot contain the lighting formula. I added a Toon shading model to the engine: the material writes the shadow colour and edge softness into the GBuffer, and the lighting pass uses my formula. Engine shadows, point lights and sky light keep working.</p><p>The outline is a separate plugin: an RDG compute shader that reads depth, normals and the shading model ID.</p><figure><div class="pics"><div><img src="assets/rendering/toon-ue-lit.jpg" alt="Default Lit" loading="lazy" /><span>Default Lit</span></div><div><img src="assets/rendering/toon-ue-model.jpg" alt="Toon shading model" loading="lazy" /><span>Toon shading model</span></div><div><img src="assets/rendering/toon-ue-outline.jpg" alt="Plus RDG outline" loading="lazy" /><span>Plus RDG outline</span></div></div></figure>
-<h2>What I measured</h2>
-<p>I wrote three versions of the outline. I expected tile classification with indirect dispatch to win. It was slower, because pixels outside the character already exit after one read, and the classification itself takes time.</p><div class="table-wrapper"><table><thead><tr><th>Outline, 4K, face close-up</th><th>GPU time</th></tr></thead><tbody><tr><td>Copy + pixel shader</td><td>0.371 ms</td></tr><tr><td>Compute shader (used)</td><td>0.183 ms</td></tr><tr><td>Tiles + indirect dispatch</td><td>0.256 ms</td></tr></tbody></table></div>
-<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="gpu-driven-rendering.html" class="button">Next: GPU-Driven Rendering</a></li></ul>
-				</div>
-			</section>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="二次元角色渲染 — 李一锴">Toon Character Rendering — Yikai Li</title>
+  <meta name="description" content="Face shadows driven by an SDF in Unity, with a custom shading model and compute outlines in UE5.">
+  <meta property="og:title" content="Toon Character Rendering — Yikai Li">
+  <meta property="og:description" content="Face shadows driven by an SDF in Unity, with a custom shading model and compute outlines in UE5.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/cover-toon.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content toon-rendering">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span></h1>
+  <p class="sub"><span lang="en">A forward shader stack in Unity URP 14 and a custom deferred shading model in Unreal Engine 5.7.</span><span lang="zh-CN">在 Unity URP 14 搭建前向着色管线，在 Unreal Engine 5.7 源码中扩展延迟着色模型。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">Face lighting angles</span><span lang="zh-CN">面部光照角度</span></dt><dd>16</dd></div><div><dt><span lang="en">Draw calls per character</span><span lang="zh-CN">单角色绘制调用</span></dt><dd>159 → 39</dd></div><div><dt><span lang="en">UE5 outline · 4K close-up</span><span lang="zh-CN">UE5 描边 · 4K 特写</span></dt><dd>0.183 ms</dd></div></dl>
+  <div class="reel clips2"><figure><video controls preload="none" playsinline poster="assets/rendering/toon-full.jpg" aria-label="Unity · Face shading and effects" data-zh-aria-label="Unity · 面部着色与特效"><source src="videos/toon-unity.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Unity · Face shading and effects</span><span lang="zh-CN">Unity · 面部着色与特效</span></figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/toon-ue-poster.jpg" aria-label="UE5 · Shading model and outlines" data-zh-aria-label="UE5 · 着色模型与描边"><source src="videos/toon-ue5.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">UE5 · Shading model and outlines</span><span lang="zh-CN">UE5 · 着色模型与描边</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">Controlling face shadows</span><span lang="zh-CN">用 SDF 控制面部阴影</span></h2>
+    <p><span lang="en">Lighting the face directly from mesh normals breaks the shadow into small patches around the nose and mouth. Masks from 16 light directions are baked into a face SDF threshold map. Comparing the light angle against this map gives a clean, continuous shadow edge.</span><span lang="zh-CN">直接使用模型法线会让鼻翼和嘴角出现零碎阴影。将 16 个光照角度的遮罩烘焙为面部 SDF 阈值图，再用光照角度判断明暗，让阴影边界随光源平滑移动。</span></p>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/toon-face-ndotl.jpg"><img loading="lazy" width="512" height="483" src="assets/rendering/toon-face-ndotl.jpg" alt="Normal-based lighting" data-zh-alt="法线光照"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Normal-based lighting</span><span lang="zh-CN">法线光照</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-face-sdf.jpg"><img loading="lazy" width="512" height="483" src="assets/rendering/toon-face-sdf.jpg" alt="SDF face shadow" data-zh-alt="面部 SDF 阴影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">SDF face shadow</span><span lang="zh-CN">面部 SDF 阴影</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Hair and outlines in Unity</span><span lang="zh-CN">Unity 中的刘海投影与描边</span></h2>
+    <p><span lang="en">A screen-space depth test projects the fringe onto the face. A stencil test keeps the eyebrows visible through the hair. Baking smoothed normals into the mesh keeps the inverted hull together along hard edges.</span><span lang="zh-CN">通过屏幕空间深度判断实现刘海投影，用模板测试让眉毛透过头发可见。将平滑法线烘焙进网格，避免反向外壳描边在硬边处开裂。</span></p>
+    <div class="shots s4"><figure><a class="zoom-in" href="assets/rendering/toon-hair-off.jpg"><img loading="lazy" width="780" height="720" src="assets/rendering/toon-hair-off.jpg" alt="Hair shadow off" data-zh-alt="关闭刘海投影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Hair shadow off</span><span lang="zh-CN">关闭刘海投影</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-hair-on.jpg"><img loading="lazy" width="780" height="720" src="assets/rendering/toon-hair-on.jpg" alt="Hair shadow on" data-zh-alt="开启刘海投影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Hair shadow on</span><span lang="zh-CN">开启刘海投影</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-outline-off.jpg"><img loading="lazy" width="720" height="720" src="assets/rendering/toon-outline-off.jpg" alt="Outline off" data-zh-alt="关闭描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Outline off</span><span lang="zh-CN">关闭描边</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-outline-on.jpg"><img loading="lazy" width="720" height="720" src="assets/rendering/toon-outline-on.jpg" alt="Outline on" data-zh-alt="开启描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Outline on</span><span lang="zh-CN">开启描边</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Extending the UE5 deferred renderer</span><span lang="zh-CN">扩展 UE5 延迟渲染管线</span></h2>
+    <p><span lang="en">The Toon material writes shadow tint and transition width into the GBuffer. The deferred lighting pass reads these parameters to shade the character under engine lights and shadows. A separate RDG compute pass detects edges using depth, normals and shading model ID.</span><span lang="zh-CN">Toon 材质将阴影色与明暗过渡宽度写入 GBuffer，延迟光照阶段读取参数并计算卡通明暗，沿用引擎光源与阴影。独立的 RDG 计算着色器读取深度、法线和着色模型 ID 来提取描边。</span></p>
+    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/toon-ue-lit.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-lit.jpg" alt="Default Lit" data-zh-alt="Default Lit"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption>Default Lit</figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-model.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-model.jpg" alt="Toon shading model" data-zh-alt="Toon 着色模型"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon shading model</span><span lang="zh-CN">Toon 着色模型</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-outline.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-outline.jpg" alt="Toon + RDG outline" data-zh-alt="Toon 与 RDG 描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon + RDG outline</span><span lang="zh-CN">Toon 与 RDG 描边</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Is tile classification worth it?</span><span lang="zh-CN">分块筛选能让描边更快吗？</span></h2>
+    <p><span lang="en">In this 4K close-up on an RTX 5080 Laptop GPU, a direct compute dispatch was fastest. Pixels outside the character already exit after a single read. Classifying tiles and building indirect arguments added more work than they saved.</span><span lang="zh-CN">在 RTX 5080 Laptop GPU 上测试 4K 面部特写，直接调度计算着色器最快。角色外的像素只需一次读取就能退出，分块筛选和构建间接调度参数的开销超过了节省的计算。</span></p>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">Outline, 4K, face close-up</span><span lang="zh-CN">4K 面部特写描边</span></th><th><span lang="en">GPU time</span><span lang="zh-CN">GPU 耗时</span></th></tr></thead>
+      <tbody><tr><td><span lang="en">Copy + pixel shader</span><span lang="zh-CN">拷贝与像素着色器</span></td><td>0.371 ms</td></tr><tr><td><span lang="en">Compute shader (used)</span><span lang="zh-CN">计算着色器（采用）</span></td><td>0.183 ms</td></tr><tr><td><span lang="en">Tiles + indirect dispatch</span><span lang="zh-CN">分块筛选与间接调度</span></td><td>0.256 ms</td></tr></tbody>
+    </table></div>
+  </section>
+  <div class="reading-links"><span lang="en">Character model</span><span lang="zh-CN">角色模型</span> <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> alex94i60 · CC Attribution</div>
+  <a class="next-case" href="gpu-driven-rendering.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">GPU-Driven Rendering</span><span lang="zh-CN">GPU 驱动渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>

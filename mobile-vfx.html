@@ -1,37 +1,77 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>Mobile VFX Optimisation - Yikai Li</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/project.css" />
-	</head>
-	<body>
-		<header id="header">
-			<a href="index.html" class="title">Yikai Li</a>
-			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
-		</header>
-		<div id="wrapper">
-			<section class="wrapper style1 project">
-				<div class="inner">
-<h1>Mobile VFX Optimisation</h1>
-<p>Unity 6 / URP 17 RenderGraph, measured on OPPO Find X8 Pro (Immortalis-G925, Vulkan)</p>
-<figure><video controls preload="none" playsinline poster="assets/rendering/vfx-after.jpg"><source src="videos/mobile-vfx.mp4" type="video/mp4" /></video><figcaption>Side-by-side comparisons and overdraw heat maps (captions in Chinese)</figcaption></figure>
-<h2>Highlights</h2>
-<ul><li>Cut the heaviest frame from <b>15.0 to 9.0 ms</b> of GPU time on a real phone.</li><li>Reduced average overdraw from <b>15.5 to 6.8 layers</b> with practically no change in the image.</li><li>Merged the scene, effects and final output into <b>one native render pass</b>, which saves 39% of memory writes.</li></ul>
-<h2>See the overdraw first</h2>
-<p>Smoke and fire stack many transparent layers, and every layer is shaded. A heat map counts the real number of layers per pixel, so each change can be checked.</p><figure><div class="pics"><div><img src="assets/rendering/vfx-heat-quad.jpg" alt="Square sprites" loading="lazy" /><span>Square sprites</span></div><div><img src="assets/rendering/vfx-heat-hex.jpg" alt="Fitted hexagons" loading="lazy" /><span>Fitted hexagons</span></div><div><img src="assets/rendering/vfx-heat-budget.jpg" alt="Hexagons + budget of 4 layers" loading="lazy" /><span>Hexagons + budget of 4 layers</span></div></div><figcaption>Captured on the phone. Dark red means 24 layers or more.</figcaption></figure>
-<h2>Sprites that fit the smoke</h2>
-<p>Most of a particle texture is empty, but empty pixels are still shaded. An editor tool computes a tight hexagon for every frame of the flipbook. It covers every visible pixel, so nothing is cut off.</p><figure><div class="pics"><div><img src="assets/rendering/vfx-polygons.jpg" alt="Square, 4-corner and 6-corner outlines" loading="lazy" /><span>Square, 4-corner and 6-corner outlines</span></div></div></figure><figure><div class="pics"><div><img src="assets/rendering/vfx-before.jpg" alt="Unity particle renderer" loading="lazy" /><span>Unity particle renderer</span></div><div><img src="assets/rendering/vfx-after.jpg" alt="My renderer with hexagons" loading="lazy" /><span>My renderer with hexagons</span></div></div></figure>
-<h2>My own particle renderer</h2>
-<ul><li>All effects are sorted together and drawn in <b>one draw call</b>.</li><li>Particle LOD thins out distant effects without flicker.</li><li>An overdraw budget limits the number of layers during explosions.</li><li>Soft particles read depth from tile memory, so the render pass is not interrupted.</li></ul>
-<h2>Results on the phone</h2>
-<div class="table-wrapper"><table><thead><tr><th>After the explosion</th><th>GPU frame time</th></tr></thead><tbody><tr><td>Unity particle renderer</td><td>15.0 ms</td></tr><tr><td>Fitted hexagons</td><td>10.7 ms</td></tr><tr><td>+ merged render pass</td><td>10.1 ms</td></tr><tr><td>+ LOD and budget</td><td>9.0 ms</td></tr></tbody></table></div><p>Mali hardware counters show memory writes falling from 20 to 12 MB per frame after merging. The frame rate was capped at 60 in all cases, so on this phone the gain is spare GPU time. I have not tested lower-end phones.</p>
-<p class="credit">The scene, the fluid-simulated fire and smoke textures, and all code are my own work.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="toon-rendering.html" class="button">Next: Toon Character Rendering</a></li></ul>
-				</div>
-			</section>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="移动端特效优化 — 李一锴">Mobile VFX Optimization — Yikai Li</title>
+  <meta name="description" content="Tighter particle meshes and a merged render pass brought a post-explosion frame down from 15 to 9 ms on Android.">
+  <meta property="og:title" content="Mobile VFX Optimization — Yikai Li">
+  <meta property="og:description" content="Tighter particle meshes and a merged render pass brought a post-explosion frame down from 15 to 9 ms on Android.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/vfx-after.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content mobile-vfx">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Mobile VFX Optimization</span><span lang="zh-CN">移动端特效优化</span></h1>
+  <p class="sub"><span lang="en">Unity 6 and URP 17 Render Graph on an OPPO Find X8 Pro. Measurements use Vulkan at 1080p on the Immortalis-G925 GPU.</span><span lang="zh-CN">基于 Unity 6 与 URP 17 Render Graph，在 OPPO Find X8 Pro 上用 Vulkan 实测，分辨率为 1080p，GPU 为 Immortalis-G925。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">GPU frame · fixed camera</span><span lang="zh-CN">固定镜头 · GPU 整帧耗时</span></dt><dd>15.0 → 9.0 ms</dd></div><div><dt><span lang="en">Average overdraw layers</span><span lang="zh-CN">平均过度绘制层数</span></dt><dd>15.5 → 6.8</dd></div><div><dt><span lang="en">Device writes per frame</span><span lang="zh-CN">整机每帧内存写入量</span></dt><dd>20.0 → 12.2 MB</dd></div></dl>
+  <div class="reel clips1"><figure><video controls preload="none" playsinline poster="assets/rendering/vfx-after.jpg" aria-label="Android · Overdraw and image quality" data-zh-aria-label="安卓实机 · 过度绘制与画质对比"><source src="videos/mobile-vfx.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Android · Overdraw and image quality</span><span lang="zh-CN">安卓实机 · 过度绘制与画质对比</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">Where the fragments go</span><span lang="zh-CN">哪些像素被重复着色？</span></h2>
+    <p><span lang="en">The explosion stacks smoke and fire across the same pixels. A heat map counts how many transparent layers each pixel shades. Tightening each sprite reduces empty coverage, then a layer budget limits the most expensive overlaps.</span><span lang="zh-CN">爆炸中的烟雾和火焰反复覆盖同一片区域。用热力图记录每个像素的透明层数，先收紧粒子边界减少空白区域，再用过度绘制预算限制最密集的叠加。</span></p>
+    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/vfx-heat-quad.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/vfx-heat-quad.jpg" alt="Square sprites" data-zh-alt="四边形粒子"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Square sprites</span><span lang="zh-CN">四边形粒子</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/vfx-heat-hex.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/vfx-heat-hex.jpg" alt="Fitted hexagons" data-zh-alt="贴合轮廓的六边形"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Fitted hexagons</span><span lang="zh-CN">贴合轮廓的六边形</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/vfx-heat-budget.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/vfx-heat-budget.jpg" alt="Four-layer budget" data-zh-alt="限制为四层预算"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Four-layer budget</span><span lang="zh-CN">限制为四层预算</span></figcaption></figure></div><p class="note"><span lang="en">On-device captures. Dark red indicates 24 or more layers.</span><span lang="zh-CN">实机热力图，深红区域表示至少 24 层。</span></p>
+  </section><section class="chapter"><h2><span lang="en">Fitting the particle silhouette</span><span lang="zh-CN">让网格贴合烟雾轮廓</span></h2>
+    <p><span lang="en">An editor tool fits a hexagon to the visible region of each flipbook frame. The particle renderer sorts the effects together for a single draw call and reduces distant particle density with LOD.</span><span lang="zh-CN">编辑器工具逐帧分析序列贴图，用六边形包住可见区域。粒子渲染器对特效统一排序并合为一次绘制，通过 LOD 降低远处粒子密度。</span></p>
+    <div class="shots s1"><figure><a class="zoom-in" href="assets/rendering/vfx-polygons.jpg"><img loading="lazy" width="1200" height="235" src="assets/rendering/vfx-polygons.jpg" alt="Sprite outlines at different animation frames" data-zh-alt="不同动画帧的粒子轮廓"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Sprite outlines at different animation frames</span><span lang="zh-CN">不同动画帧的粒子轮廓</span></figcaption></figure></div>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/vfx-before.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/vfx-before.jpg" alt="Unity particle renderer" data-zh-alt="Unity 原生粒子渲染"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Unity particle renderer</span><span lang="zh-CN">Unity 原生粒子渲染</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/vfx-after.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/vfx-after.jpg" alt="Fitted particle meshes" data-zh-alt="贴合轮廓的粒子网格"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Fitted particle meshes</span><span lang="zh-CN">贴合轮廓的粒子网格</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Keeping depth on the tile</span><span lang="zh-CN">减少深度拷贝与内存写入</span></h2>
+    <p><span lang="en">Soft particles read depth directly from tile memory. That lets the scene, effects and final output share a native render pass. During continuous playback, hardware counters measured device-wide writes falling from 20.0 to 12.2 MB per frame.</span><span lang="zh-CN">软粒子通过帧缓冲读取深度，让场景、特效和最终输出合入同一原生渲染通道。在连续播放测试中，硬件计数器记录的整机每帧内存写入量从 20.0 降至 12.2 MB。</span></p>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">After the explosion</span><span lang="zh-CN">爆炸后固定镜头</span></th><th><span lang="en">GPU frame time</span><span lang="zh-CN">GPU 整帧耗时</span></th></tr></thead>
+      <tbody><tr><td><span lang="en">Unity particle renderer</span><span lang="zh-CN">Unity 原生粒子渲染</span></td><td>15.0 ms</td></tr><tr><td><span lang="en">Fitted hexagons</span><span lang="zh-CN">六边形网格</span></td><td>10.7 ms</td></tr><tr><td><span lang="en">+ merged render pass</span><span lang="zh-CN">加入通道合并</span></td><td>10.1 ms</td></tr><tr><td><span lang="en">+ LOD and budget</span><span lang="zh-CN">加入 LOD 和过度绘制预算</span></td><td>9.0 ms</td></tr></tbody>
+    </table></div>
+    <p><span lang="en">The fixed-camera GPU test uses a 60 fps cap. The improvement gives the GPU more headroom on this phone. Lower-end devices remain untested.</span><span lang="zh-CN">固定镜头测试锁定 60 fps，节省的时间给这台手机留下了更多 GPU 余量。低端设备尚未测试。</span></p>
+  </section>
+
+  <a class="next-case" href="skyward.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Skyward</span><span lang="zh-CN">Skyward 实时天空</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>

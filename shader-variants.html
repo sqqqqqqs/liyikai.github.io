@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="Shader 变体分析与裁剪 — 李一锴">Shader Variant Analyzer — Yikai Li</title>
+  <meta name="description" content="An editor tool cut shader memory from 29.0 to 6.3 MB in an Android test build. All 24 image pairs matched.">
+  <meta property="og:title" content="Shader Variant Analyzer — Yikai Li">
+  <meta property="og:description" content="An editor tool cut shader memory from 29.0 to 6.3 MB in an Android test build. All 24 image pairs matched.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/variants-window.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content shader-variants">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Shader Variant Analyzer</span><span lang="zh-CN">Shader 变体分析与裁剪</span></h1>
+  <p class="sub"><span lang="en">A Unity 6 editor tool for auditing keyword combinations, stripping unused variants and diagnosing missing effects in URP builds.</span><span lang="zh-CN">Unity 6 编辑器工具，用于分析关键字组合、裁剪 URP 构建中的冗余变体，并定位误删造成的效果缺失。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">Variants · Android</span><span lang="zh-CN">变体数量 · 安卓</span></dt><dd>2,581 → 682</dd></div><div><dt><span lang="en">Shader memory · Android</span><span lang="zh-CN">Shader 内存 · 安卓</span></dt><dd>29.0 → 6.3 MB</dd></div><div><dt><span lang="en">Matching capture pairs</span><span lang="zh-CN">逐像素一致的截图对数</span></dt><dd>24 / 24</dd></div></dl>
+  <div class="shots s1"><figure><a class="zoom-in" href="assets/rendering/variants-window.jpg"><img loading="lazy" width="1180" height="700" src="assets/rendering/variants-window.jpg" alt="Variant counts in the Unity editor · desktop build" data-zh-alt="Unity 编辑器的变体分析界面 · 桌面构建"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Variant counts in the Unity editor · desktop build</span><span lang="zh-CN">Unity 编辑器的变体分析界面 · 桌面构建</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">Deciding which variants to keep</span><span lang="zh-CN">决定哪些变体需要保留</span></h2>
+    <p><span lang="en">The editor breaks shader counts down by pass, stage and keyword. It combines material keyword sets with pipeline states recorded during a scene run to build a list of combinations to keep. Passes are identified by name because numeric indices can change between builds.</span><span lang="zh-CN">编辑器按着色器、通道、阶段和关键字拆解变体数量。将材质的关键字集合与走场景录到的管线状态组合，生成保留清单。不同构建之间通道序号可能改变，因此用名称识别通道。</span></p>
+    <p><span lang="en">The tool checks for stale recordings before stripping. A recording still cannot cover every runtime state, so each build also needs a way to find false removals.</span><span lang="zh-CN">工具在裁剪前检查录制数据是否过期。即便数据是最新的，走场景也可能漏掉运行时状态，因此构建后还需要验证有没有误删。</span></p>
+  </section><section class="chapter"><h2><span lang="en">Catching a silently missing effect</span><span lang="zh-CN">找回悄悄消失的溶解效果</span></h2>
+    <p><span lang="en">In a desktop test, the recording excluded a dissolve event. The normal build silently lost the effect on the capsule and sphere. Strict matching exposed 55 missing variants. Importing the log generated 28 exact-match rules and restored the effect in the next run.</span><span lang="zh-CN">在桌面测试中故意漏录一次溶解事件。普通包没有报错，但胶囊和球体的燃烧效果消失。严格匹配报告了 55 个缺失变体，导入日志生成 28 条精确保留规则后，再次构建恢复了效果。</span></p>
+    <div class="shots s4"><figure><a class="zoom-in" href="assets/rendering/variants-rare_collect_full.jpg"><img loading="lazy" width="900" height="505" src="assets/rendering/variants-rare_collect_full.jpg" alt="Reference effect" data-zh-alt="完整录制的参考效果"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Reference effect</span><span lang="zh-CN">完整录制的参考效果</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/variants-rare_short_silent.jpg"><img loading="lazy" width="900" height="505" src="assets/rendering/variants-rare_short_silent.jpg" alt="Normal build without the event" data-zh-alt="漏录后的普通包"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Normal build without the event</span><span lang="zh-CN">漏录后的普通包</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/variants-rare_short_strict.jpg"><img loading="lazy" width="900" height="505" src="assets/rendering/variants-rare_short_strict.jpg" alt="Strict matching · 55 missing" data-zh-alt="严格匹配 · 缺失 55 个"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Strict matching · 55 missing</span><span lang="zh-CN">严格匹配 · 缺失 55 个</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/variants-rare_short_fixed.jpg"><img loading="lazy" width="900" height="505" src="assets/rendering/variants-rare_short_fixed.jpg" alt="Rebuilt · 0 missing in this test" data-zh-alt="补规则后 · 本次测试缺失 0 个"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Rebuilt · 0 missing in this test</span><span lang="zh-CN">补规则后 · 本次测试缺失 0 个</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Android build comparison</span><span lang="zh-CN">安卓构建对比</span></h2>
+    <div class="shots s1"><figure><a class="zoom-in" href="assets/rendering/variants-cover.jpg"><img loading="lazy" width="1280" height="720" src="assets/rendering/variants-cover.jpg" alt="Night scene in the shader test project" data-zh-alt="变体测试工程中的夜景"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Night scene in the shader test project</span><span lang="zh-CN">变体测试工程中的夜景</span></figcaption></figure></div>
+    <p><span lang="en">Both builds use the same revised shaders. The baseline uses URP stripping. The second build adds the editor tool. Testing on an OPPO Find X8 Pro with Vulkan produced 24 pixel-identical image pairs across the sampled views.</span><span lang="zh-CN">两组使用相同的改进版 Shader。一组仅开启 URP 裁剪，另一组额外启用该工具。在 OPPO Find X8 Pro 上使用 Vulkan 测试，所取的 24 组截图逐像素一致。</span></p>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">Android build</span><span lang="zh-CN">安卓构建</span></th><th><span lang="en">Variants</span><span lang="zh-CN">变体</span></th><th><span lang="en">Compile time</span><span lang="zh-CN">编译耗时</span></th><th><span lang="en">Shader memory</span><span lang="zh-CN">Shader 内存</span></th></tr></thead>
+      <tbody><tr><td><span lang="en">URP stripping</span><span lang="zh-CN">URP 裁剪</span></td><td>2,581</td><td>74 s</td><td>29.0 MB</td></tr><tr><td><span lang="en">URP + analyzer</span><span lang="zh-CN">URP 加工具</span></td><td>682</td><td>22 s</td><td>6.3 MB</td></tr></tbody>
+    </table></div>
+    <p><span lang="en">This comparison covers the recorded test scenes. AssetBundles and OpenGL ES were outside the test set.</span><span lang="zh-CN">这些结果仅覆盖本次测试场景。AssetBundle 和 OpenGL ES 尚未测试。</span></p>
+  </section>
+
+  <a class="next-case" href="toon-rendering.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>

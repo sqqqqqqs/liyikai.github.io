@@ -1,41 +1,82 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>Skyward: Procedural Sky, Clouds and Weather - Yikai Li</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/project.css" />
-	</head>
-	<body>
-		<header id="header">
-			<a href="index.html" class="title">Yikai Li</a>
-			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
-		</header>
-		<div id="wrapper">
-			<section class="wrapper style1 project">
-				<div class="inner">
-<h1>Skyward: Procedural Sky, Clouds and Weather</h1>
-<p>Unity 6 / URP, compute shaders, HLSL. Solo final project for CIS 5660 Procedural Computer Graphics</p>
-<figure><video controls preload="none" playsinline poster="assets/rendering/sky-poster.jpg"><source src="videos/skyward.mp4" type="video/mp4" /></video><figcaption>Sunset, day-night cycle, weather, toon mode and each optimisation switched off in turn</figcaption></figure>
-<h2>Highlights</h2>
-<ul><li>A complete sky system: <b>atmosphere, volumetric clouds, weather and a day-night cycle</b>.</li><li>Reduced the sky pass from <b>27.7 to 0.12 ms</b> at the second milestone. I then spent part of the saved time on more detailed clouds.</li><li>One cloud field with <b>two looks</b>: physically based and toon.</li></ul>
-<h2>Atmosphere from lookup textures</h2>
-<p>The sky follows Hillaire 2020: Rayleigh, Mie and ozone scattering are precomputed into small transmittance, multiple-scattering and sky-view textures. The same data colours the sun light and the ambient light, so the ground always matches the sky. A moon, stars and automatic exposure complete the cycle.</p><figure><div class="pics"><div><img src="assets/rendering/sky-day.jpg" alt="Day" loading="lazy" /><span>Day</span></div><div><img src="assets/rendering/sky-sunset.jpg" alt="Sunset" loading="lazy" /><span>Sunset</span></div><div><img src="assets/rendering/sky-night.jpg" alt="Night" loading="lazy" /><span>Night</span></div></div></figure>
-<h2>Volumetric clouds and weather</h2>
-<p>A weather map, distorted by curl noise, decides where clouds are and what type they are. The shader then ray marches a cloud layer shaped by baked Perlin-Worley noise, with Beer-Lambert extinction, a dual-lobe phase function and a multiple-scattering approximation. Five presets blend into each other, including a storm with rain shafts and lightning.</p><figure><div class="pics"><div><img src="assets/rendering/sky-cloudy.jpg" alt="Cloudy" loading="lazy" /><span>Cloudy</span></div><div><img src="assets/rendering/sky-overcast.jpg" alt="Overcast" loading="lazy" /><span>Overcast</span></div></div></figure><figure><div class="pics"><div><img src="assets/rendering/sky-storm.jpg" alt="Storm" loading="lazy" /><span>Storm</span></div><div><img src="assets/rendering/sky-thunderhead.jpg" alt="Thunderhead" loading="lazy" /><span>Thunderhead</span></div></div></figure>
-<h2>Two looks from one density field</h2>
-<figure><div class="pics"><div><img src="assets/rendering/sky-pbr.jpg" alt="Physically based" loading="lazy" /><span>Physically based</span></div><div><img src="assets/rendering/sky-toon.jpg" alt="Toon" loading="lazy" /><span>Toon</span></div></div></figure>
-<h2>Finding the real bottleneck</h2>
-<p>I expected the 3D noise to be the main cost. I built my own timing panel and found that the small 2D weather map was also expensive, because it was recomputed hundreds of times per pixel. Baking it once per frame cut the time from 8.89 to 0.89 ms.</p><div class="table-wrapper"><table><thead><tr><th>Sky pass, heavy cloud cover, 1080p</th><th>GPU time</th></tr></thead><tbody><tr><td>Everything per pixel</td><td>27.72 ms</td></tr><tr><td>+ baked 3D noise</td><td>8.89 ms</td></tr><tr><td>+ weather map baked once per frame</td><td>0.89 ms</td></tr><tr><td>+ atmosphere lookup textures</td><td>0.59 ms</td></tr><tr><td>+ half-resolution clouds</td><td>0.12 ms</td></tr></tbody></table></div><figure><div class="pics"><div><img src="assets/rendering/sky-debug.jpg" alt="Timing panel, atmosphere textures and weather map" loading="lazy" /><span>Timing panel, atmosphere textures and weather map</span></div></div></figure>
-<h2>Improving it after feedback</h2>
-<p>In the class critique, people said the cloud tops looked too smooth. The noise texture stored three octaves of Worley noise, but my shader used only one. I added the others, and made the billows shadow each other.</p><p>The extra detail has a cost: about 0.75 ms for the cloud pass on a cloudy day and 1.7 ms in a storm, measured in the editor at 1566 × 880. This is still within the 3 ms budget.</p><figure><div class="pics"><div><img src="assets/rendering/sky-tops.jpg" alt="Before (left) and after (right)" loading="lazy" /><span>Before (left) and after (right)</span></div></div></figure>
-<h2>Limits</h2>
-<p>Thin, distant clouds still flicker a little when the camera moves. Temporal accumulation is the next step. Clouds do not cast shadows on the terrain yet.</p>
-<p class="credit">Based on published work by Hillaire (2016, 2020), Schneider and Vos (2015), Wrenninge et al. (2013) and Bridson et al. (2007). Full references are in the <a href="https://github.com/sqqqqqqs/5660-final-project">repository</a>. A <a href="https://github.com/sqqqqqqs/5660-final-project/releases">Windows build</a> of the original submission is also available.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="shadow-system.html" class="button">Next: Shadow System</a></li></ul>
-				</div>
-			</section>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="Skyward 实时天空 — 李一锴">Skyward — Yikai Li</title>
+  <meta name="description" content="One cloud field, two shading styles and five weather presets, from clear skies to thunderstorms.">
+  <meta property="og:title" content="Skyward — Yikai Li">
+  <meta property="og:description" content="One cloud field, two shading styles and five weather presets, from clear skies to thunderstorms.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/sky-pbr.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content skyward">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Skyward</span><span lang="zh-CN">Skyward 实时天空</span></h1>
+  <p class="sub"><span lang="en">An atmosphere, cloud and weather system in Unity URP, developed for CIS 5660 Procedural Computer Graphics.</span><span lang="zh-CN">基于 Unity URP 实现实时大气、体积云与动态天气，课程项目为 CIS 5660 程序化计算机图形学。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">Weather presets</span><span lang="zh-CN">天气预设</span></dt><dd>5</dd></div><div><dt><span lang="en">Shading styles</span><span lang="zh-CN">着色风格</span></dt><dd>2</dd></div><div><dt><span lang="en">Sky pass · weather map caching</span><span lang="zh-CN">天气图缓存前后 · 天空通道</span></dt><dd>8.89 → 0.89 ms</dd></div></dl>
+  <div class="reel clips1"><figure><video controls preload="none" playsinline poster="assets/rendering/sky-poster.jpg" aria-label="Skyward · Day, night and weather" data-zh-aria-label="Skyward · 昼夜与天气"><source src="videos/skyward.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Skyward · Day, night and weather</span><span lang="zh-CN">Skyward · 昼夜与天气</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">From daylight to dusk</span><span lang="zh-CN">从白昼到黄昏</span></h2>
+    <p><span lang="en">Following Hillaire’s atmosphere model, lookup textures store transmittance, multiple scattering and the sky view. The sun and ambient lighting sample the same data so the ground follows the color of the sky. Stars, a moon and automatic exposure complete the night transition.</span><span lang="zh-CN">采用 Hillaire 大气模型，用查找表存储透射率、多重散射和天空视图。太阳光和环境光共享大气数据，让地面的色调跟随天空变化。夜晚加入月亮、星空与自动曝光。</span></p>
+    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/sky-day.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-day.jpg" alt="Day" data-zh-alt="白昼"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Day</span><span lang="zh-CN">白昼</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-sunset.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-sunset.jpg" alt="Sunset" data-zh-alt="黄昏"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Sunset</span><span lang="zh-CN">黄昏</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-night.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-night.jpg" alt="Night" data-zh-alt="夜晚"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Night</span><span lang="zh-CN">夜晚</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Building weather from noise</span><span lang="zh-CN">从噪声生成天气</span></h2>
+    <p><span lang="en">Curl noise distorts a 2D weather map that controls cloud type and coverage. A ray marcher samples baked Perlin–Worley noise through the cloud layer. Beer–Lambert extinction, a dual-lobe phase function and approximate multiple scattering give the clouds depth.</span><span lang="zh-CN">用旋度噪声扰动二维天气图来控制云型和覆盖率。沿视线步进采样烘焙的 Perlin–Worley 噪声，结合 Beer–Lambert 消光、双叶相函数与近似多重散射表现云层厚度。</span></p>
+    <div class="shots s4"><figure><a class="zoom-in" href="assets/rendering/sky-cloudy.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-cloudy.jpg" alt="Cloudy" data-zh-alt="多云"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Cloudy</span><span lang="zh-CN">多云</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-overcast.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-overcast.jpg" alt="Overcast" data-zh-alt="阴天"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Overcast</span><span lang="zh-CN">阴天</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-storm.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-storm.jpg" alt="Storm" data-zh-alt="风暴"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Storm</span><span lang="zh-CN">风暴</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-thunderhead.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-thunderhead.jpg" alt="Thunderhead" data-zh-alt="积雨云"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Thunderhead</span><span lang="zh-CN">积雨云</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">One cloud field, two styles</span><span lang="zh-CN">同一片云场，两种风格</span></h2>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/sky-pbr.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-pbr.jpg" alt="Physically based" data-zh-alt="物理着色"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Physically based</span><span lang="zh-CN">物理着色</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/sky-toon.jpg"><img loading="lazy" width="1200" height="600" src="assets/rendering/sky-toon.jpg" alt="Toon" data-zh-alt="卡通着色"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon</span><span lang="zh-CN">卡通着色</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Why the 2D map mattered</span><span lang="zh-CN">二维天气图为什么这么耗时？</span></h2>
+    <p><span lang="en">The timing panel exposed repeated weather calculations at hundreds of ray samples per pixel. Generating the weather map once per frame cut this version of the 1080p sky pass from 8.89 to 0.89 ms. The table tracks an early optimization pass, before adding finer cloud detail.</span><span lang="zh-CN">计时面板显示，每个像素的数百个步进采样点都会重复计算天气。改为每帧只生成一次天气图后，该版本的 1080p 天空通道从 8.89 降至 0.89 ms。下表记录的是增加云层细节之前的阶段性测试。</span></p>
+    <div class="overflow" tabindex="0"><table>
+      <thead><tr><th><span lang="en">Sky pass, heavy cloud cover, 1080p</span><span lang="zh-CN">1080p 厚云场景 · 天空通道</span></th><th><span lang="en">GPU time</span><span lang="zh-CN">GPU 耗时</span></th></tr></thead>
+      <tbody><tr><td><span lang="en">Everything per pixel</span><span lang="zh-CN">逐像素计算</span></td><td>27.72 ms</td></tr><tr><td><span lang="en">+ baked 3D noise</span><span lang="zh-CN">烘焙三维噪声</span></td><td>8.89 ms</td></tr><tr><td><span lang="en">+ weather map baked once per frame</span><span lang="zh-CN">每帧生成一次天气图</span></td><td>0.89 ms</td></tr><tr><td><span lang="en">+ atmosphere lookup textures</span><span lang="zh-CN">使用大气查找表</span></td><td>0.59 ms</td></tr><tr><td><span lang="en">+ half-resolution clouds</span><span lang="zh-CN">云层采用半分辨率</span></td><td>0.12 ms</td></tr></tbody>
+    </table></div>
+    <div class="shots s1"><figure><a class="zoom-in" href="assets/rendering/sky-debug.jpg"><img loading="lazy" width="1200" height="675" src="assets/rendering/sky-debug.jpg" alt="Timing panel, atmosphere textures and weather map" data-zh-alt="计时面板、大气查找表与天气图"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Timing panel, atmosphere textures and weather map</span><span lang="zh-CN">计时面板、大气查找表与天气图</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Refining the cloud tops</span><span lang="zh-CN">增加云顶细节</span></h2>
+    <p><span lang="en">After feedback on the smooth cloud tops, the shader began sampling all three Worley octaves and computing self-shadowing between billows. The updated cloud pass took about 0.75 ms in cloudy weather and 1.7 ms in a storm in the editor at 1566 × 880.</span><span lang="zh-CN">针对云顶过于平滑的反馈，着色器改用全部三个频率的 Worley 噪声，并增加云团间的自阴影。更新后在编辑器 1566 × 880 分辨率下，云层通道的多云场景约为 0.75 ms，风暴场景约为 1.7 ms。</span></p>
+    <div class="shots s1"><figure><a class="zoom-in" href="assets/rendering/sky-tops.jpg"><img loading="lazy" width="1200" height="336" src="assets/rendering/sky-tops.jpg" alt="Original cloud tops on the left, refined detail on the right" data-zh-alt="左侧为原始云顶，右侧为增加细节后的结果"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Original cloud tops on the left, refined detail on the right</span><span lang="zh-CN">左侧为原始云顶，右侧为增加细节后的结果</span></figcaption></figure></div>
+    <p><span lang="en">Thin clouds still shimmer in motion at long distances. Terrain shadows from the clouds are also a remaining limitation.</span><span lang="zh-CN">远处的薄云在运动中仍有轻微闪烁，云层尚未向地面投影。</span></p>
+  </section>
+  <p class="references"><span lang="en">References include Hillaire (2016, 2020), Schneider and Vos (2015), Wrenninge et al. (2013) and Bridson et al. (2007). The repository contains the full list.</span><span lang="zh-CN">参考 Hillaire（2016、2020）、Schneider 与 Vos（2015）、Wrenninge 等（2013）、Bridson 等（2007）。完整文献见代码仓库。</span></p><div class="reading-links"><a href="https://github.com/sqqqqqqs/5660-final-project" target="_blank" rel="noopener noreferrer"><span lang="en">Source and references</span><span lang="zh-CN">源码与参考文献</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/sqqqqqqs/5660-final-project/releases" target="_blank" rel="noopener noreferrer"><span lang="en">Original Windows build</span><span lang="zh-CN">原版 Windows 构建</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  <a class="next-case" href="shadow-system.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Character Shadows</span><span lang="zh-CN">级联与角色阴影</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>

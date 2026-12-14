@@ -1,37 +1,74 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>Cascaded and Per-Character Shadows in Two Engines - Yikai Li</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/project.css" />
-	</head>
-	<body>
-		<header id="header">
-			<a href="index.html" class="title">Yikai Li</a>
-			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
-		</header>
-		<div id="wrapper">
-			<section class="wrapper style1 project">
-				<div class="inner">
-<h1>Cascaded and Per-Character Shadows in Two Engines</h1>
-<p>Unity 6 / URP 17 RenderGraph and Unreal Engine 5.7 RDG, sharing one HLSL file</p>
-<figure><video style="aspect-ratio: 1920 / 620" controls preload="none" playsinline poster="assets/rendering/shadow-poster.jpg"><source src="videos/shadows.mp4" type="video/mp4" /></video><figcaption>Unity on the left, Unreal on the right (captions in Chinese)</figcaption></figure>
-<h2>Highlights</h2>
-<ul><li>Wrote cascaded shadow maps and a per-character shadow map from scratch, in <b>both Unity and Unreal</b>.</li><li>Shadow error on characters falls from <b>6.5% to 2.3%</b> in Unity, measured against ray-traced shadows.</li><li>Costs an extra <b>0.20 ms</b> of GPU time in Unity and <b>0.10 ms</b> in Unreal.</li></ul>
-<h2>The problem: close-ups</h2>
-<p>Cascades have to cover about a hundred metres. In a close-up, one shadow texel is still 6.65 mm wide, so the shadow of the chin on the neck turns into a blur.</p><p>I give each character its own 1024 map that fits its bones, with texels of about 1.6 mm, and combine it with the cascades.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-neck-engine.jpg" alt="URP cascades" loading="lazy" /><span>URP cascades</span></div><div><img src="assets/rendering/shadow-neck-own.jpg" alt="My shadows" loading="lazy" /><span>My shadows</span></div><div><img src="assets/rendering/shadow-neck-ref.jpg" alt="Ray-traced reference" loading="lazy" /><span>Ray-traced reference</span></div></div></figure>
-<h2>Stable cascades</h2>
-<p>Each cascade uses a bounding sphere, an orientation that depends only on the light, and a centre snapped to whole texels. In my test, shadows stay still while the camera moves and turns. Neighbouring cascades blend over a narrow band.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-texels.jpg" alt="Each square is a 16 × 16 texel block, coloured by cascade" loading="lazy" /><span>Each square is a 16 × 16 texel block, coloured by cascade</span></div><div><img src="assets/rendering/shadow-split.jpg" alt="Same scene: Unity (left), Unreal (right)" loading="lazy" /><span>Same scene: Unity (left), Unreal (right)</span></div></div></figure>
-<h2>Measuring quality</h2>
-<p>"It looks better" is not enough, so a hardware ray-traced mask is the reference. Every parameter, such as split, bias and filter size, was chosen by its measured error.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-err-engine.jpg" alt="Error: URP cascades" loading="lazy" /><span>Error: URP cascades</span></div><div><img src="assets/rendering/shadow-err-own.jpg" alt="Error: my shadows" loading="lazy" /><span>Error: my shadows</span></div></div></figure>
-<h2>Optimisation and limits</h2>
-<p>Objects already covered by a finer cascade are skipped in the next one. In Unreal this cuts shadow draws from 1,614 to 773 with no visible change.</p><p>My CPU cost is still higher than the engines': 1.96 ms against 1.18 ms on the Unity main thread, because they cache draw commands and split the work across threads. In production I would keep the engine cascades and add only the per-character map.</p>
-<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work. Timings: RTX 5080 Laptop, 1920 × 1080.</p>
-<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="mobile-vfx.html" class="button">Next: Mobile VFX Optimisation</a></li></ul>
-				</div>
-			</section>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="级联与角色阴影 — 李一锴">Character Shadows — Yikai Li</title>
+  <meta name="description" content="Shared HLSL for Unity and UE5. A dedicated character map cut shadow error from 6.52% to 2.26% in Unity.">
+  <meta property="og:title" content="Character Shadows — Yikai Li">
+  <meta property="og:description" content="Shared HLSL for Unity and UE5. A dedicated character map cut shadow error from 6.52% to 2.26% in Unity.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/shadow-split.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content shadow-system">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Character Shadows</span><span lang="zh-CN">级联与角色阴影</span></h1>
+  <p class="sub"><span lang="en">Cascaded shadows and per-character maps share an HLSL implementation across Unity 6 Render Graph and Unreal Engine 5.7 RDG.</span><span lang="zh-CN">在 Unity 6 Render Graph 和 Unreal Engine 5.7 RDG 中实现级联阴影和角色专用阴影图，共用一套 HLSL。</span></p>
+  <dl class="metrics"><div><dt><span lang="en">Character shadow error · Unity</span><span lang="zh-CN">角色阴影平均误差 · Unity</span></dt><dd>6.52% → 2.26%</dd></div><div><dt><span lang="en">Extra GPU time · Unity</span><span lang="zh-CN">GPU 额外耗时 · Unity</span></dt><dd>+0.20 ms</dd></div><div><dt><span lang="en">Extra GPU time · UE5</span><span lang="zh-CN">GPU 额外耗时 · UE5</span></dt><dd>+0.10 ms</dd></div></dl>
+  <div class="reel clips1"><figure><video controls preload="none" playsinline poster="assets/rendering/shadow-poster.jpg" aria-label="Unity and UE5 · Side by side" data-zh-aria-label="Unity 与 UE5 · 同场景对比"><source src="videos/shadows.mp4" type="video/mp4"></video>
+      <figcaption><span lang="en">Unity and UE5 · Side by side</span><span lang="zh-CN">Unity 与 UE5 · 同场景对比</span></figcaption></figure></div>
+  <section class="chapter"><h2><span lang="en">A sharper shadow under the chin</span><span lang="zh-CN">让下颌在颈部的投影更清晰</span></h2>
+    <p><span lang="en">With cascades covering roughly 100 meters, a shadow texel in the close-up spans 6.65 mm. A 1024 × 1024 map fitted to the character’s bones brings that down to about 1.6 mm. The shader combines this local detail with the world cascades.</span><span lang="zh-CN">级联阴影需要覆盖约百米范围，特写中每个阴影纹素仍有 6.65 mm 宽。用角色骨骼拟合 1024 × 1024 的专用阴影图后，纹素宽度约为 1.6 mm，再将局部阴影与场景级联合成。</span></p>
+    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/shadow-neck-engine.jpg"><img loading="lazy" width="640" height="360" src="assets/rendering/shadow-neck-engine.jpg" alt="URP cascades" data-zh-alt="URP 级联阴影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">URP cascades</span><span lang="zh-CN">URP 级联阴影</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/shadow-neck-own.jpg"><img loading="lazy" width="640" height="360" src="assets/rendering/shadow-neck-own.jpg" alt="Per-character map + cascades" data-zh-alt="角色专用阴影图与级联"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Per-character map + cascades</span><span lang="zh-CN">角色专用阴影图与级联</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/shadow-neck-ref.jpg"><img loading="lazy" width="640" height="360" src="assets/rendering/shadow-neck-ref.jpg" alt="Ray-traced reference" data-zh-alt="光追参考"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Ray-traced reference</span><span lang="zh-CN">光追参考</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Keeping cascades stable</span><span lang="zh-CN">稳定级联投影</span></h2>
+    <p><span lang="en">Each cascade fits a bounding sphere. Its orientation follows the light, and its center snaps to whole texels as the camera moves. A narrow band blends adjacent cascades to hide the transition.</span><span lang="zh-CN">用包围球拟合每一级阴影范围，投影朝向只由光源决定。相机移动时，将中心对齐到整纹素，在相邻级联之间设置窄混合区以减轻切换痕迹。</span></p>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/shadow-texels.jpg"><img loading="lazy" width="800" height="438" src="assets/rendering/shadow-texels.jpg" alt="Cascade colors on a 16 × 16 texel grid" data-zh-alt="以 16 × 16 纹素为单位显示级联范围"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Cascade colors on a 16 × 16 texel grid</span><span lang="zh-CN">以 16 × 16 纹素为单位显示级联范围</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/shadow-split.jpg"><img loading="lazy" width="1200" height="625" src="assets/rendering/shadow-split.jpg" alt="Unity on the left, UE5 on the right" data-zh-alt="左侧 Unity，右侧 UE5"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Unity on the left, UE5 on the right</span><span lang="zh-CN">左侧 Unity，右侧 UE5</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">Measuring shadow error</span><span lang="zh-CN">对照光追结果测量误差</span></h2>
+    <p><span lang="en">Hardware ray-traced shadow masks provide a reference for choosing cascade splits, bias and filter radius. Across five Unity viewpoints the mean character shadow error fell from 6.52% to 2.26%. Timings use an RTX 5080 Laptop GPU at 1920 × 1080.</span><span lang="zh-CN">以硬件光追生成的阴影遮罩作为参考，比较级联划分、偏移与滤波半径。Unity 五个视角的角色阴影平均误差从 6.52% 降至 2.26%。计时使用 RTX 5080 Laptop GPU，分辨率为 1920 × 1080。</span></p>
+    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/shadow-err-engine.jpg"><img loading="lazy" width="800" height="438" src="assets/rendering/shadow-err-engine.jpg" alt="URP cascade error" data-zh-alt="URP 级联阴影误差"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">URP cascade error</span><span lang="zh-CN">URP 级联阴影误差</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/shadow-err-own.jpg"><img loading="lazy" width="800" height="438" src="assets/rendering/shadow-err-own.jpg" alt="Error with the character map" data-zh-alt="加入角色阴影图后的误差"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Error with the character map</span><span lang="zh-CN">加入角色阴影图后的误差</span></figcaption></figure></div>
+  </section><section class="chapter"><h2><span lang="en">The CPU trade-off</span><span lang="zh-CN">CPU 开销与取舍</span></h2>
+    <p><span lang="en">Skipping objects already covered by finer cascades reduced UE5 shadow draws from 1,614 to 773. In Unity the custom path still took 1.96 ms on the main thread versus 1.18 ms for the engine path. A production integration could keep the native cascades and add only the character map.</span><span lang="zh-CN">跳过已由精细级联完整覆盖的物体后，UE5 阴影绘制次数从 1,614 降至 773。Unity 自定义路径的主线程耗时仍为 1.96 ms，高于引擎原生的 1.18 ms。实际接入项目时，可以保留引擎级联，只增补角色专用阴影图。</span></p>
+  </section>
+  <div class="reading-links"><span lang="en">Character model</span><span lang="zh-CN">角色模型</span> <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> alex94i60 · CC Attribution</div>
+  <a class="next-case" href="shader-variants.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Shader Variant Analyzer</span><span lang="zh-CN">Shader 变体分析与裁剪</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>

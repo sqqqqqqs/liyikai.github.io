@@ -1,548 +1,206 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Hyperspace by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="李一锴 — 实时渲染与技术美术">Yikai Li — Real-time Rendering &amp; Technical Art</title>
+  <meta name="description" content="Graphics programming and technical art by Yikai Li. Real-time demos, rendering techniques and performance measurements in Unity and Unreal Engine.">
+  <meta property="og:title" content="Yikai Li — Real-time Rendering &amp; Technical Art">
+  <meta property="og:description" content="Graphics programming and technical art by Yikai Li. Real-time demos, rendering techniques and performance measurements in Unity and Unreal Engine.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/sky-sunset.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="home" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <img class="sky" alt="" fetchpriority="high" src="assets/rendering/sky-sunset.jpg">
+    <div class="wrap hero-content">
+      <div class="eyebrow"><span lang="en">University of Pennsylvania · CGGT ’27</span><span lang="zh-CN">宾夕法尼亚大学 · 计算机图形学与游戏技术 · 2027 届</span></div>
+      <h1 id="headline"><span lang="en">Real-time Rendering<br><em>&amp;</em> Technical Art</span><span lang="zh-CN">实时渲染<br><em>&amp;</em> 技术美术</span></h1>
+      <div class="hero-links">
+        <a class="primary" href="#rendering"><span lang="en">Explore projects</span><span lang="zh-CN">浏览项目</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        <a class="watch" data-demo="skyward" href="videos/skyward.mp4"><span class="circle"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></span><span lang="en">Watch Skyward</span><span lang="zh-CN">播放 Skyward 演示</span></a>
+      </div>
+    </div>
+    <div class="sky-switch">
+      <a href="skyward.html">Skyward</a><span class="slash">/</span>
+      <span class="weather" aria-live="polite"><span data-sky="assets/rendering/sky-sunset.jpg" ><span lang="en">Sunset</span><span lang="zh-CN">落日</span></span><span data-sky="assets/rendering/sky-cloudy.jpg" hidden><span lang="en">Cloudy</span><span lang="zh-CN">多云</span></span><span data-sky="assets/rendering/sky-toon.jpg" hidden><span lang="en">Toon</span><span lang="zh-CN">卡通</span></span><span data-sky="assets/rendering/sky-night.jpg" hidden><span lang="en">Night</span><span lang="zh-CN">夜晚</span></span></span>
+      <button type="button" aria-label="Previous sky" data-zh-aria-label="上一种天空" data-step="-1"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" aria-label="Next sky" data-zh-aria-label="下一种天空" data-step="1"><svg class="icon right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+  <section id="rendering" class="wrap section">
+    <div class="section-head">
+      <h2><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></h2>
+      <div class="filters" role="group" aria-label="Filter projects" data-zh-aria-label="筛选项目"><button type="button" data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="zh-CN">全部</span></button><button type="button" data-filter="rendering" aria-pressed="false"><span lang="en">Rendering</span><span lang="zh-CN">渲染</span></button><button type="button" data-filter="performance" aria-pressed="false"><span lang="en">Performance</span><span lang="zh-CN">性能</span></button><button type="button" data-filter="tools" aria-pressed="false"><span lang="en">Tools</span><span lang="zh-CN">工具</span></button></div>
+    </div>
+    <div class="cards">
+    <article class="project toon-rendering" data-groups="rendering">
+      <div class="visual"><img src="assets/rendering/cover-toon.jpg" alt="" ><a class="play" href="videos/toon-unity.mp4" data-demo="toon-rendering" aria-label="Play Toon Character Rendering demo" data-zh-aria-label="播放二次元角色渲染演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+      <div class="stack">Unity URP · UE5 · HLSL</div>
+      <h3><a href="toon-rendering.html"><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">Face shadows driven by an SDF in Unity, with a custom shading model and compute outlines in UE5.</span><span lang="zh-CN">用面部 SDF 控制明暗交界，在 UE5 延迟管线中扩展 Toon 着色模型与 RDG 描边。</span></p>
+    </article>
+<article class="project gpu-driven-rendering" data-groups="performance">
+      <div class="visual"><img src="assets/rendering/gpu-ruins.jpg" alt="" ><a class="play" href="videos/gpu-culling.mp4" data-demo="gpu-driven-rendering" aria-label="Play GPU-Driven Rendering demo" data-zh-aria-label="播放GPU 驱动渲染演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+      <div class="stack">Unity 6 · Compute · D3D12</div>
+      <h3><a href="gpu-driven-rendering.html"><span lang="en">GPU-Driven Rendering</span><span lang="zh-CN">GPU 驱动渲染</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">Two-phase Hi-Z culling cut GPU frame time from 1.60 to 0.42 ms in a scene with 1.07 million instances.</span><span lang="zh-CN">107 万实例的废墟场景中，双阶段 Hi-Z 剔除将整帧 GPU 耗时从 1.60 降至 0.42 ms。</span></p>
+    </article>
+<article class="project mobile-vfx" data-groups="performance">
+      <div class="visual"><img src="assets/rendering/vfx-after.jpg" alt="" ><a class="play" href="videos/mobile-vfx.mp4" data-demo="mobile-vfx" aria-label="Play Mobile VFX Optimization demo" data-zh-aria-label="播放移动端特效优化演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+      <div class="stack">Unity 6 · Android · Vulkan</div>
+      <h3><a href="mobile-vfx.html"><span lang="en">Mobile VFX Optimization</span><span lang="zh-CN">移动端特效优化</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">Tighter particle meshes and a merged render pass brought a post-explosion frame down from 15 to 9 ms on Android.</span><span lang="zh-CN">用六边形粒子、过度绘制预算和渲染通道合并，将安卓实机爆炸后的 GPU 帧耗时从 15 降到 9 ms。</span></p>
+    </article>
+<article class="project skyward" data-groups="rendering">
+      <div class="visual"><img src="assets/rendering/sky-pbr.jpg" alt="" loading="lazy"><a class="play" href="videos/skyward.mp4" data-demo="skyward" aria-label="Play Skyward demo" data-zh-aria-label="播放Skyward 实时天空演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+      <div class="stack">Unity URP · HLSL</div>
+      <h3><a href="skyward.html"><span lang="en">Skyward</span><span lang="zh-CN">Skyward 实时天空</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">One cloud field, two shading styles and five weather presets, from clear skies to thunderstorms.</span><span lang="zh-CN">同一片云场支持写实和卡通两种风格，五种天气间可平滑过渡。</span></p>
+    </article>
+<article class="project shadow-system" data-groups="rendering">
+      <div class="visual"><img src="assets/rendering/shadow-split.jpg" alt="" loading="lazy"><a class="play" href="videos/shadows.mp4" data-demo="shadow-system" aria-label="Play Character Shadows demo" data-zh-aria-label="播放级联与角色阴影演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+      <div class="stack">Unity 6 · UE5 · HLSL</div>
+      <h3><a href="shadow-system.html"><span lang="en">Character Shadows</span><span lang="zh-CN">级联与角色阴影</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">Shared HLSL for Unity and UE5. A dedicated character map cut shadow error from 6.52% to 2.26% in Unity.</span><span lang="zh-CN">Unity 和 UE5 共用一套 HLSL。加入角色专用阴影图后，Unity 角色阴影平均误差从 6.52% 降至 2.26%。</span></p>
+    </article>
+<article class="project shader-variants" data-groups="tools">
+      <div class="visual"><img src="assets/rendering/variants-window.jpg" alt="" loading="lazy"></div>
+      <div class="stack">Unity Editor · C# · URP</div>
+      <h3><a href="shader-variants.html"><span lang="en">Shader Variant Analyzer</span><span lang="zh-CN">Shader 变体分析与裁剪</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p><span lang="en">An editor tool cut shader memory from 29.0 to 6.3 MB in an Android test build. All 24 image pairs matched.</span><span lang="zh-CN">编辑器工具将安卓测试包的 Shader 内存从 29.0 降至 6.3 MB，24 组对照截图逐像素一致。</span></p>
+    </article>
+    </div>
+  </section>
+  <section id="archive" class="wrap section">
+    <div class="section-head"><h2><span lang="en">Project archive</span><span lang="zh-CN">更多项目</span></h2></div>
+    <details id="four">
+    <summary><span class="n">06</span><h3><span lang="en">Graphics, engines &amp; tools</span><span lang="zh-CN">图形、引擎与工具</span></h3><svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <article class="entry" id="project-14">
+      <img src="assets/shellforge.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4>ShellForge</h4><p><span lang="en">An interactive DCC plugin for building procedural geometry with live parameter controls.</span><span lang="zh-CN">在 DCC 软件中调节参数，实时生成和修改几何体。</span></p></div>
+      <div class="entry-links"><a href="https://drive.google.com/file/d/1ACjc_1v_jjsd_Bzjj6c7kwhRQ1TqXuNG/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Demo</span><span lang="zh-CN">演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/sqqqqqqs/CIS6600-ShellForge" target="_blank" rel="noopener noreferrer"><span lang="en">Code</span><span lang="zh-CN">源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-13">
+      <img src="assets/pbr.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4><span lang="en">PBR Shaders</span><span lang="zh-CN">PBR 着色器</span></h4><p><span lang="en">A metallic-roughness workflow in OpenGL and GLSL with image-based lighting and HDR tone mapping.</span><span lang="zh-CN">用 OpenGL 与 GLSL 实现金属度工作流、基于图像的照明与 HDR 色调映射。</span></p></div>
+      <div class="entry-links"><a href="assets/pbr.png" class="zoom-in" data-caption="PBR"><span lang="en">View render</span><span lang="zh-CN">查看效果</span><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a></div>
+    </article>
+<article class="entry" id="project-12">
+      <img src="assets/minecraft.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4>Mini-Minecraft</h4><p><span lang="en">A team voxel project in C++ and OpenGL. My contributions were procedural terrain, caves and post-processing.</span><span lang="zh-CN">C++ 与 OpenGL 体素引擎团队项目，负责程序化地形、洞穴生成与后处理。</span></p></div>
+      <div class="entry-links"><a href="https://drive.google.com/file/d/1Aar_7KF6lboE0l_yK9FeI8_BRlHCHMbr/view" target="_blank" rel="noopener noreferrer"><span lang="en">Demo</span><span lang="zh-CN">演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="three">
+      <img src="assets/engine.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4><span lang="en">2D Game Engine</span><span lang="zh-CN">2D 游戏引擎</span></h4><p><span lang="en">A cross-platform C++ component system with Lua scripting, SDL rendering and Box2D physics.</span><span lang="zh-CN">跨平台 C++ 组件系统，集成 Lua 脚本、SDL 渲染和 Box2D 物理。</span></p></div>
+      <div class="entry-links"><a href="https://youtu.be/FanHvy_WWdA" target="_blank" rel="noopener noreferrer"><span lang="en">Demo</span><span lang="zh-CN">演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/sqqqqqqs/game_engine" target="_blank" rel="noopener noreferrer"><span lang="en">Code</span><span lang="zh-CN">源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-15">
+      <div class="glyph" aria-hidden="true">&lt;/&gt;</div>
+      <div><h4><span lang="en">Graphics Editors</span><span lang="zh-CN">着色器与网格编辑器</span></h4><p><span lang="en">Edit GLSL material parameters, split mesh edges and preview subdivision in OpenGL.</span><span lang="zh-CN">在 OpenGL 中实时编辑材质参数，拆分网格边并预览细分结果。</span></p></div>
+      <div class="entry-links"><a href="https://drive.google.com/file/d/1Cbtjsr44ATOCR-t-RHJR222jbrSpLB1W/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Shader editor</span><span lang="zh-CN">着色器演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://drive.google.com/file/d/1OYmoph8m3icTfLGdUb91d1ayVUQdU9Yk/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Mesh editor</span><span lang="zh-CN">网格演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="five">
+      <div class="glyph" aria-hidden="true">FK</div>
+      <div><h4><span lang="en">Animation Editors</span><span lang="zh-CN">动画工具集</span></h4><p><span lang="en">Tools for joint constraints, spline curves, animation state transitions and GPU particle emitters.</span><span lang="zh-CN">编辑关节约束、样条曲线、动画状态转换与 GPU 粒子发射器。</span></p></div>
+      <div class="entry-links"><a href="https://drive.google.com/file/d/1WvFXLl1_GNIaE8o5wdUaBv09gYdkdTMp/view?usp=drive_link" target="_blank" rel="noopener noreferrer">FK / IK<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://drive.google.com/file/d/1gtQ-XAZ7FNGdliOG8dExEtnEJNgjVcE_/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Curves</span><span lang="zh-CN">曲线</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://drive.google.com/file/d/1E4KAkC3ImxBJRCTWhKzwpGSrm6XlVO15/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Behavior</span><span lang="zh-CN">行为</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://drive.google.com/file/d/1gIy74ZfKt8BQ9B0VaRCGFqSSaaWsfj2F/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span lang="en">Particles</span><span lang="zh-CN">粒子</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+  </details>
+<details id="two">
+    <summary><span class="n">04</span><h3><span lang="en">Games &amp; level design</span><span lang="zh-CN">游戏与关卡设计</span></h3><svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <article class="entry" id="project-10">
+      <img src="assets/piggy.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4>Crafty Piggies 3D</h4><p><span lang="en">Build vehicles on a grid to solve physics puzzles. I worked on levels, models and gameplay code.</span><span lang="zh-CN">组装载具解开物理谜题。负责地图与关卡设计、建模和部分玩法程序。</span></p></div>
+      <div class="entry-links"><a href="https://youtu.be/zd16g53LavQ" target="_blank" rel="noopener noreferrer"><span lang="en">Trailer</span><span lang="zh-CN">预告片</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://shenqiqiqi.itch.io/crafty-piggies-3d" target="_blank" rel="noopener noreferrer">itch.io<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://www.bilibili.com/video/BV1MBkTYJEdL/" target="_blank" rel="noopener noreferrer"><span lang="en">Playthrough</span><span lang="zh-CN">通关视频</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://www.indiedb.com/members/shenqiqiqi/blogs" target="_blank" rel="noopener noreferrer"><span lang="en">Devlog</span><span lang="zh-CN">开发日志</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-9">
+      <img src="assets/rewind.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4>Time Rewind</h4><p><span lang="en">A Unity puzzle platformer where rewinding a jump can reveal a new route.</span><span lang="zh-CN">在跳跃中回溯时间寻找新路径的 Unity 平台解谜游戏。</span></p></div>
+      <div class="entry-links"><a href="https://shenqiqiqi.itch.io/time-rewind" target="_blank" rel="noopener noreferrer">itch.io<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-8">
+      <img src="assets/zelda.png" alt="" width="116" height="72" loading="lazy">
+      <div><h4>NES Zelda · Sea Quest</h4><p><span lang="en">A Unity dungeon study with an additional level, enemy logic, animation and camera controls.</span><span lang="zh-CN">Unity 地牢关卡练习，包含新增关卡、敌人逻辑、动画和镜头控制。</span></p></div>
+      <div class="entry-links"><a href="https://shenqiqiqi.itch.io/nes-legend-of-zelda-sea-quest" target="_blank" rel="noopener noreferrer"><span lang="en">Download</span><span lang="zh-CN">下载</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://shenqiqiqi.itch.io/nes-zelda-legend-sea-quest" target="_blank" rel="noopener noreferrer"><span lang="en">Play in browser</span><span lang="zh-CN">网页试玩</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="gamedesign">
+      <img src="assets/gamedesign.jpg" alt="" width="116" height="72" loading="lazy">
+      <div><h4><span lang="en">Tabletop Game</span><span lang="zh-CN">原创桌游</span></h4><p><span lang="en">A five-round bluffing game where players bid in secret for turn order.</span><span lang="zh-CN">在五轮对局中通过虚张声势和密封竞价争取行动顺序。</span></p></div>
+      <div class="entry-links"><a href="https://www.youtube.com/watch?v=QReqQXPVQu8" target="_blank" rel="noopener noreferrer"><span lang="en">Trailer</span><span lang="zh-CN">预告片</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+  </details>
+<details id="one">
+    <summary><span class="n">03</span><h3><span lang="en">Virtual &amp; augmented reality</span><span lang="zh-CN">虚拟现实与增强现实</span></h3><svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <article class="entry" id="project-7">
+      <img src="assets/repitition.jpg" alt="" width="116" height="72" loading="lazy">
+      <div><h4>RepetitionVR</h4><p><span lang="en">A social simulation built in UE5 where a repeating scenario lets players try different interactions.</span><span lang="zh-CN">UE5 社交模拟，在循环场景中体验不同的互动方式。</span></p></div>
+      <div class="entry-links"><a href="https://sites.google.com/umich.edu/repetvr/home" target="_blank" rel="noopener noreferrer"><span lang="en">Project site</span><span lang="zh-CN">项目网站</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://youtu.be/1cYHYg57jqo" target="_blank" rel="noopener noreferrer"><span lang="en">Trailer</span><span lang="zh-CN">预告片</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-6">
+      <img src="assets/a2go.jpg" alt="" width="116" height="72" loading="lazy">
+      <div><h4>A2-GO!</h4><p><span lang="en">A Unity AR game that turns a walk around the city into a planting and exploration game.</span><span lang="zh-CN">基于真实地图的 Unity AR 游戏，在城市中步行探索与种植。</span></p></div>
+      <div class="entry-links"><a href="https://youtu.be/BWSy4C5II54" target="_blank" rel="noopener noreferrer"><span lang="en">Demo</span><span lang="zh-CN">演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+<article class="entry" id="project-5">
+      <img src="assets/WechatIMG640.jpg" alt="" width="116" height="72" loading="lazy">
+      <div><h4><span lang="en">CSE Simulator</span><span lang="zh-CN">CSE 实验室模拟器</span></h4><p><span lang="en">An interactive recreation of everyday life in a computer lab, built in UE5.</span><span lang="zh-CN">在 UE5 中还原计算机实验室的日常与交互。</span></p></div>
+      <div class="entry-links"><a href="https://youtu.be/rSNGFk0Z4ns" target="_blank" rel="noopener noreferrer"><span lang="en">Demo</span><span lang="zh-CN">演示</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </article>
+  </details>
+  </section>
+  <section id="about" class="wrap section">
+    <h2><span lang="en">About me</span><span lang="zh-CN">关于我</span></h2>
+    <div>
+      <p><span lang="en">I’m Yikai Li, a master’s student in Computer Graphics and Game Technology at the University of Pennsylvania. I work on real-time rendering, GPU performance and tools for artists.</span><span lang="zh-CN">我是李一锴，宾夕法尼亚大学计算机图形学与游戏技术硕士在读，主要关注实时渲染、GPU 性能优化和美术工具开发。</span></p>
+      <p><span lang="en">At Tencent Games, I worked on rendering performance and effect authoring tools as a client development intern on League of Legends: Wild Rift.</span><span lang="zh-CN">曾在腾讯《英雄联盟手游》团队担任客户端开发实习生，参与渲染性能优化和特效工具开发。</span></p>
+      <div class="contacts" id="six"><a href="mailto:liyikai@umich.edu">liyikai@umich.edu<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<template id="toon-rendering"><a href="videos/toon-unity.mp4" data-poster="assets/rendering/toon-full.jpg"><span lang="en">Unity · Face shading and effects</span><span lang="zh-CN">Unity · 面部着色与特效</span></a><a href="videos/toon-ue5.mp4" data-poster="assets/rendering/toon-ue-poster.jpg"><span lang="en">UE5 · Shading model and outlines</span><span lang="zh-CN">UE5 · 着色模型与描边</span></a></template>
+<template id="gpu-driven-rendering"><a href="videos/gpu-culling.mp4" data-poster="assets/rendering/gpu-ruins.jpg"><span lang="en">Hi-Z · Occlusion culling</span><span lang="zh-CN">Hi-Z · 遮挡剔除</span></a><a href="videos/gpu-crowd.mp4" data-poster="assets/rendering/gpu-run.jpg"><span lang="en">Animation · 10,000 characters</span><span lang="zh-CN">动画 · 万名角色的群体动画</span></a></template>
+<template id="mobile-vfx"><a href="videos/mobile-vfx.mp4" data-poster="assets/rendering/vfx-after.jpg"><span lang="en">Android · Overdraw and image quality</span><span lang="zh-CN">安卓实机 · 过度绘制与画质对比</span></a></template>
+<template id="skyward"><a href="videos/skyward.mp4" data-poster="assets/rendering/sky-poster.jpg"><span lang="en">Skyward · Day, night and weather</span><span lang="zh-CN">Skyward · 昼夜与天气</span></a></template>
+<template id="shadow-system"><a href="videos/shadows.mp4" data-poster="assets/rendering/shadow-poster.jpg"><span lang="en">Unity and UE5 · Side by side</span><span lang="zh-CN">Unity 与 UE5 · 同场景对比</span></a></template>
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#rendering">Real-time Rendering</a></li>
-							<li><a href="#one">VR/AR Projects</a></li>
-							<li><a href="#two">Unity Game-dev Projects</a></li>
-							<li><a href="#three">Personal game engine</a></li>
-							<li><a href="#four">Computer Graphics</a></li>
-							<li><a href="#five">Computer Animation</a></li>
-							<li><a href="#gamedesign">Game Design</a></li>
-							<li><a href="#six">Get in touch</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Hi, I'm 李一锴 （Yikai Li）.</h1>
-							<p>This is my Game-dev portfolio</a>.</p>
-							<ul class="actions">
-								<li><a href="#rendering" class="button scrolly">Click here to view my projects for different domains!</a></li>
-							</ul>
-						</div>
-					</section>
-
-				<!-- Real-time Rendering -->
-					<section id="rendering" class="wrapper style2 spotlights">
-						<section>
-							<a href="toon-rendering.html" class="image"><img src="assets/rendering/cover-toon.jpg" alt="Toon Character Rendering" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Toon Character Rendering</h2>
-									<p>Anime-style character rendering built in two engines. In Unity URP: ramp shading, SDF face shadows, hair highlights and shadows, and smoothed outlines. In Unreal Engine 5.7: a custom Toon shading model added to the deferred renderer in engine source, plus an RDG compute outline. Draw calls per character went from 159 to 39.</p>
-									<ul class="actions">
-										<li><a href="videos/toon-unity.mp4" class="button">Watch Unity Demo</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="videos/toon-ue5.mp4" class="button">Watch UE5 Demo</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="toon-rendering.html" class="button">Read Technical Breakdown</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="rendering" class="wrapper style2 spotlights">
-						<section>
-							<a href="gpu-driven-rendering.html" class="image"><img src="assets/rendering/cover-gpu.jpg" alt="GPU-Driven Rendering" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>GPU-Driven Rendering</h2>
-									<p>Culling and crowd animation that run entirely on the GPU, built in Unity 6 with RenderGraph and compute shaders. Two-phase Hi-Z culling over one million instances cuts GPU time from 3.47 ms to 0.42 ms in occluded views. A crowd of 10,000 animated characters renders in 2.4 ms by mixing compute skinning, bone textures and vertex animation textures.</p>
-									<ul class="actions">
-										<li><a href="videos/gpu-culling.mp4" class="button">Watch Culling Demo</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="videos/gpu-crowd.mp4" class="button">Watch Crowd Demo</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="gpu-driven-rendering.html" class="button">Read Technical Breakdown</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="rendering" class="wrapper style2 spotlights">
-						<section>
-							<a href="skyward.html" class="image"><img src="assets/rendering/cover-sky.jpg" alt="Skyward" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Skyward: Procedural Sky, Clouds and Weather</h2>
-									<p>A real-time sky system for Unity URP: physically based atmosphere, ray-marched volumetric clouds, a full day-night cycle and five weather presets, including a thunderstorm with rain and lightning. Profiling and precomputation cut the sky pass from 27.7 ms to 0.12 ms, which left room for more detailed clouds. Includes a toon cloud mode.</p>
-									<ul class="actions">
-										<li><a href="videos/skyward.mp4" class="button">Watch Demo Video</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="skyward.html" class="button">Read Technical Breakdown</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://github.com/sqqqqqqs/5660-final-project" class="button">View on GitHub</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="rendering" class="wrapper style2 spotlights">
-						<section>
-							<a href="shadow-system.html" class="image"><img src="assets/rendering/cover-shadows.jpg" alt="Shadow System in Unity and Unreal" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Shadow System in Unity and Unreal</h2>
-									<p>Cascaded shadow maps and a per-character shadow map written from scratch, running in both Unity 6 (RenderGraph) and Unreal Engine 5.7 (RDG) from one shared HLSL file. Checked against ray-traced shadows: the error on characters in Unity drops from 6.5% to 2.3%.</p>
-									<ul class="actions">
-										<li><a href="videos/shadows.mp4" class="button">Watch Demo Video</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="shadow-system.html" class="button">Read Technical Breakdown</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="rendering" class="wrapper style2 spotlights">
-						<section>
-							<a href="mobile-vfx.html" class="image"><img src="assets/rendering/cover-vfx.jpg" alt="Mobile VFX Optimisation" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Mobile VFX Optimisation</h2>
-									<p>An explosion-heavy effects scene optimised and measured on a real phone. Fitted particle shapes, particle LOD, an overdraw budget and render pass merging for tile-based GPUs cut the heaviest frame from 15.0 ms to 9.0 ms. Verified with Mali hardware counters.</p>
-									<ul class="actions">
-										<li><a href="videos/mobile-vfx.mp4" class="button">Watch Demo Video</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="mobile-vfx.html" class="button">Read Technical Breakdown</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-				<!-- One -->
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/WechatIMG640.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 1: CSE simulator</h2>
-									<p>Create a fantastic CSE laboratory that contains numerous interesting interactions, reflecting life and status of EECS students. The game is made by Unreal Engine5.</p>
-								
-									<ul class="actions">
-										<li><a href="https://youtu.be/rSNGFk0Z4ns" class="button">Click here to see a demo video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-						
-					</section>
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/a2go.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 2: A2-GO!</h2>
-									<p>A mobile app that gains inspirations from 'Pokemon Go!', which implements amusements like walking on actual map, planting seeds, attacking squirrels, currency management and fantastic Augmented Reality Interaction,this game is made by Unity.</p>
-									<ul class="actions">
-										<li><a href="https://youtu.be/BWSy4C5II54" class="button">Click here to see a demo video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/repitition.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 3: RepititionVR</h2>
-									<p>A VR Simulator to Overcome  Social Anxiety and Isolation, embeded with unique interaction systems and interesting looping design, this game is made by Unreal Engine 5.</p>
-									<ul class="actions">
-										<li><a href="https://sites.google.com/umich.edu/repetvr/home" class="button">Click here to review the official website</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://youtu.be/1cYHYg57jqo" class="button">Click here to see the trailor video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-						
-					</section>
-
-
-
-
-					
-
-					<section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/zelda.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 1: Nes Zelda Legend</h2>
-									<p>Use Unity and C# to scratch classic Nes Zelda Legend, implement the dungeon part, and also add interesting Custom level. Main job includes designing movement & animation, enimies, weapon logic, audio effect, UI, camera control, custom level dsign and implementation, map construction. </p>
-									<ul class="actions">
-										<li><a href="https://shenqiqiqi.itch.io/nes-legend-of-zelda-sea-quest" class="button">Click here to download (Windows + Macs)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://shenqiqiqi.itch.io/nes-zelda-legend-sea-quest" class="button">Click here to play online WebGL version</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-						
-					</section>
-					<section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/rewind.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 2: Time Rewind</h2>
-									<p>Use Unity and C# in two weeks to make a platformer game named Time Rewind. Player can rewind the time, go back to previous location as they wish, the levels are set with different themes, including unpredictable danger, impenetrable steel, interactale button and mutated ability. Each level contains well-designed puzzles.</p>
-									<ul class="actions">
-										<li><a href="https://shenqiqiqi.itch.io/time-rewind" class="button">Click here to download (Windows + Macs)</a></li>
-									</ul>
-	
-								</div>
-							</div>
-						</section>
-
-						</section>
-				
-					<section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/piggy.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 3: Crafty Piggies 3D</h2>
-									<p>Use Unity and C# to make a a captivating physics-based game. Players can build custom vehicles using an intuitive grid-based construction system to tackle a variety of exciting puzzles. Responsible for map making, level designing, modeling, and some part of coding.</p>
-									<ul class="actions">
-										<li><a href="https://youtu.be/zd16g53LavQ" class="button">Watch official trailer(on Youtube)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://shenqiqiqi.itch.io/crafty-piggies-3d" class="button">Click here to download (Windows + Macs)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://www.bilibili.com/video/BV1MBkTYJEdL/?spm_id_from=333.337.search-card.all.click&vd_source=65fddd6e44a404b9299a4e424ec9e765" class="button">Full Playthrough Video(Spoiler!!)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://www.indiedb.com/members/shenqiqiqi/blogs" class="button">The Game-Dev Log Link</a></li>
-									</ul>
-
-									
-	
-								</div>
-							</div>
-						</section>
-
-						</section>
-
-				<section id="three" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/engine.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Custom Game Engine</h2>
-									<p>This is a multi-platform (Mac, Windows, and Linux) game engine made from scratch starting from zero.Built in C++, with Lua scripting support. Besides using a component-based architecture for developers, my engine use SDL for all rendering logics, use Box2D for collision detection, raycasting and physics simulation, use Lua/LuaBridge to easily embed lua codes, GLM to professionalize data types. Besides, there's built-in ParticleSystem for effects, Animator for easy animation and NetworkComponent for multi-player local connections.</p>
-									<ul class="actions">
-										<li><a href="https://youtu.be/FanHvy_WWdA" class="button">Watch custom feature video(on Youtube)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://github.com/sqqqqqqs/game_engine" class="button">Click here to download</a></li>
-									</ul>
-									
-
-									
-	
-								</div>
-							</div>
-						</section>
-
-						</section>
-
-					<section id="four" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/minecraft.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Mini-Minecraft</h2>
-									<p>A Minecraft-inspired voxel sandbox built in C++/OpenGL, featuring chunk-based infinite-world streaming, procedural terrain & biome generation driven by multi-noise fields, multithreaded chunk meshing, water rendering, basic player physics & collision, dynamic lighting, and post-processing for improved visual quality. Also includes an in-game crafting system and robust world update logic for efficient real-time interaction.</p>
-									<ul class="actions">
-										<li><a href="https://drive.google.com/file/d/1Aar_7KF6lboE0l_yK9FeI8_BRlHCHMbr/view" class="button">View Demo Video</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://github.com/sqqqqqqs/mini-minecraft-group-deepsleep" class="button">View on GitHub</a></li>
-										（Full version is private, I can grant read-only access.）
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="four" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/pbr.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>PBR Shaders</h2>
-									<p>A physically based rendering (PBR) shader implementation built with OpenGL/GLSL, featuring the Cook-Torrance microfacet BRDF with metallic-roughness workflow, image-based lighting (IBL) with diffuse irradiance and specular pre-filtering, normal mapping, and HDR tone mapping for physically plausible real-time material rendering.</p>
-									<ul class="actions">
-										<li><a href="https://github.com/sqqqqqqs/Physically-based-shaders" class="button">View on GitHub</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="four" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/shellforge.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>ShellForge</h2>
-									<p>A procedural authoring tool developed for CIS 6600 (Advanced Topics in Computer Graphics), implemented as an interactive plugin that lets artists generate and customize complex geometry procedurally with real-time parameter control inside the DCC workflow.</p>
-									<ul class="actions">
-										<li><a href="https://drive.google.com/file/d/1ACjc_1v_jjsd_Bzjj6c7kwhRQ1TqXuNG/view?usp=drive_link" class="button">View Demo Video</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://github.com/sqqqqqqs/CIS6600-ShellForge" class="button">View on GitHub</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-					<section id="four" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Graphics Toolkit Suite</h2>
-							<p>Professional graphics programming tools built with OpenGL/C++. Features specialized editors for shader development and mesh manipulation.</p>
-
-							<p style="margin-top: 1.2em;"><strong>🎨 Shader Editor</strong> - Real-time GLSL shader system featuring post-processing effects, multiple lighting models and material systems, with dynamic real-time material property adjustment.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1Cbtjsr44ATOCR-t-RHJR222jbrSpLB1W/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-
-							<p style="margin-top: 0.8em;"><strong>🔷 Mesh Editor</strong> - Advanced mesh manipulation tool with edge splitting, surface triangulation, subdivision algorithms, visual debugging, and OBJ import functionality.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1OYmoph8m3icTfLGdUb91d1ayVUQdU9Yk/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-						</div>
-					</section>
-
-				<!-- Computer Animation -->
-					<section id="five" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Animation Toolkit Suite</h2>
-							<p>A professional collection of real-time animation tools built with modern graphics APIs. Features four specialized editors for complete animation workflow.</p>
-
-							<p style="margin-top: 1.2em;"><strong>🎮 FK/IK Editor</strong> - Skeletal rigging system with real-time Forward/Inverse Kinematics solving and constraint-based joint manipulation.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1WvFXLl1_GNIaE8o5wdUaBv09gYdkdTMp/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-
-							<p style="margin-top: 0.8em;"><strong>📈 Curve Editor</strong> - Advanced spline tool supporting Bezier, Catmull-Rom curves with interactive keyframe and tangent editing.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1gtQ-XAZ7FNGdliOG8dExEtnEJNgjVcE_/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-
-							<p style="margin-top: 0.8em;"><strong>🎯 Behaviour Editor</strong> - Node-based state machine for animation blending, transitions, and layered animation systems.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1E4KAkC3ImxBJRCTWhKzwpGSrm6XlVO15/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-
-							<p style="margin-top: 0.8em;"><strong>✨ Particle Editor</strong> - GPU-accelerated particle system with customizable emitters, physics, and visual effects.</p>
-							<ul class="actions">
-								<li><a href="https://drive.google.com/file/d/1gIy74ZfKt8BQ9B0VaRCGFqSSaaWsfj2F/view?usp=drive_link" class="button">View Demo</a></li>
-							</ul>
-						</div>
-					</section>
-
-
-					<!-- <section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/a2go.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 2: A2-GO!</h2>
-									<p>A mobile app that gains inspirations from 'Pokemon Go!', which implements amusements like walking on actual map, planting seeds, attacking squirrels, currency management and fantastic Augmented Reality Interaction,this game is made by Unity.</p>
-									<ul class="actions">
-										<li><a href="cse_simulator.zip" class="button">Click here to download (Windows + Macs)</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://youtu.be/BWSy4C5II54" class="button">Click here to see a demo video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section> -->
-					<!-- <section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/repitition.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Project 3: RepititionVR</h2>
-									<p>A VR Simulator to Overcome  Social Anxiety and Isolation, embeded with unique interaction systems and interesting looping design, this game is made by Unreal Engine 5.</p>
-									<ul class="actions">
-										<li><a href="https://sites.google.com/umich.edu/repetvr/home" class="button">Click here to review the official website</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="https://youtu.be/1cYHYg57jqo" class="button">Click here to see the trailor video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-						
-					</section> -->
-
-
-
-
-
-
-
-
-
-
-
-					
-
-
-				<!-- Two -->
-
-
-				<!-- Game Design -->
-					<section id="gamedesign" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="assets/gamedesign.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Game Design: Original Tabletop Game</h2>
-									<p>An original bluffing and auction tabletop game built around a single high-stakes decision: each round, players secretly choose whether to load a bullet, then compete in a sealed-bid auction for firing positions — earlier positions are safer but cost more. Anyone hit is permanently eliminated. Across 5 rounds with escalating payouts and position bonuses, players must balance economy management, risk assessment, and reading their opponents' intentions. Iteratively refined through multiple rounds of playtesting, with tuned payout curves, elimination rules, and auction mechanics.</p>
-									<ul class="actions">
-										<li><a href="https://www.youtube.com/watch?v=QReqQXPVQu8" class="button">View Trailer Video</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-				<!-- Three -->
-					<section id="six" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Get in touch</h2>
-							<p>Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam turpis mauris, eu ultricies erat malesuada quis. Aliquam dapibus, lacus eget hendrerit bibendum, urna est aliquam sem, sit amet imperdiet est velit quis lorem.</p>
-							<div class="split style1">
-								<section>
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="name">Name</label>
-												<input type="text" name="name" id="name" />
-											</div>
-											<div class="field half">
-												<label for="email">Email</label>
-												<input type="text" name="email" id="email" />
-											</div>
-											<div class="field">
-												<label for="message">Message</label>
-												<textarea name="message" id="message" rows="5"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><a href="" class="button submit">Send Message</a></li>
-										</ul>
-									</form>
-								</section>
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>Address</h3>
-											<span>1699 Broadway St<br />
-											Apt 402, MI 48105<br />
-											USA</span>
-										</li>
-										<li>
-											<h3>Email</h3>
-											<a href="#">liyikai@umich.edu</a>
-										</li>
-										<li>
-											<h3>Phone</h3>
-											<span>(734) 882-7695</span>
-										</li>
-										<li>
-											<h3>Social</h3>
-											<ul class="icons">
-												<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-												<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-												<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-												<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-												<li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-											</ul>
-										</li>
-									</ul>
-								</section>
-							</div>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Yikai Li 2024.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
-				</div>
-			</footer>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
