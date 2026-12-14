@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="水彩风格化渲染 — 李一锴">Watercolor Shading — Yikai Li</title>
+  <meta name="description" content="Tinted shadows, hand-drawn contours and a paper finish. Compare outline filters and switch the watercolor pass on and off.">
+  <meta property="og:title" content="Watercolor Shading — Yikai Li">
+  <meta property="og:description" content="Tinted shadows, hand-drawn contours and a paper finish. Compare outline filters and switch the watercolor pass on and off.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/art/watercolor.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
+  <script defer src="assets/js/gpu.js?v=3a74659501"></script>
+  <link rel="stylesheet" href="assets/css/art.css?v=f1050c9796">
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+      <a href="index.html#art"><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content gpu-study art-study watercolor">
+  <div class="study-links">
+    <a class="return" href="index.html#art"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+    <a class="repo-link" aria-label="Watercolor Shading on GitHub (opens in a new tab)" data-zh-aria-label="水彩风格化渲染的 GitHub 项目（在新标签页打开）" href="https://github.com/sqqqqqqs/hw02-stylization" target="_blank" rel="noopener noreferrer"><span lang="en">GitHub project</span><span lang="zh-CN">GitHub 项目</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <h1><span lang="en">Watercolor Shading</span><span lang="zh-CN">水彩风格化渲染</span></h1>
+  <p class="sub"><span lang="en">A study of a watercolor illustration in Unity URP. I used the colors of each model to drive its shadow, highlight and ink, then added a paper finish in screen space.</span><span lang="zh-CN">在 Unity URP 中还原水彩插画的色彩和笔触。从模型固有色推导阴影、高光和墨线颜色，最后在屏幕空间叠加纸张质感。</span></p>
+  <dl class="metrics">
+    <div><dt><span lang="en">Light and shade</span><span lang="zh-CN">明暗配色</span></dt><dd>HSV</dd></div>
+    <div><dt><span lang="en">Default outline filter</span><span lang="zh-CN">默认描边算子</span></dt><dd>Roberts</dd></div>
+    <div><dt><span lang="en">Color palettes</span><span lang="zh-CN">配色方案</span></dt><dd>2</dd></div>
+  </dl>
+    <figure>
+      <video class="art-film" controls playsinline preload="none" poster="assets/art/paper.png" aria-label="Watercolor Shading" data-zh-aria-label="水彩风格化渲染">
+        <source src="videos/watercolor.mp4" type="video/mp4">
+      </video>
+      <figcaption><span lang="en">Unity URP · Turntable and palette changes from the project capture.</span><span lang="zh-CN">Unity URP 实录 · 环绕镜头及配色切换。</span></figcaption>
+    </figure>
+  <section class="chapter" aria-labelledby="paper">
+    <h2 id="paper"><span lang="en">Paper, outlines and palette</span><span lang="zh-CN">纸张、墨线与配色</span></h2>
+    <p><span lang="en">Switch between captures to compare the paper pass, two outline filters and the character palettes. Look at the ear tips and the edges of the leaves.</span><span lang="zh-CN">切换实机截图，对比纸纹开关、两种描边和两套配色。可以重点观察耳尖、叶片边缘和投影。</span></p>
+    <div class="study-select" data-start="1" aria-labelledby="paper">
+      <div class="study-result" id="paper-bare">
+        <h3><span lang="en">No paper</span><span lang="zh-CN">关闭纸纹</span></h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/post_off.jpg"><img loading="lazy" width="1270" height="707" src="assets/art/post_off.jpg" alt="The base toon shading and outlines, before the paper pass." data-zh-alt="关闭水彩后处理，保留分阶着色与描边。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The base toon shading and outlines, before the paper pass.</span><span lang="zh-CN">关闭水彩后处理，保留分阶着色与描边。</span></figcaption></figure>
+    </div>
+      </div>
+      <div class="study-result" id="paper-paper">
+        <h3><span lang="en">Watercolor</span><span lang="zh-CN">水彩纸纹</span></h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/post_on.jpg"><img loading="lazy" width="1282" height="701" src="assets/art/post_on.jpg" alt="The paper pass softens paint edges with a low-frequency UV offset. Grain is strongest in the painted areas." data-zh-alt="低频 UV 扰动模拟颜料向外晕开，着色较深的区域叠加更明显的纸张颗粒。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The paper pass softens paint edges with a low-frequency UV offset. Grain is strongest in the painted areas.</span><span lang="zh-CN">低频 UV 扰动模拟颜料向外晕开，着色较深的区域叠加更明显的纸张颗粒。</span></figcaption></figure>
+    </div>
+      </div>
+      <div class="study-result" id="paper-roberts">
+        <h3>Roberts</h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/robert.jpg"><img loading="lazy" width="1235" height="672" src="assets/art/robert.jpg" alt="Roberts Cross gives a fine line around the ears and leaves. This is the filter used in the final render." data-zh-alt="Roberts Cross 在耳尖和叶片周围形成细线，最终画面采用这套描边。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Roberts Cross gives a fine line around the ears and leaves. This is the filter used in the final render.</span><span lang="zh-CN">Roberts Cross 在耳尖和叶片周围形成细线，最终画面采用这套描边。</span></figcaption></figure>
+    </div>
+      </div>
+      <div class="study-result" id="paper-sobel">
+        <h3>Sobel</h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/sobel.jpg"><img loading="lazy" width="1338" height="719" src="assets/art/sobel.jpg" alt="Sobel samples a wider neighborhood, giving the silhouettes a heavier ink line." data-zh-alt="Sobel 在较大的邻域内采样，外轮廓的墨线更厚。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Sobel samples a wider neighborhood, giving the silhouettes a heavier ink line.</span><span lang="zh-CN">Sobel 在较大的邻域内采样，外轮廓的墨线更厚。</span></figcaption></figure>
+    </div>
+      </div>
+      <div class="study-result" id="paper-normal">
+        <h3><span lang="en">Warm palette</span><span lang="zh-CN">暖色版</span></h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/normal_mode.jpg"><img loading="lazy" width="1249" height="670" src="assets/art/normal_mode.jpg" alt="A warm paper color and blue-violet shadows tie the original palette together." data-zh-alt="原始配色用暖色纸底和偏蓝紫的阴影统一画面。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">A warm paper color and blue-violet shadows tie the original palette together.</span><span lang="zh-CN">原始配色用暖色纸底和偏蓝紫的阴影统一画面。</span></figcaption></figure>
+    </div>
+      </div>
+      <div class="study-result" id="paper-shiny">
+        <h3><span lang="en">Shiny palette</span><span lang="zh-CN">异色版</span></h3>
+    <div class="shots single">
+      <figure><a class="zoom-in" href="assets/art/shiny_mode.jpg"><img loading="lazy" width="1232" height="644" src="assets/art/shiny_mode.jpg" alt="Shiny mode swaps three character textures and shifts the paper grade toward cooler colors." data-zh-alt="异色模式同时切换三个角色的贴图和纸张调色，让画面偏冷。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Shiny mode swaps three character textures and shifts the paper grade toward cooler colors.</span><span lang="zh-CN">异色模式同时切换三个角色的贴图和纸张调色，让画面偏冷。</span></figcaption></figure>
+    </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" aria-labelledby="lines">
+    <h2 id="lines"><span lang="en">Moving the ink without losing the folds</span><span lang="zh-CN">让轮廓抖动，保留稳定的内部线条</span></h2>
+    <p><span lang="en">Relative depth changes locate the silhouette. Normal changes reveal folds inside the model. Only the depth samples receive a stepped noise offset, so the outer line moves like hand-drawn ink while the internal shapes stay readable.</span><span lang="zh-CN">用相对深度差定位外轮廓，用法线变化补出模型内部的转折。仅对深度采样坐标施加分段更新的噪声偏移，让外线产生手绘抖动，内部结构线保持稳定。</span></p>
+    <p><span lang="en">For the silhouette, the shader reads the color on the near side of the edge, darkens it and mixes in navy ink. In HSV space, shadows shift toward blue-violet and highlights toward warm hues.</span><span lang="zh-CN">描外轮廓时取边缘近侧的物体颜色，压暗后与深蓝墨色混合。明暗配色在 HSV 空间中生成，阴影向蓝紫偏移，高光向暖色偏移。</span></p>
+  </section>
+  <section class="chapter" aria-labelledby="core">
+    <h2 id="core"><span lang="en">Synchronizing the gem and its light</span><span lang="zh-CN">让宝石的颜色照到周围</span></h2>
+    <div class="art-pair">
+    <figure>
+      <video controls playsinline preload="none" loop muted poster="assets/art/core.jpg" aria-label="Animated gem close-up" data-zh-aria-label="宝石动画特写">
+        <source src="videos/watercolor-core.mp4" type="video/mp4">
+      </video>
+      <figcaption><span lang="en">Gem shader · Color bands and highlights.</span><span lang="zh-CN">宝石着色器 · 彩色光带与闪点。</span></figcaption>
+    </figure>
+      <div>
+    <p><span lang="en">The gem advances in discrete color steps. Value noise breaks up each band across the facets. A C# component interpolates the neighboring point light through the same colors so that the reflected glow changes smoothly.</span><span lang="zh-CN">宝石的光带按离散时间步推进，值噪声让不同切面的色带边界错开。C# 脚本让邻近点光源沿同一组颜色平滑过渡，保留宝石的逐帧感，同时让周围的光色自然变化。</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="credit art-credits">
+    <p><span lang="en">CIS 5660 · Shading, lighting and post-processing study. Illustration reference by <a class="credit-ref" href="https://twitter.com/caomor/status/1049494055518908416" target="_blank" rel="noopener noreferrer">@caomor</a>. Models under <a class="credit-ref" href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, rendered with custom materials and lighting.</span><span lang="zh-CN">CIS 5660 · 着色、布光与后处理练习。插画参考来自 <a class="credit-ref" href="https://twitter.com/caomor/status/1049494055518908416" target="_blank" rel="noopener noreferrer">@caomor</a>。模型采用 <a class="credit-ref" href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可，展示中重新制作了材质与灯光。</span></p>
+    <p><a class="credit-ref" href="https://sketchfab.com/3d-models/47a04e8d40dd49689bcc6158f1f8a821" target="_blank" rel="noopener noreferrer">Ditto</a>, <a class="credit-ref" href="https://sketchfab.com/3d-models/8d2eef1f8a694a5db5505157794fec83" target="_blank" rel="noopener noreferrer">Oddish</a>, <a class="credit-ref" href="https://sketchfab.com/3d-models/cb3cce8385934fa79373a3a5dd7854bd" target="_blank" rel="noopener noreferrer">Starmie</a> · <a class="credit-ref" href="https://sketchfab.com/nguyenlouis32" target="_blank" rel="noopener noreferrer">nguyenlouis32</a><br><a class="credit-ref" href="https://sketchfab.com/3d-models/eevee-9b7f0605ef1443d5a25757484ca484c7" target="_blank" rel="noopener noreferrer">Eevee</a> · <a class="credit-ref" href="https://sketchfab.com/drewsdigitaldesigns" target="_blank" rel="noopener noreferrer">drewsdigitaldesigns</a><br><a class="credit-ref" href="https://sketchfab.com/3d-models/pokemon-basic-pokeball-9b29539199c14ddea4de7776c4d758df" target="_blank" rel="noopener noreferrer">Pokemon Basic Pokeball</a> · <a class="credit-ref" href="https://sketchfab.com/JMGameDev" target="_blank" rel="noopener noreferrer">JMGameDev</a></p>
+    <p>Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc.</p>
+  </div>
+  <a class="next-case" href="jellyfish.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Procedural Jellyfish</span><span lang="zh-CN">程序化水母动画</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>

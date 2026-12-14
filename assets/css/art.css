@@ -1,0 +1,67 @@
+/* CIS 5660 · Technical art */
+#art .section-head small {color:var(--muted);font-size:14px;letter-spacing:.035em}
+#art .project {display:flex;flex-direction:column;min-width:0}
+#art .project p {margin-bottom:8px}
+#art .repo-link {position:relative;z-index:1;align-self:flex-start;margin-top:auto;font-size:14px}
+#art .visual {aspect-ratio:16/9}
+#art .play {top:12px;right:12px;bottom:auto}
+#art .visual img {object-fit:contain}
+#art .watercolor .visual {background:#dfd3bf}
+#art .watercolor .visual img {object-fit:cover}
+.art-study .metrics {margin-top:30px}
+.art-study .metrics div {min-width:0}
+.art-study .metrics dd {white-space:normal;text-wrap:balance}
+.art-study .art-film {width:100%;height:auto;aspect-ratio:16 / 9;border-radius:9px;object-fit:contain;background:#090a0d}
+.art-study .art-pair {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(26px,4.6vw,72px);margin-top:22px}
+.art-study .art-pair video {width:100%;height:auto;border-radius:9px;background:#0b0c0e;object-fit:contain}
+.art-study .art-pair p:first-child {margin:0}
+.art-study .study-result .shots img {height:auto;aspect-ratio:auto}
+.art-study .study-result .shots {margin:0}
+.art-study .study-options {margin-bottom:16px}
+.watercolor .study-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.watercolor .study-options button {padding-inline:6px}
+.art-study .study-result figcaption {font-size:15px}
+.art-study .art-support {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:clamp(24px,4vw,62px);align-items:center}
+.art-study .art-support svg {width:100%;height:auto;background:#171a20;border-radius:9px}
+.art-study .art-support h4 {font-size:clamp(21px,2vw,28px);font-weight:600;color:var(--accent);line-height:1.3}
+.art-study .art-support p {margin-top:11px}
+.art-study .art-credits a {color:var(--accent);text-underline-offset:3px}
+.art-study .art-credits a:hover {text-decoration:underline}
+.art-study .art-credits p+p {margin-top:9px}
+.art-study .art-credits {overflow-wrap:anywhere}
+.art-study .reel,.art-study .shots {min-width:0}
+.art-study .art-stills {grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.art-study .art-stills figure {min-width:0}
+#fireball img {object-fit:cover}
+@media (min-width:681px) and (max-width:1100px) {
+  #art .cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  #art h3 {font-size:20px}
+  #art .stack {font-size:11px;letter-spacing:0}
+  #art .project p {font-size:14px}
+  #art .section-head {align-items:start;flex-direction:column;gap:7px}
+  #art .play {width:36px;height:36px;top:8px;right:8px}
+  html[lang=en] #art h3 {min-height:2.48em}
+}
+@media (max-width:960px) {
+  .watercolor .study-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:800px) {
+  .art-study .art-pair,.art-study .art-support {grid-template-columns:minmax(0,1fr);gap:20px}
+  .art-study .art-pair figure {max-width:560px;justify-self:center}
+  .art-study .art-support svg {max-height:340px}
+  #art h3 {font-size:18px}
+}
+@media (max-width:680px) {
+  #art .section-head {gap:6px}
+  #art .section-head small {font-size:12px}
+  #art h3 {font-size:22px}
+  .art-study .metrics dd {max-width:56%;text-align:right}
+  .art-study .art-stills {grid-template-columns:minmax(0,1fr);gap:22px}
+  .art-study .study-result figcaption {font-size:14px}
+  .art-study .art-support p {margin-top:8px}
+  .art-study .study-options button {padding-inline:10px}
+  .watercolor .study-options button {padding-inline:4px}
+}
+@media(max-width:420px) {
+  html[lang=en] .watercolor .study-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

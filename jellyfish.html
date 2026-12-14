@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="程序化水母动画 — 李一锴">Procedural Jellyfish — Yikai Li</title>
+  <meta name="description" content="Veins follow the pulsing bell, while cloth and hair constraints give the oral arms and tentacles different rhythms.">
+  <meta property="og:title" content="Procedural Jellyfish — Yikai Li">
+  <meta property="og:description" content="Veins follow the pulsing bell, while cloth and hair constraints give the oral arms and tentacles different rhythms.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/art/jelly-72.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
+  <script defer src="assets/js/gpu.js?v=3a74659501"></script>
+  <link rel="stylesheet" href="assets/css/art.css?v=f1050c9796">
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+      <a href="index.html#art"><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content gpu-study art-study jellyfish">
+  <div class="study-links">
+    <a class="return" href="index.html#art"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+    <a class="repo-link" aria-label="Procedural Jellyfish on GitHub (opens in a new tab)" data-zh-aria-label="程序化水母动画的 GitHub 项目（在新标签页打开）" href="https://github.com/sqqqqqqs/hw03-jellyfish" target="_blank" rel="noopener noreferrer"><span lang="en">GitHub project</span><span lang="zh-CN">GitHub 项目</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <h1><span lang="en">Procedural Jellyfish</span><span lang="zh-CN">程序化水母动画</span></h1>
+  <p class="sub"><span lang="en">A pulsing moon jelly in Houdini. The bell drives the veins and anchors the soft parts, leaving the ends of the tentacles free to trail behind.</span><span lang="zh-CN">用 Houdini 制作海月水母的脉动。伞盖驱动脉络形变和触手根部运动，末端交给动力学模拟，形成滞后和回摆。</span></p>
+  <dl class="metrics">
+    <div><dt><span lang="en">Vein roots</span><span lang="zh-CN">脉络根节点</span></dt><dd>12</dd></div>
+    <div><dt><span lang="en">Target tips</span><span lang="zh-CN">目标末梢</span></dt><dd>60</dd></div>
+    <div><dt><span lang="en">Frames at 24 fps</span><span lang="zh-CN">动画帧数 · 24 fps</span></dt><dd>130</dd></div>
+  </dl>
+    <figure>
+      <video class="art-film" controls playsinline preload="none" loop muted poster="assets/art/jelly-72.jpg" aria-label="Procedural Jellyfish" data-zh-aria-label="程序化水母动画">
+        <source src="videos/jellyfish.mp4" type="video/mp4">
+      </video>
+      <figcaption><span lang="en">Houdini viewport · 130 cached frames at 24 fps. The clip loops so you can follow the tentacle tips.</span><span lang="zh-CN">Houdini 视口实录 · 130 帧，24 fps。循环播放时可以观察触手末端的滞后。</span></figcaption>
+    </figure>
+  <section class="chapter" aria-labelledby="pulse">
+    <h2 id="pulse"><span lang="en">One pulse, three kinds of motion</span><span lang="zh-CN">伞盖、口腕和触手如何联动</span></h2>
+    <p><span lang="en">Keyframed bends and vertical translation drive the bell. Point Deform transfers that motion to the vein network and four organ rings. The roots of the arms and tentacles follow the bell, while their free ends respond to the simulation.</span><span lang="zh-CN">用关键帧控制伞盖弯曲与上下位移，Point Deform 将运动传给脉络和四个环状器官。口腕和触手只固定根部，其余部分由模拟驱动。</span></p>
+    <div class="shots art-stills">
+      <figure><a class="zoom-in" href="assets/art/jelly-6.jpg"><img loading="lazy" width="1280" height="720" src="assets/art/jelly-6.jpg" alt="Bell spreading outward" data-zh-alt="伞盖向外舒展"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Frame 07 · The bell opens.</span><span lang="zh-CN">第 7 帧 · 伞盖舒展。</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/art/jelly-72.jpg"><img loading="lazy" width="1280" height="720" src="assets/art/jelly-72.jpg" alt="Oral arms elongating as the bell contracts" data-zh-alt="伞盖收缩，口腕向下伸展"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Frame 73 · The arms stretch out.</span><span lang="zh-CN">第 73 帧 · 口腕拉长。</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/art/jelly-114.jpg"><img loading="lazy" width="1280" height="720" src="assets/art/jelly-114.jpg" alt="The tentacles trail beneath the bell" data-zh-alt="触手在伞盖下方回摆"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Frame 115 · The tentacles fan out.</span><span lang="zh-CN">第 115 帧 · 触手向外散开。</span></figcaption></figure>
+    </div>
+    <p><span lang="en">Vellum Cloth preserves folds in the oral arms. For the tentacles, Vellum Hair pins the first two points of each curve to the moving rim. Low bending stiffness and velocity damping let the tips trail and settle.</span><span lang="zh-CN">口腕用 Vellum Cloth 保留褶皱。触手用 Vellum Hair 将每条曲线的前两个点固定到运动的伞缘，再配合较低的弯曲刚度和速度阻尼，让末端自然滞后、回摆。</span></p>
+  </section>
+  <section class="chapter" aria-labelledby="veins">
+    <h2 id="veins"><span lang="en">Branching veins on a deforming surface</span><span lang="zh-CN">让分叉脉络贴合变形的伞盖</span></h2>
+    <p><span lang="en">Python scripts build the node network and select 12 roots and 60 target tips on the resting bell. A noise-weighted shortest-path search connects them across a remeshed surface, producing branches that avoid a regular grid.</span><span lang="zh-CN">用 Python 脚本搭建节点网络，在静止伞盖上选择 12 个根节点和 60 个目标末梢。对表面重新三角化，再加入噪声权重寻找最短路径，让分支避开规则网格走向。</span></p>
+    <p><span lang="en">The script merges shared edges and uses the number of paths through each edge to set the vein radius. More paths give a thicker trunk. After smoothing and sweeping the curves into tubes, Point Deform moves the finished network with the bell, keeping the junctions in place.</span><span lang="zh-CN">合并重叠边，统计共用每条边的路径数量。路径越多，主干越粗。平滑曲线并用 Sweep 生成细管后，利用静止与动画伞盖的对应关系驱动整张脉络，保持分叉点的位置稳定。</span></p>
+  </section>
+  <div class="credit art-credits">
+    <p><span lang="en">CIS 5660 · Houdini, Python and Vellum. The oral arms, tentacles and assembled geometry are cached for viewport playback.</span><span lang="zh-CN">CIS 5660 · Houdini、Python 与 Vellum。口腕、触手和合并后的整体几何分别缓存，用于视口回放。</span></p>
+  </div>
+  <a class="next-case" href="toon-rendering.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>

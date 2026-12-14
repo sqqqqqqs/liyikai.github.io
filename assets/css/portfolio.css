@@ -327,3 +327,17 @@ html:not(.js) .bay-options {display:none}
   .viewer-nav:has(>button:nth-child(3)) button {font-size:12px}
   dialog:has(.viewer-nav>button:nth-child(3)) video {max-height:calc(92dvh - 171px)}
 }
+
+/* Keep the five section shortcuts on one line at tablet widths. */
+@media (min-width:681px) and (max-width:1040px) {
+  .bar {gap:20px}
+  .bar nav {gap:clamp(12px,1.9vw,21px);font-size:14px;white-space:nowrap}
+  .bar .utilities {gap:16px;padding-left:0}
+  .bar .utilities:before {display:none}
+}
+@media (min-width:681px) and (max-width:890px) {
+  .bar .utilities>a {display:none}
+}
+@media (max-width:680px) {
+  html:not(.js) .bar nav {flex-wrap:wrap;gap:0 10px}
+}

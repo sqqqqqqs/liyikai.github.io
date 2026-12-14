@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="程序化建筑生成 — 李一锴">Procedural Buildings — Yikai Li</title>
+  <meta name="description" content="One Houdini asset builds a two-story inn or a four-story townhouse. Supports adapt to each floor’s overhang.">
+  <meta property="og:title" content="Procedural Buildings — Yikai Li">
+  <meta property="og:description" content="One Houdini asset builds a two-story inn or a four-story townhouse. Supports adapt to each floor’s overhang.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/art/timber.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
+  <script defer src="assets/js/gpu.js?v=3a74659501"></script>
+  <link rel="stylesheet" href="assets/css/art.css?v=f1050c9796">
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+      <a href="index.html#art"><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content gpu-study art-study timber">
+  <div class="study-links">
+    <a class="return" href="index.html#art"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+    <a href="#tool" class="repo-link"><span lang="en">HDA walkthrough</span><span lang="zh-CN">HDA 工具演示</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <h1><span lang="en">Procedural Buildings</span><span lang="zh-CN">程序化建筑生成</span></h1>
+  <p class="sub"><span lang="en">A single Houdini Digital Asset builds two half-timbered façades. Floor dimensions drive the layout of windows, balconies, timber frames and supports.</span><span lang="zh-CN">用一个 Houdini 数字资产（HDA）生成两种半木构建筑。逐层调整尺寸和外挑距离，自动排布门窗、阳台、木框架与支撑。</span></p>
+  <dl class="metrics">
+    <div><dt><span lang="en">Building presets</span><span lang="zh-CN">建筑预设</span></dt><dd>2</dd></div>
+    <div><dt><span lang="en">Support rules</span><span lang="zh-CN">支撑类型</span></dt><dd>3</dd></div>
+    <div><dt><span lang="en">Procedural materials</span><span lang="zh-CN">程序化材质</span></dt><dd>7</dd></div>
+  </dl>
+    <div class="shots case-hero">
+      <figure><a class="zoom-in" href="assets/art/street.png"><img width="1280" height="720" src="assets/art/street.png" alt="An inn and townhouse with timber façades on a cobbled street" data-zh-alt="石板街旁的半木构旅店和联排住宅"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Swan Inn and Feathers Town House · Two presets of the same HDA, rendered in Karma.</span><span lang="zh-CN">左侧为两层旅店，右侧为四层联排住宅。两栋建筑来自同一个 HDA，在 Karma 中渲染。</span></figcaption></figure>
+    </div>
+  <section class="chapter" aria-labelledby="tool">
+    <h2 id="tool"><span lang="en">One asset, two rooflines</span><span lang="zh-CN">一套工具，两种建筑轮廓</span></h2>
+    <div class="art-pair">
+    <figure>
+      <video controls playsinline preload="none" poster="assets/art/hda.jpg" aria-label="Houdini building generator demo" data-zh-aria-label="Houdini 建筑工具演示">
+        <source src="videos/timber.mp4" type="video/mp4">
+      </video>
+      <figcaption><span lang="en">Houdini viewport · Switching presets and adjusting the façades.</span><span lang="zh-CN">Houdini 视口实录 · 切换建筑预设并调整立面。</span></figcaption>
+    </figure>
+      <div>
+    <p><span lang="en">Each floor gets a point with dimensions, height and offset. A VEX wrangle divides the walls into bays and places a named module in each bay. The ground floor has one front door. A balcony can only appear upstairs on the street side, with a door behind it.</span><span lang="zh-CN">每层由一个点记录尺寸、高度和偏移。VEX 将墙面划成开间，再按规则放置具名模块。底层只设一个正门，阳台只出现在楼上临街的一侧，并自动配一扇门。</span></p>
+    <p><span lang="en">The roof ridge follows the longer side. The wide inn presents a long eave to the street, while the deep townhouse turns its gable toward the street. Chimneys are placed relative to the ridge.</span><span lang="zh-CN">屋脊默认沿顶层长边布置。宽旅店的长屋檐朝街，进深较大的联排住宅则把山墙转向街道。烟囱以屋脊为基准定位。</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" aria-labelledby="supports">
+    <h2 id="supports"><span lang="en">How far does the floor project?</span><span lang="zh-CN">外挑多远，选哪种支撑？</span></h2>
+    <p><span lang="en">A ray cast inward below each upper post measures the distance to the wall one floor down. Switch the overhang below to see the support selected by the tool.</span><span lang="zh-CN">从上层立柱下方朝楼内发射射线，测量到下一层墙面的距离。切换外挑长度，查看支撑规则示意图中高亮的构件。</span></p>
+    <div class="study-select" data-start="1" aria-labelledby="supports">
+      <div class="study-result" id="supports-block">
+        <h3><span lang="en">Short</span><span lang="zh-CN">短外挑</span></h3>
+        <div class="art-support">
+          <svg viewBox="0 0 408 326" role="img" aria-label="Timber block" data-zh-aria-label="木托" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#303640" stroke-width="1"><path d="M30 66H380 M30 187H380 M30 294H380 M207 23V294 M231 23V294" stroke-dasharray="4 5"/></g>
+            <path d="M30 294H380" stroke="#677384" stroke-width="2"/>
+            <g fill="#ead9b9" stroke="#886046" stroke-width="7" stroke-linejoin="round">
+              <path d="M69 293V184H204V293Z"/>
+              <path d="M69 183V70H228V183Z"/>
+              <path d="M69 76L97 171M69 171L97 76M74 149H227 M147 69V182" fill="none" stroke-width="5"/>
+              <path d="M98 293V219H139V293" fill="#584035"/>
+              <path d="M155 220H184V260H155Z" fill="#647786" stroke-width="4"/>
+            </g>
+            <g transform="translate(106 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g><g transform="translate(165 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g>
+            <path d="M57 69H243 M60 184H239" stroke="#654734" stroke-width="11"/>
+            <path d="M207 57V31 M231 57V31 M207 40H231" stroke="#ffd191" stroke-width="2"/>
+            <path fill="#ffd191" d="M207 40l8 -4v8z M231 40l-8 -4v8z"/>
+            <path d="M206 188H231V204H206Z" fill="#ffd191"/>
+          </svg>
+          <div><h4><span lang="en">Timber block</span><span lang="zh-CN">木托</span></h4>
+    <p><span lang="en">With a small overhang, a short block spans the gap between the lower wall and the edge of the floor.</span><span lang="zh-CN">外挑距离小于木托阈值时，沿墙面法线拉伸一块短木托，填满下层墙面到楼板外沿的间隙。</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="study-result" id="supports-brace">
+        <h3><span lang="en">Medium</span><span lang="zh-CN">中等外挑</span></h3>
+        <div class="art-support">
+          <svg viewBox="0 0 408 326" role="img" aria-label="Diagonal brace" data-zh-aria-label="斜撑" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#303640" stroke-width="1"><path d="M30 66H380 M30 187H380 M30 294H380 M207 23V294 M274 23V294" stroke-dasharray="4 5"/></g>
+            <path d="M30 294H380" stroke="#677384" stroke-width="2"/>
+            <g fill="#ead9b9" stroke="#886046" stroke-width="7" stroke-linejoin="round">
+              <path d="M69 293V184H204V293Z"/>
+              <path d="M69 183V70H271V183Z"/>
+              <path d="M69 76L97 171M69 171L97 76M74 149H270 M147 69V182" fill="none" stroke-width="5"/>
+              <path d="M98 293V219H139V293" fill="#584035"/>
+              <path d="M155 220H184V260H155Z" fill="#647786" stroke-width="4"/>
+            </g>
+            <g transform="translate(106 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g><g transform="translate(165 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g>
+            <path d="M57 69H286 M60 184H282" stroke="#654734" stroke-width="11"/>
+            <path d="M207 57V31 M274 57V31 M207 40H274" stroke="#ffd191" stroke-width="2"/>
+            <path fill="#ffd191" d="M207 40l8 -4v8z M274 40l-8 -4v8z"/>
+            <path d="M209 239L261 188" stroke="#ffd191" stroke-width="10"/>
+          </svg>
+          <div><h4><span lang="en">Diagonal brace</span><span lang="zh-CN">斜撑</span></h4>
+    <p><span lang="en">The brace rests against the lower wall and reaches 80% of the way across the overhang. Its length and orientation come from the two endpoints.</span><span lang="zh-CN">斜撑下端贴住下层墙面，上端伸到外挑长度约 80% 的位置。用两端点之差计算木构件的长度和朝向。</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="study-result" id="supports-post">
+        <h3><span lang="en">Long</span><span lang="zh-CN">长外挑</span></h3>
+        <div class="art-support">
+          <svg viewBox="0 0 408 326" role="img" aria-label="Brace and post" data-zh-aria-label="斜撑与落地柱" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#303640" stroke-width="1"><path d="M30 66H380 M30 187H380 M30 294H380 M207 23V294 M318 23V294" stroke-dasharray="4 5"/></g>
+            <path d="M30 294H380" stroke="#677384" stroke-width="2"/>
+            <g fill="#ead9b9" stroke="#886046" stroke-width="7" stroke-linejoin="round">
+              <path d="M69 293V184H204V293Z"/>
+              <path d="M69 183V70H315V183Z"/>
+              <path d="M69 76L97 171M69 171L97 76M74 149H314 M147 69V182" fill="none" stroke-width="5"/>
+              <path d="M98 293V219H139V293" fill="#584035"/>
+              <path d="M155 220H184V260H155Z" fill="#647786" stroke-width="4"/>
+            </g>
+            <g transform="translate(106 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g><g transform="translate(165 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g><g transform="translate(230 97)" stroke="#694b3b" stroke-width="4"><rect width="33" height="46" fill="#647786"/><path d="M16.5 0V46M0 23H33" stroke-width="2"/></g>
+            <path d="M57 69H330 M60 184H326" stroke="#654734" stroke-width="11"/>
+            <path d="M207 57V31 M318 57V31 M207 40H318" stroke="#ffd191" stroke-width="2"/>
+            <path fill="#ffd191" d="M207 40l8 -4v8z M318 40l-8 -4v8z"/>
+            <path d="M209 268L296 188" stroke="#ffd191" stroke-width="10"/><path d="M312 189 V293" stroke="#ffd191" stroke-width="12"/>
+          </svg>
+          <div><h4><span lang="en">Brace and post</span><span lang="zh-CN">斜撑与落地柱</span></h4>
+    <p><span lang="en">A deep overhang immediately above the ground floor gets a post as well as a brace. Higher floors use the brace alone, so a post never ends in midair.</span><span lang="zh-CN">二楼外挑达到立柱阈值时，在斜撑外侧加一根落地柱。更高楼层只保留斜撑，避免立柱下端悬空。</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p><span lang="en">An early version also added supports to recessed floors. The ray started inside the lower story and hit its far wall. Checking the floor index and rejecting hits whose normal has a dot product below 0.5 with the current wall normal removed the false positives.</span><span lang="zh-CN">早期版本会给内缩楼层误加支撑。此时射线起点位于下层体块内部，命中的是对面那堵墙。现在先检查楼层编号，再排除命中面法线与当前墙面法线点积小于 0.5 的结果。</span></p>
+  </section>
+  <section class="chapter" aria-labelledby="materials">
+    <h2 id="materials"><span lang="en">Consistent texture scale</span><span lang="zh-CN">让不同尺寸的构件共用材质</span></h2>
+    <p><span lang="en">Seven MaterialX materials cover plaster, two woods, glass, roof tiles, bricks and cobbles. Projecting UVs in meters keeps the brick and tile sizes consistent as the building changes shape.</span><span lang="zh-CN">灰泥、深浅两种木材、玻璃、屋瓦、砖墙与石板路共使用七种 MaterialX 程序化材质。按米投射 UV，调整建筑尺寸时，砖块和屋瓦仍保持一致的纹理尺度。</span></p>
+  </section>
+  <div class="credit art-credits">
+    <p><span lang="en">CIS 5660 · Houdini Digital Asset, VEX and MaterialX. Architectural references include the Swan Hotel in Lavenham and the Feathers Hotel in Ludlow.</span><span lang="zh-CN">CIS 5660 · Houdini 数字资产、VEX 与 MaterialX。建筑造型参考拉文纳姆的 Swan Hotel 和勒德洛的 Feathers Hotel。</span></p>
+  </div>
+  <a class="next-case" href="watercolor.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Watercolor Shading</span><span lang="zh-CN">水彩风格化渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>
