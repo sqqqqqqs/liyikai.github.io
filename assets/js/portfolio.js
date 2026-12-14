@@ -56,7 +56,7 @@
     filter.addEventListener('click', () => {
       all('[data-filter]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === filter)));
       const key = filter.dataset.filter;
-      for (const card of all('.project')) {
+      for (const card of all('#rendering .project')) {
         card.hidden = key !== 'all' && !card.dataset.groups.split(' ').includes(key);
       }
     });

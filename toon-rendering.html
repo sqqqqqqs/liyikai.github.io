@@ -18,8 +18,8 @@
       document.documentElement.classList.add('js');
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
-  <script defer src="assets/js/portfolio.js"></script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=9b22bfa17d">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
 </head>
 <body class="case" id="intro">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
@@ -28,6 +28,7 @@
     <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
     <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
       <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
       <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
       <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
     </nav>
@@ -58,12 +59,12 @@
 <button type="button" data-step-id="5" aria-pressed="true"><b>06</b><span lang="en">Final</span><span lang="zh-CN">最终光照</span></button>
     </div>
     <div class="bay-panels" aria-live="polite">
-<figure data-panel-id="0" hidden><a class="zoom-in" href="assets/rendering/bay-layer0.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer0.jpg" alt="Base color" data-zh-alt="基础色"></a><figcaption><span lang="en">The original albedo and eye decals. Compare every step at the same pose and exposure.</span><span lang="zh-CN">基础色与眼部贴片。六张图共用机位、姿势和曝光。</span></figcaption></figure>
-<figure data-panel-id="1" hidden><a class="zoom-in" href="assets/rendering/bay-layer1.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer1.jpg" alt="Face SDF" data-zh-alt="面部 SDF"></a><figcaption><span lang="en">The head-relative light angle drives the face threshold. Hair and clothing use a two-tone half-Lambert response.</span><span lang="zh-CN">在头部局部空间比较光照角与面部阈值。发丝和衣物暂用半兰伯特光照分成明暗两档。</span></figcaption></figure>
-<figure data-panel-id="2" hidden><a class="zoom-in" href="assets/rendering/bay-layer2.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer2.jpg" alt="ILM bias" data-zh-alt="ILM 偏移"></a><figcaption><span lang="en">The green channel offsets the shadow threshold on non-face materials. Look at the collar and the folds of the vest.</span><span lang="zh-CN">用 ILM 绿通道调整非面部材质的明暗分界。对比衣领与背心褶皱处的暗部。</span></figcaption></figure>
-<figure data-panel-id="3" hidden><a class="zoom-in" href="assets/rendering/bay-layer3.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer3.jpg" alt="Ramp" data-zh-alt="Ramp 色阶"></a><figcaption><span lang="en">The lighting term selects a column in the ramp atlas. Materials can use a fixed row or select one with ILM alpha.</span><span lang="zh-CN">用明暗值查找 Ramp 图集的横坐标。材质可指定固定行，也可通过 ILM 的透明通道选行。</span></figcaption></figure>
-<figure data-panel-id="4" hidden><a class="zoom-in" href="assets/rendering/bay-layer4.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer4.jpg" alt="Outline" data-zh-alt="外扩描边"></a><figcaption><span lang="en">An inverted hull extrudes along smoothed normals. Compare the jawline and shoulders with the previous step.</span><span lang="zh-CN">沿烘焙的平滑法线外扩背面，对比下颌与双肩的轮廓。</span></figcaption></figure>
-<figure data-panel-id="5" ><a class="zoom-in" href="assets/rendering/bay-layer5.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-layer5.jpg" alt="Final" data-zh-alt="最终光照"></a><figcaption><span lang="en">The complete shader adds scene and fringe shadows, ambient fill, specular highlights and a warm depth rim.</span><span lang="zh-CN">回到完整着色，加入场景阴影、刘海投影、环境补光、高光与暖色深度边缘光。</span></figcaption></figure>
+<figure data-panel-id="0" hidden><a class="zoom-in" href="assets/rendering/bay-layer0.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer0.jpg" alt="Base color" data-zh-alt="基础色"></a><figcaption><span lang="en">The original albedo and eye decals. Compare every step at the same pose and exposure.</span><span lang="zh-CN">基础色与眼部贴片。六张图共用机位、姿势和曝光。</span></figcaption></figure>
+<figure data-panel-id="1" hidden><a class="zoom-in" href="assets/rendering/bay-layer1.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer1.jpg" alt="Face SDF" data-zh-alt="面部 SDF"></a><figcaption><span lang="en">The head-relative light angle drives the face threshold. Hair and clothing use a two-tone half-Lambert response.</span><span lang="zh-CN">在头部局部空间比较光照角与面部阈值。发丝和衣物暂用半兰伯特光照分成明暗两档。</span></figcaption></figure>
+<figure data-panel-id="2" hidden><a class="zoom-in" href="assets/rendering/bay-layer2.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer2.jpg" alt="ILM bias" data-zh-alt="ILM 偏移"></a><figcaption><span lang="en">The green channel offsets the shadow threshold on non-face materials. Look at the collar and the folds of the vest.</span><span lang="zh-CN">用 ILM 绿通道调整非面部材质的明暗分界。对比衣领与背心褶皱处的暗部。</span></figcaption></figure>
+<figure data-panel-id="3" hidden><a class="zoom-in" href="assets/rendering/bay-layer3.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer3.jpg" alt="Ramp" data-zh-alt="Ramp 色阶"></a><figcaption><span lang="en">The lighting term selects a column in the ramp atlas. Materials can use a fixed row or select one with ILM alpha.</span><span lang="zh-CN">用明暗值查找 Ramp 图集的横坐标。材质可指定固定行，也可通过 ILM 的透明通道选行。</span></figcaption></figure>
+<figure data-panel-id="4" hidden><a class="zoom-in" href="assets/rendering/bay-layer4.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer4.jpg" alt="Outline" data-zh-alt="外扩描边"></a><figcaption><span lang="en">An inverted hull extrudes along smoothed normals. Compare the jawline and shoulders with the previous step.</span><span lang="zh-CN">沿烘焙的平滑法线外扩背面，对比下颌与双肩的轮廓。</span></figcaption></figure>
+<figure data-panel-id="5" ><a class="zoom-in" href="assets/rendering/bay-layer5.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer5.jpg" alt="Final" data-zh-alt="最终光照"></a><figcaption><span lang="en">The complete shader adds scene and fringe shadows, ambient fill, specular highlights and a warm depth rim.</span><span lang="zh-CN">回到完整着色，加入场景阴影、刘海投影、环境补光、高光与暖色深度边缘光。</span></figcaption></figure>
     </div>
   </section>
   <div class="shots s3">

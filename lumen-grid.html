@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="多光源实时渲染 — 李一锴">Multi-Light Rendering — Yikai Li</title>
+  <meta name="description" content="With 5,000 moving lights in Sponza, a depth prepass cut Forward+ GPU time from 19.33 to 5.91 ms.">
+  <meta property="og:title" content="Multi-Light Rendering — Yikai Li">
+  <meta property="og:description" content="With 5,000 moving lights in Sponza, a depth prepass cut Forward+ GPU time from 19.33 to 5.91 ms.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/gpu/atrium.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=9b22bfa17d">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
+  <script defer src="assets/js/gpu.js?v=3a74659501"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content gpu-study lumen-grid">
+  <div class="study-links">
+    <a class="return" href="index.html#gpu"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+    <a class="repo-link" href="https://github.com/sqqqqqqs/Project4-WebGPU-Forward-Plus-and-Clustered-Deferred" target="_blank" rel="noopener noreferrer" aria-label="GitHub source for Multi-Light Rendering (opens in a new tab)" data-zh-aria-label="多光源实时渲染的 GitHub 源码（在新标签页打开）"><span lang="en">GitHub source</span><span lang="zh-CN">GitHub 源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <h1><span lang="en">Multi-Light Rendering</span><span lang="zh-CN">多光源实时渲染</span></h1>
+  <p class="sub"><span lang="en">Forward+ and clustered deferred shading share a light grid. In the Sponza atrium, the faster pipeline changes with the number of lights.</span><span lang="zh-CN">在 Sponza 场景中，Forward+ 和分簇延迟渲染共用同一份光源列表。改变光源数量，比较两条管线的 GPU 开销。</span></p>
+  <dl class="metrics">
+    <div><dt><span lang="en">Moving point lights</span><span lang="zh-CN">动态点光源</span></dt><dd>5,000</dd></div>
+    <div><dt><span lang="en">Forward+ with depth prepass</span><span lang="zh-CN">Forward+ 加深度预处理</span></dt><dd>5.91 ms</dd></div>
+    <div><dt><span lang="en">Clustered deferred</span><span lang="zh-CN">分簇延迟渲染</span></dt><dd>4.92 ms</dd></div>
+  </dl>
+  <div class="reel case-hero">
+    <figure>
+      <video controls playsinline preload="none" poster="assets/gpu/atrium.jpg" aria-label="Multi-Light Rendering" data-zh-aria-label="多光源实时渲染">
+        <source src="videos/lumen-grid.mp4" type="video/mp4">
+      </video>
+      <figcaption><span lang="en">Sponza under moving lights, followed by cluster IDs, depth slices and the light count per cluster.</span><span lang="zh-CN">Sponza 动态光照实录。后半段依次显示分簇编号、深度切片和每簇光源数量。</span></figcaption>
+    </figure>
+  </div>
+  <section class="chapter" aria-labelledby="lighting">
+    <h2 id="lighting"><span lang="en">When does deferred shading win?</span><span lang="zh-CN">多少盏灯时，延迟渲染更快？</span></h2>
+    <p><span lang="en">Switch the light count to compare GPU time for the same camera. The shorter bar is faster.</span><span lang="zh-CN">在同一机位切换光源数量，比较三种方案的 GPU 耗时。条形越短，耗时越低。</span></p>
+    <div class="study-select" data-start="2" aria-labelledby="lighting">
+      <div class="study-result" id="lighting-1000">
+        <h3><span lang="en">1,000 lights</span><span lang="zh-CN">1,000 盏灯</span></h3>
+        <div class="study-chart">
+          <div class="study-bar"><div>Forward+</div><span aria-hidden="true" class="track" style="--amount:100.000%"></span><span class="time">3.40 ms</span></div>
+          <div class="study-bar best"><div><span lang="en">Forward+ with prepass</span><span lang="zh-CN">Forward+ 加深度预处理</span></div><span aria-hidden="true" class="track" style="--amount:43.529%"></span><span class="time">1.48 ms</span></div>
+          <div class="study-bar"><div><span lang="en">Clustered deferred</span><span lang="zh-CN">分簇延迟渲染</span></div><span aria-hidden="true" class="track" style="--amount:59.412%"></span><span class="time">2.02 ms</span></div>
+        </div>
+    <p><span lang="en">At 1,000 lights, Forward+ with a prepass finished 0.54 ms ahead of clustered deferred shading.</span><span lang="zh-CN">1,000 盏灯时，带深度预处理的 Forward+ 比分簇延迟渲染快 0.54 ms。</span></p>
+      </div>
+      <div class="study-result" id="lighting-3000">
+        <h3><span lang="en">3,000 lights</span><span lang="zh-CN">3,000 盏灯</span></h3>
+        <div class="study-chart">
+          <div class="study-bar"><div>Forward+</div><span aria-hidden="true" class="track" style="--amount:100.000%"></span><span class="time">11.40 ms</span></div>
+          <div class="study-bar"><div><span lang="en">Forward+ with prepass</span><span lang="zh-CN">Forward+ 加深度预处理</span></div><span aria-hidden="true" class="track" style="--amount:33.509%"></span><span class="time">3.82 ms</span></div>
+          <div class="study-bar best"><div><span lang="en">Clustered deferred</span><span lang="zh-CN">分簇延迟渲染</span></div><span aria-hidden="true" class="track" style="--amount:25.965%"></span><span class="time">2.96 ms</span></div>
+        </div>
+    <p><span lang="en">At 3,000 lights, the deferred pass pulled ahead. Each visible pixel runs the light loop once.</span><span lang="zh-CN">增加到 3,000 盏灯后，分簇延迟渲染开始领先。光照阶段只需为每个可见像素执行一次光源循环。</span></p>
+      </div>
+      <div class="study-result" id="lighting-5000">
+        <h3><span lang="en">5,000 lights</span><span lang="zh-CN">5,000 盏灯</span></h3>
+        <div class="study-chart">
+          <div class="study-bar"><div>Forward+</div><span aria-hidden="true" class="track" style="--amount:100.000%"></span><span class="time">19.33 ms</span></div>
+          <div class="study-bar"><div><span lang="en">Forward+ with prepass</span><span lang="zh-CN">Forward+ 加深度预处理</span></div><span aria-hidden="true" class="track" style="--amount:30.574%"></span><span class="time">5.91 ms</span></div>
+          <div class="study-bar best"><div><span lang="en">Clustered deferred</span><span lang="zh-CN">分簇延迟渲染</span></div><span aria-hidden="true" class="track" style="--amount:25.453%"></span><span class="time">4.92 ms</span></div>
+        </div>
+    <p><span lang="en">A depth prepass saved 13.42 ms by rejecting hidden fragments before the expensive light loop. Clustered deferred shading still finished 0.99 ms earlier.</span><span lang="zh-CN">5,000 盏灯时，先写入深度可以在光照计算前排除被遮挡的片元，节省 13.42 ms。分簇延迟渲染又快了 0.99 ms。</span></p>
+      </div>
+    </div>
+    <p class="note"><span lang="en">Sponza · RTX 5080 Laptop · 2560 × 1305 · 16 × 9 × 24 logarithmic grid. WebGPU timestamp queries, averaged over about five seconds per configuration. Each chart scales to the slowest result in that group.</span><span lang="zh-CN">Sponza · RTX 5080 Laptop · 2560 × 1305 · 16 × 9 × 24 对数分簇。使用 WebGPU 时间戳查询，每组取约 5 秒的平均值。条形长度按组内最大值归一化。</span></p>
+  </section>
+  <section class="chapter" aria-labelledby="clusters">
+    <h2 id="clusters"><span lang="en">Which lights reach each pixel?</span><span lang="zh-CN">每个像素需要计算哪些灯？</span></h2>
+    <p><span lang="en">A compute shader tests each light sphere against the bounds of each cluster. The two pipelines read the same lists of light indices. In the heatmap, red regions have longer lists and more work per pixel.</span><span lang="zh-CN">计算着色器测试光源包围球与分簇包围盒是否相交，将相交光源的索引写入两条管线共用的列表。热力图中越红的区域，像素要遍历的光源越多。</span></p>
+    <div class="shots s3">
+      <figure><a class="zoom-in" href="assets/gpu/cluster.jpg"><img loading="lazy" width="2000" height="1019" src="assets/gpu/cluster.jpg" alt="Cluster IDs" data-zh-alt="分簇编号"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Cluster IDs</span><span lang="zh-CN">分簇编号</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/gpu/depth.jpg"><img loading="lazy" width="2000" height="1020" src="assets/gpu/depth.jpg" alt="Logarithmic depth slices" data-zh-alt="对数深度切片"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Logarithmic depth slices</span><span lang="zh-CN">对数深度切片</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/gpu/light-count.jpg"><img loading="lazy" width="2000" height="1019" src="assets/gpu/light-count.jpg" alt="Lights per cluster · 1,000 lights" data-zh-alt="每簇光源数 · 1,000 盏灯"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Lights per cluster · 1,000 lights</span><span lang="zh-CN">每簇光源数 · 1,000 盏灯</span></figcaption></figure>
+    </div>
+    <p><span lang="en">In a separate test with 5,000 lights, increasing the grid from 16 × 9 × 24 to 32 × 18 × 48 cut the lighting pass from 4.88 to 3.26 ms. The finer grid needs 113 MB for fixed-capacity light lists.</span><span lang="zh-CN">在另一组 5,000 灯测试里，分簇从 16 × 9 × 24 加密到 32 × 18 × 48，光照阶段从 4.88 降至 3.26 ms。代价是定长光源列表需要约 113 MB 的缓冲区。</span></p>
+  </section>
+  <section class="chapter" aria-labelledby="gbuffer">
+    <h2 id="gbuffer"><span lang="en">Packing the G-buffer</span><span lang="zh-CN">压缩 G-buffer</span></h2>
+    <p><span lang="en">The packed version stores albedo and an octahedral normal in a single <code>rg32uint</code> target. The lighting pass reconstructs position from depth. Color attachments shrink from 12 to 8 bytes per pixel, excluding depth.</span><span lang="zh-CN">将基础色和八面体编码的法线打包进一个 <code>rg32uint</code> 纹理，在光照阶段从深度重建位置。不计深度附件，G-buffer 颜色附件从每像素 12 字节降到 8 字节。</span></p>
+    <p class="note"><span lang="en">The G-buffer pass fell from 0.23 to 0.21 ms. In this view, avoiding repeated lighting work saved far more time.</span><span lang="zh-CN">G-buffer 阶段耗时从 0.23 降至 0.21 ms。这个机位下，减少重复光照计算带来的收益更大。</span></p>
+  </section>
+  <p class="credit">CIS 565 · <span lang="en">LumenGrid · WebGPU renderer built on the course framework with the Sponza scene.</span><span lang="zh-CN">LumenGrid · 基于课程框架开发的 WebGPU 渲染器，使用 Sponza 场景。</span></p>
+  <a class="next-case" href="path-tracer.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">CUDA Path Tracing</span><span lang="zh-CN">CUDA 路径追踪</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>

@@ -18,8 +18,9 @@
       document.documentElement.classList.add('js');
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
-  <script defer src="assets/js/portfolio.js"></script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=9b22bfa17d">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
 </head>
 <body class="home" id="intro">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
@@ -28,6 +29,7 @@
     <a href="#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
     <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
       <a href="#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
       <a href="#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
     </nav>
@@ -98,6 +100,35 @@
       <h3><a href="shader-variants.html"><span lang="en">Shader Variant Analyzer</span><span lang="zh-CN">Shader 变体分析与裁剪</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
       <p><span lang="en">An editor tool cut shader memory from 29.0 to 6.3 MB in an Android test build. All 24 image pairs matched.</span><span lang="zh-CN">编辑器工具将安卓测试包的 Shader 内存从 29.0 降至 6.3 MB，24 组对照截图逐像素一致。</span></p>
     </article>
+    </div>
+  </section>
+  <section id="gpu" class="wrap section" aria-labelledby="gpu-heading">
+    <div class="section-head">
+      <h2 id="gpu-heading"><span lang="en">GPU Programming &amp; Rendering</span><span lang="zh-CN">GPU 编程与渲染算法</span></h2>
+      <small><span lang="en">University of Pennsylvania · CIS 565</span><span lang="zh-CN">宾夕法尼亚大学 · CIS 565</span></small>
+    </div>
+    <div class="cards">
+      <article class="project lumen-grid">
+        <div class="visual"><img loading="lazy" width="2000" height="1018" src="assets/gpu/atrium.jpg" alt="" data-zh-alt=""><a class="play" href="videos/lumen-grid.mp4" data-demo="lumen-grid" aria-label="Play Multi-Light Rendering demo" data-zh-aria-label="播放多光源实时渲染演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+        <div class="stack">WebGPU · Forward+ · Deferred</div>
+        <h3><a href="lumen-grid.html"><span lang="en">Multi-Light Rendering</span><span lang="zh-CN">多光源实时渲染</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p><span lang="en">With 5,000 moving lights in Sponza, a depth prepass cut Forward+ GPU time from 19.33 to 5.91 ms.</span><span lang="zh-CN">在 Sponza 的 5,000 盏动态点光源下，深度预处理让 Forward+ 的 GPU 耗时从 19.33 降至 5.91 ms。</span></p>
+        <a class="repo-link" href="https://github.com/sqqqqqqs/Project4-WebGPU-Forward-Plus-and-Clustered-Deferred" target="_blank" rel="noopener noreferrer" aria-label="GitHub source for Multi-Light Rendering (opens in a new tab)" data-zh-aria-label="多光源实时渲染的 GitHub 源码（在新标签页打开）"><span lang="en">GitHub source</span><span lang="zh-CN">GitHub 源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project path-tracer">
+        <div class="visual"><img loading="lazy" width="1280" height="720" src="assets/gpu/studio.jpg" alt="" data-zh-alt=""></div>
+        <div class="stack">C++ · CUDA · Nsight Systems</div>
+        <h3><a href="path-tracer.html"><span lang="en">CUDA Path Tracing</span><span lang="zh-CN">CUDA 路径追踪</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p><span lang="en">Path compaction cut iteration time by 42% on a triangle mesh. In a simple Cornell box, it nearly doubled the time.</span><span lang="zh-CN">路径压缩让 Cow 网格的单次迭代耗时降低 42%，在开口 Cornell Box 中却让耗时接近翻倍。</span></p>
+        <a class="repo-link" href="https://github.com/sqqqqqqs/Project3-CUDA-Path-Tracer" target="_blank" rel="noopener noreferrer" aria-label="GitHub source for CUDA Path Tracing (opens in a new tab)" data-zh-aria-label="CUDA 路径追踪的 GitHub 源码（在新标签页打开）"><span lang="en">GitHub source</span><span lang="zh-CN">GitHub 源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project gaussian-viewer">
+        <div class="visual"><img loading="lazy" width="1440" height="810" src="assets/gpu/bicycle.jpg" alt="" data-zh-alt=""><a class="play" href="videos/gaussian-viewer.mp4" data-demo="gaussian-viewer" aria-label="Play 3D Gaussian Splatting demo" data-zh-aria-label="播放三维高斯泼溅演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a></div>
+        <div class="stack">WebGPU · WGSL · 3DGS</div>
+        <h3><a href="gaussian-viewer.html"><span lang="en">3D Gaussian Splatting</span><span lang="zh-CN">三维高斯泼溅</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p><span lang="en">Explore a million Gaussians, then switch between point samples and splats to see how screen coverage affects GPU time.</span><span lang="zh-CN">环绕观察由 106 万个高斯组成的自行车场景。切换点云与不同尺寸的高斯，比较细节和绘制开销。</span></p>
+        <a class="repo-link" href="https://github.com/sqqqqqqs/Project5-WebGPU-Gaussian-Splat-Viewer" target="_blank" rel="noopener noreferrer" aria-label="GitHub source for 3D Gaussian Splatting (opens in a new tab)" data-zh-aria-label="三维高斯泼溅的 GitHub 源码（在新标签页打开）"><span lang="en">GitHub source</span><span lang="zh-CN">GitHub 源码</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
     </div>
   </section>
   <section id="archive" class="wrap section">
@@ -197,6 +228,8 @@
   <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
   <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
 </footer>
+<template id="lumen-grid"><a href="videos/lumen-grid.mp4" data-poster="assets/gpu/atrium.jpg"><span lang="en">Multi-Light Rendering</span><span lang="zh-CN">多光源实时渲染</span></a></template>
+<template id="gaussian-viewer"><a href="videos/gaussian-viewer.mp4" data-poster="assets/gpu/bicycle.jpg"><span lang="en">3D Gaussian Splatting</span><span lang="zh-CN">三维高斯泼溅</span></a></template>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <div class="stage"></div>
