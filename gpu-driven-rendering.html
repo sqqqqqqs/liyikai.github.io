@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>GPU-Driven Rendering: Million-Instance Culling and Crowds - Yikai Li</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/project.css" />
+	</head>
+	<body>
+		<header id="header">
+			<a href="index.html" class="title">Yikai Li</a>
+			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
+		</header>
+		<div id="wrapper">
+			<section class="wrapper style1 project">
+				<div class="inner">
+<h1>GPU-Driven Rendering: Million-Instance Culling and Crowds</h1>
+<p>Unity 6 / URP 17, RenderGraph, compute shaders, D3D12</p>
+<div class="pics videos"><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-ruins.jpg"><source src="videos/gpu-culling.mp4" type="video/mp4" /></video><figcaption>Two-phase Hi-Z culling of 1.05 million grass clumps</figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/gpu-run.jpg"><source src="videos/gpu-crowd.mp4" type="video/mp4" /></video><figcaption>Animated crowd of 10,000 characters</figcaption></figure></div>
+<h2>Highlights</h2>
+<ul><li>Culls <b>1.05 million grass clumps and 20,000 rocks</b> on the GPU. In the occluded view only 18,400 instances are drawn, and the GPU frame drops from <b>3.47 to 0.42 ms</b>.</li><li>Animates <b>10,000 characters in a 2.4 ms frame</b> at 1080p, with about 0.05 ms of CPU script time.</li><li>Results are checked against a reference: culling pixel by pixel, skinning vertex by vertex.</li></ul>
+<h2>Two-phase occlusion culling</h2>
+<p>Instance data stays on the GPU. A compute shader does frustum and Hi-Z tests, and indirect draws use the result without any CPU readback.</p><p>Testing only against last frame's depth makes objects pop: in my moving-camera test, 33 of 60 frames had errors. The second phase rebuilds Hi-Z and tests the rejected objects again, and all 60 frames matched the reference.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-top-frustum.jpg" alt="Frustum culling only" loading="lazy" /><span>Frustum culling only</span></div><div><img src="assets/rendering/gpu-top-hiz.jpg" alt="Two-phase Hi-Z" loading="lazy" /><span>Two-phase Hi-Z</span></div><div><img src="assets/rendering/gpu-hiz.jpg" alt="One level of the Hi-Z pyramid" loading="lazy" /><span>One level of the Hi-Z pyramid</span></div></div><figcaption>Top view. Green is drawn. Red is inside the frustum but hidden by walls, so it is skipped.</figcaption></figure>
+<h2>Performance</h2>
+<div class="table-wrapper"><table><thead><tr><th>GPU frame time</th><th>Wide view</th><th>Meadow</th><th>Ruins</th></tr></thead><tbody><tr><td>Draw everything</td><td>3.53 ms</td><td>3.48 ms</td><td>3.47 ms</td></tr><tr><td>GPU frustum</td><td>2.18 ms</td><td>1.61 ms</td><td>1.60 ms</td></tr><tr><td>Two-phase Hi-Z</td><td>1.46 ms</td><td>0.83 ms</td><td>0.42 ms</td></tr></tbody></table></div><p>In the ruins view the main thread takes 0.92 ms, compared with 5.83 ms for a multithreaded Burst version. With only 65,000 clumps the pyramid costs more than it saves, so this is not worth using everywhere.</p>
+<h2>Three ways to animate a crowd</h2>
+<p>I implemented vertex animation textures (VAT), bone textures and compute skinning on the same character, then combined them by distance: compute skinning nearby, bone textures in the middle, VAT far away.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-crowd.jpg" alt="10,000 characters" loading="lazy" /><span>10,000 characters</span></div><div><img src="assets/rendering/gpu-tech.jpg" alt="Technique used per character" loading="lazy" /><span>Technique used per character</span></div></div><figcaption>Red: compute skinning. Yellow: bone texture. Blue: VAT.</figcaption></figure>
+<h2>Correct blending</h2>
+<p>Blending two baked animations moves vertices in straight lines, so arms shrink. The worst case I measured was 39 cm. Nearby characters blend joint rotations on the GPU instead, which reduces it to 1.3 cm.</p><figure><div class="pics"><div><img src="assets/rendering/gpu-fade-linear.jpg" alt="Blending baked matrices" loading="lazy" /><span>Blending baked matrices</span></div><div><img src="assets/rendering/gpu-fade-joint.jpg" alt="Blending joints on the GPU" loading="lazy" /><span>Blending joints on the GPU</span></div></div></figure><div class="table-wrapper"><table><thead><tr><th>Crowd size</th><th>Drawn</th><th>GPU</th><th>Whole frame</th><th>CPU script</th></tr></thead><tbody><tr><td>1,000</td><td>547</td><td>1.41 ms</td><td>1.52 ms</td><td>0.044 ms</td></tr><tr><td>10,000</td><td>2,940</td><td>2.21 ms</td><td>2.37 ms</td><td>0.048 ms</td></tr><tr><td>160,000</td><td>35,523</td><td>12.74 ms</td><td>12.86 ms</td><td>0.111 ms</td></tr></tbody></table></div>
+<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work. All timings: RTX 5080 Laptop, 1920 × 1080.</p>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="shadow-system.html" class="button">Next: Cascaded and Per-Character Shadows in Two Engines</a></li></ul>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

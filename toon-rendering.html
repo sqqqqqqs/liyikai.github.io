@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Toon Character Rendering - Yikai Li</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/project.css" />
+	</head>
+	<body>
+		<header id="header">
+			<a href="index.html" class="title">Yikai Li</a>
+			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
+		</header>
+		<div id="wrapper">
+			<section class="wrapper style1 project">
+				<div class="inner">
+<h1>Toon Character Rendering</h1>
+<p>Unity URP 14 (HLSL / C#) and Unreal Engine 5.7 source build (C++ / RDG)</p>
+<div class="pics videos"><figure><video controls preload="none" playsinline poster="assets/rendering/toon-full.jpg"><source src="videos/toon-unity.mp4" type="video/mp4" /></video><figcaption>Unity version: lighting, close-ups, animation, hit flash and dissolve</figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/toon-ue-poster.jpg"><source src="videos/toon-ue5.mp4" type="video/mp4" /></video><figcaption>Unreal Engine 5 version: custom shading model and outline (captions in Chinese)</figcaption></figure></div>
+<h2>Highlights</h2>
+<ul><li>Built the same anime look in two engines: a forward shader stack in Unity, and a new <b>shading model inside the UE5 deferred renderer</b>.</li><li>Reduced the character from <b>159 to 39 draw calls</b> with no change in the image.</li><li>The UE5 outline costs <b>0.10 to 0.18 ms at 4K</b> (RTX 5080 Laptop).</li></ul>
+<h2>Face shadow from an SDF</h2>
+<p>Real normals give a face broken, noisy shadows. I bake a signed distance field from a few painted shadow shapes, then compare it with the light angle, so the shadow edge stays clean and moves smoothly.</p><figure><div class="pics"><div><img src="assets/rendering/toon-face-ndotl.jpg" alt="Normal-based lighting" loading="lazy" /><span>Normal-based lighting</span></div><div><img src="assets/rendering/toon-face-sdf.jpg" alt="SDF face shadow" loading="lazy" /><span>SDF face shadow</span></div></div></figure>
+<h2>Hair, eyebrows and outlines</h2>
+<p>The fringe casts a short screen-space shadow on the face, and eyebrows show through the hair. The outline uses an inverted hull with smoothed normals baked into the mesh, so it does not split at hard edges.</p><figure><div class="pics"><div><img src="assets/rendering/toon-hair-off.jpg" alt="Without hair shadow" loading="lazy" /><span>Without hair shadow</span></div><div><img src="assets/rendering/toon-hair-on.jpg" alt="With hair shadow" loading="lazy" /><span>With hair shadow</span></div><div><img src="assets/rendering/toon-outline-off.jpg" alt="Without outline" loading="lazy" /><span>Without outline</span></div><div><img src="assets/rendering/toon-outline-on.jpg" alt="With outline" loading="lazy" /><span>With outline</span></div></div></figure>
+<h2>A new shading model in UE5</h2>
+<p>In a deferred renderer the material cannot contain the lighting formula. I added a Toon shading model to the engine: the material writes the shadow colour and edge softness into the GBuffer, and the lighting pass uses my formula. Engine shadows, point lights and sky light keep working.</p><p>The outline is a separate plugin: an RDG compute shader that reads depth, normals and the shading model ID.</p><figure><div class="pics"><div><img src="assets/rendering/toon-ue-lit.jpg" alt="Default Lit" loading="lazy" /><span>Default Lit</span></div><div><img src="assets/rendering/toon-ue-model.jpg" alt="Toon shading model" loading="lazy" /><span>Toon shading model</span></div><div><img src="assets/rendering/toon-ue-outline.jpg" alt="Plus RDG outline" loading="lazy" /><span>Plus RDG outline</span></div></div></figure>
+<h2>What I measured</h2>
+<p>I wrote three versions of the outline. I expected tile classification with indirect dispatch to win. It was slower, because pixels outside the character already exit after one read, and the classification itself takes time.</p><div class="table-wrapper"><table><thead><tr><th>Outline, 4K, face close-up</th><th>GPU time</th></tr></thead><tbody><tr><td>Copy + pixel shader</td><td>0.371 ms</td></tr><tr><td>Compute shader (used)</td><td>0.183 ms</td></tr><tr><td>Tiles + indirect dispatch</td><td>0.256 ms</td></tr></tbody></table></div>
+<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work.</p>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="gpu-driven-rendering.html" class="button">Next: GPU-Driven Rendering</a></li></ul>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

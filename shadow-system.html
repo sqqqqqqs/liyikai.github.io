@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Cascaded and Per-Character Shadows in Two Engines - Yikai Li</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/project.css" />
+	</head>
+	<body>
+		<header id="header">
+			<a href="index.html" class="title">Yikai Li</a>
+			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
+		</header>
+		<div id="wrapper">
+			<section class="wrapper style1 project">
+				<div class="inner">
+<h1>Cascaded and Per-Character Shadows in Two Engines</h1>
+<p>Unity 6 / URP 17 RenderGraph and Unreal Engine 5.7 RDG, sharing one HLSL file</p>
+<figure><video style="aspect-ratio: 1920 / 620" controls preload="none" playsinline poster="assets/rendering/shadow-poster.jpg"><source src="videos/shadows.mp4" type="video/mp4" /></video><figcaption>Unity on the left, Unreal on the right (captions in Chinese)</figcaption></figure>
+<h2>Highlights</h2>
+<ul><li>Wrote cascaded shadow maps and a per-character shadow map from scratch, in <b>both Unity and Unreal</b>.</li><li>Shadow error on characters falls from <b>6.5% to 2.3%</b> in Unity, measured against ray-traced shadows.</li><li>Costs an extra <b>0.20 ms</b> of GPU time in Unity and <b>0.10 ms</b> in Unreal.</li></ul>
+<h2>The problem: close-ups</h2>
+<p>Cascades have to cover about a hundred metres. In a close-up, one shadow texel is still 6.65 mm wide, so the shadow of the chin on the neck turns into a blur.</p><p>I give each character its own 1024 map that fits its bones, with texels of about 1.6 mm, and combine it with the cascades.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-neck-engine.jpg" alt="URP cascades" loading="lazy" /><span>URP cascades</span></div><div><img src="assets/rendering/shadow-neck-own.jpg" alt="My shadows" loading="lazy" /><span>My shadows</span></div><div><img src="assets/rendering/shadow-neck-ref.jpg" alt="Ray-traced reference" loading="lazy" /><span>Ray-traced reference</span></div></div></figure>
+<h2>Stable cascades</h2>
+<p>Each cascade uses a bounding sphere, an orientation that depends only on the light, and a centre snapped to whole texels. In my test, shadows stay still while the camera moves and turns. Neighbouring cascades blend over a narrow band.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-texels.jpg" alt="Each square is a 16 × 16 texel block, coloured by cascade" loading="lazy" /><span>Each square is a 16 × 16 texel block, coloured by cascade</span></div><div><img src="assets/rendering/shadow-split.jpg" alt="Same scene: Unity (left), Unreal (right)" loading="lazy" /><span>Same scene: Unity (left), Unreal (right)</span></div></div></figure>
+<h2>Measuring quality</h2>
+<p>"It looks better" is not enough, so a hardware ray-traced mask is the reference. Every parameter, such as split, bias and filter size, was chosen by its measured error.</p><figure><div class="pics"><div><img src="assets/rendering/shadow-err-engine.jpg" alt="Error: URP cascades" loading="lazy" /><span>Error: URP cascades</span></div><div><img src="assets/rendering/shadow-err-own.jpg" alt="Error: my shadows" loading="lazy" /><span>Error: my shadows</span></div></div></figure>
+<h2>Optimisation and limits</h2>
+<p>Objects already covered by a finer cascade are skipped in the next one. In Unreal this cuts shadow draws from 1,614 to 773 with no visible change.</p><p>My CPU cost is still higher than the engines': 1.96 ms against 1.18 ms on the Unity main thread, because they cache draw commands and split the work across threads. In production I would keep the engine cascades and add only the per-character map.</p>
+<p class="credit">Character model: <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6">Arisa</a> by alex94i60 (CC Attribution). All shaders, tools and rendering code are my own work. Timings: RTX 5080 Laptop, 1920 × 1080.</p>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="mobile-vfx.html" class="button">Next: Mobile VFX Optimisation</a></li></ul>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

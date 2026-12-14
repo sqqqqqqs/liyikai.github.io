@@ -20,6 +20,7 @@
 					<nav>
 						<ul>
 							<li><a href="#intro">Welcome</a></li>
+							<li><a href="#rendering">Real-time Rendering</a></li>
 							<li><a href="#one">VR/AR Projects</a></li>
 							<li><a href="#two">Unity Game-dev Projects</a></li>
 							<li><a href="#three">Personal game engine</a></li>
@@ -41,9 +42,88 @@
 							<h1>Hi, I'm 李一锴 （Yikai Li）.</h1>
 							<p>This is my Game-dev portfolio</a>.</p>
 							<ul class="actions">
-								<li><a href="#one" class="button scrolly">Click here to view my projects for different domains!</a></li>
+								<li><a href="#rendering" class="button scrolly">Click here to view my projects for different domains!</a></li>
 							</ul>
 						</div>
+					</section>
+
+				<!-- Real-time Rendering -->
+					<section id="rendering" class="wrapper style2 spotlights">
+						<section>
+							<a href="toon-rendering.html" class="image"><img src="assets/rendering/cover-toon.jpg" alt="Toon Character Rendering" data-position="center center" /></a>
+							<div class="content">
+								<div class="inner">
+									<h2>Toon Character Rendering</h2>
+									<p>Anime-style character rendering built in two engines. In Unity URP: ramp shading, SDF face shadows, hair highlights and shadows, and smoothed outlines. In Unreal Engine 5.7: a custom Toon shading model added to the deferred renderer in engine source, plus an RDG compute outline. Draw calls per character went from 159 to 39.</p>
+									<ul class="actions">
+										<li><a href="videos/toon-unity.mp4" class="button">Watch Unity Demo</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="videos/toon-ue5.mp4" class="button">Watch UE5 Demo</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="toon-rendering.html" class="button">Read Technical Breakdown</a></li>
+									</ul>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section id="rendering" class="wrapper style2 spotlights">
+						<section>
+							<a href="gpu-driven-rendering.html" class="image"><img src="assets/rendering/cover-gpu.jpg" alt="GPU-Driven Rendering" data-position="center center" /></a>
+							<div class="content">
+								<div class="inner">
+									<h2>GPU-Driven Rendering</h2>
+									<p>Culling and crowd animation that run entirely on the GPU, built in Unity 6 with RenderGraph and compute shaders. Two-phase Hi-Z culling over one million instances cuts GPU time from 3.47 ms to 0.42 ms in occluded views. A crowd of 10,000 animated characters renders in 2.4 ms by mixing compute skinning, bone textures and vertex animation textures.</p>
+									<ul class="actions">
+										<li><a href="videos/gpu-culling.mp4" class="button">Watch Culling Demo</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="videos/gpu-crowd.mp4" class="button">Watch Crowd Demo</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="gpu-driven-rendering.html" class="button">Read Technical Breakdown</a></li>
+									</ul>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section id="rendering" class="wrapper style2 spotlights">
+						<section>
+							<a href="shadow-system.html" class="image"><img src="assets/rendering/cover-shadows.jpg" alt="Shadow System in Unity and Unreal" data-position="center center" /></a>
+							<div class="content">
+								<div class="inner">
+									<h2>Shadow System in Unity and Unreal</h2>
+									<p>Cascaded shadow maps and a per-character shadow map written from scratch, running in both Unity 6 (RenderGraph) and Unreal Engine 5.7 (RDG) from one shared HLSL file. Checked against ray-traced shadows: the error on characters in Unity drops from 6.5% to 2.3%.</p>
+									<ul class="actions">
+										<li><a href="videos/shadows.mp4" class="button">Watch Demo Video</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="shadow-system.html" class="button">Read Technical Breakdown</a></li>
+									</ul>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section id="rendering" class="wrapper style2 spotlights">
+						<section>
+							<a href="mobile-vfx.html" class="image"><img src="assets/rendering/cover-vfx.jpg" alt="Mobile VFX Optimisation" data-position="center center" /></a>
+							<div class="content">
+								<div class="inner">
+									<h2>Mobile VFX Optimisation</h2>
+									<p>An explosion-heavy effects scene optimised and measured on a real phone. Fitted particle shapes, particle LOD, an overdraw budget and render pass merging for tile-based GPUs cut the heaviest frame from 15.0 ms to 9.0 ms. Verified with Mali hardware counters.</p>
+									<ul class="actions">
+										<li><a href="videos/mobile-vfx.mp4" class="button">Watch Demo Video</a></li>
+									</ul>
+									<ul class="actions">
+										<li><a href="mobile-vfx.html" class="button">Read Technical Breakdown</a></li>
+									</ul>
+								</div>
+							</div>
+						</section>
 					</section>
 
 				<!-- One -->

@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Mobile VFX Optimisation - Yikai Li</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/project.css" />
+	</head>
+	<body>
+		<header id="header">
+			<a href="index.html" class="title">Yikai Li</a>
+			<nav><ul><li><a href="index.html#rendering">Projects</a></li><li><a href="index.html#six">Contact</a></li></ul></nav>
+		</header>
+		<div id="wrapper">
+			<section class="wrapper style1 project">
+				<div class="inner">
+<h1>Mobile VFX Optimisation</h1>
+<p>Unity 6 / URP 17 RenderGraph, measured on OPPO Find X8 Pro (Immortalis-G925, Vulkan)</p>
+<figure><video controls preload="none" playsinline poster="assets/rendering/vfx-after.jpg"><source src="videos/mobile-vfx.mp4" type="video/mp4" /></video><figcaption>Side-by-side comparisons and overdraw heat maps (captions in Chinese)</figcaption></figure>
+<h2>Highlights</h2>
+<ul><li>Cut the heaviest frame from <b>15.0 to 9.0 ms</b> of GPU time on a real phone.</li><li>Reduced average overdraw from <b>15.5 to 6.8 layers</b> with practically no change in the image.</li><li>Merged the scene, effects and final output into <b>one native render pass</b>, which saves 39% of memory writes.</li></ul>
+<h2>See the overdraw first</h2>
+<p>Smoke and fire stack many transparent layers, and every layer is shaded. A heat map counts the real number of layers per pixel, so each change can be checked.</p><figure><div class="pics"><div><img src="assets/rendering/vfx-heat-quad.jpg" alt="Square sprites" loading="lazy" /><span>Square sprites</span></div><div><img src="assets/rendering/vfx-heat-hex.jpg" alt="Fitted hexagons" loading="lazy" /><span>Fitted hexagons</span></div><div><img src="assets/rendering/vfx-heat-budget.jpg" alt="Hexagons + budget of 4 layers" loading="lazy" /><span>Hexagons + budget of 4 layers</span></div></div><figcaption>Captured on the phone. Dark red means 24 layers or more.</figcaption></figure>
+<h2>Sprites that fit the smoke</h2>
+<p>Most of a particle texture is empty, but empty pixels are still shaded. An editor tool computes a tight hexagon for every frame of the flipbook. It covers every visible pixel, so nothing is cut off.</p><figure><div class="pics"><div><img src="assets/rendering/vfx-polygons.jpg" alt="Square, 4-corner and 6-corner outlines" loading="lazy" /><span>Square, 4-corner and 6-corner outlines</span></div></div></figure><figure><div class="pics"><div><img src="assets/rendering/vfx-before.jpg" alt="Unity particle renderer" loading="lazy" /><span>Unity particle renderer</span></div><div><img src="assets/rendering/vfx-after.jpg" alt="My renderer with hexagons" loading="lazy" /><span>My renderer with hexagons</span></div></div></figure>
+<h2>My own particle renderer</h2>
+<ul><li>All effects are sorted together and drawn in <b>one draw call</b>.</li><li>Particle LOD thins out distant effects without flicker.</li><li>An overdraw budget limits the number of layers during explosions.</li><li>Soft particles read depth from tile memory, so the render pass is not interrupted.</li></ul>
+<h2>Results on the phone</h2>
+<div class="table-wrapper"><table><thead><tr><th>After the explosion</th><th>GPU frame time</th></tr></thead><tbody><tr><td>Unity particle renderer</td><td>15.0 ms</td></tr><tr><td>Fitted hexagons</td><td>10.7 ms</td></tr><tr><td>+ merged render pass</td><td>10.1 ms</td></tr><tr><td>+ LOD and budget</td><td>9.0 ms</td></tr></tbody></table></div><p>Mali hardware counters show memory writes falling from 20 to 12 MB per frame after merging. The frame rate was capped at 60 in all cases, so on this phone the gain is spare GPU time. I have not tested lower-end phones.</p>
+<p class="credit">The scene, the fluid-simulated fire and smoke textures, and all code are my own work.</p>
+<ul class="actions"><li><a href="index.html#rendering" class="button">All projects</a></li><li><a href="toon-rendering.html" class="button">Next: Toon Character Rendering</a></li></ul>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

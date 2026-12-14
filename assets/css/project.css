@@ -1,0 +1,12 @@
+/* Project detail pages */
+.project .inner { max-width: 72em; }
+.project h1 { margin-bottom: 0.3em; }
+.project h2 { margin-top: 2em; }
+.project figure { margin: 0 0 2em 0; }
+.project video { width: 100%; display: block; border-radius: 0.25em; background: #000; aspect-ratio: 16 / 9; object-fit: contain; }
+.project figcaption, .project .pics span { display: block; font-size: 0.8em; line-height: 1.5; margin-top: 0.6em; opacity: 0.8; }
+.project .pics { display: flex; gap: 1em; align-items: flex-start; }
+.project .pics > div, .project .pics > figure { flex: 1; min-width: 0; }
+.project .pics img { width: 100%; display: block; border-radius: 0.25em; }
+.project .credit { font-size: 0.8em; opacity: 0.8; margin-top: 3em; }
+@media screen and (max-width: 736px) { .project .pics { flex-wrap: wrap; } .project .pics > div { flex: 1 1 40%; } .project .videos > figure { flex: 1 1 100%; } }
