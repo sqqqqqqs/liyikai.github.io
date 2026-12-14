@@ -72,6 +72,26 @@
   window.addEventListener('hashchange', openArchive);
   openArchive();
 
+  // W2 captures share the same camera and pose. Only swap the visible layer.
+  const layerButtons = all('.bay-options button');
+  function showLayer(i) {
+    layerButtons.forEach((button, j) => button.setAttribute('aria-pressed', String(j === i)));
+    all('.bay-panels figure').forEach((panel, j) => {
+      panel.hidden = j !== i;
+      one('img', panel).loading = 'eager';
+    });
+  }
+  layerButtons.forEach((button, i) => {
+    button.addEventListener('click', () => showLayer(i));
+    button.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      const next = (i+(e.key==='ArrowRight'?1:-1)+layerButtons.length)%layerButtons.length;
+      showLayer(next);
+      layerButtons[next].focus();
+    });
+  });
+
   // Keep direct media links available when native dialogs are unavailable.
   const viewer = one('#viewer');
   if (!viewer?.showModal) return;

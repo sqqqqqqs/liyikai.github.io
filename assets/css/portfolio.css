@@ -305,3 +305,25 @@ tbody tr:last-child td { color:var(--accent) }
   :root { scroll-behavior:auto }
   *,*::before,*::after { transition:none!important }
 }
+/* Lantern Bay · W2 */
+.bay-video video,.bay-panels img {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#1d1e23}
+.bay-panels a {display:block;cursor:zoom-in}
+.bay-panels figcaption {min-height:3.2em;font-size:16px;line-height:1.6}
+.bay-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:26px 0 13px}
+.bay-options button {text-align:left;padding:12px 14px;font-size:15px;border-radius:7px;background:#202229;color:#d2d4dc}
+.bay-options b {font:12px var(--mono);display:block;margin-bottom:5px;opacity:.76}
+.bay-options button[aria-pressed=true] {background:var(--accent);color:var(--ink)}
+.bay-options button:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.case .chapter .reel {margin-top:26px}
+html:not(.js) .bay-options {display:none}
+@media(max-width:870px) {
+  .bay-options {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .bay-options button {padding:9px;font-size:14px}
+  .bay-panels figcaption {font-size:14px;min-height:5em}
+}
+@media(max-width:440px) {
+  .bay-options button {font-size:13px}
+  .viewer-nav:has(>button:nth-child(3)) {gap:1px;padding:6px}
+  .viewer-nav:has(>button:nth-child(3)) button {font-size:12px}
+  dialog:has(.viewer-nav>button:nth-child(3)) video {max-height:calc(92dvh - 171px)}
+}
