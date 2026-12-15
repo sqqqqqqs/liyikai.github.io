@@ -22,6 +22,7 @@
   <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
   <link rel="stylesheet" href="assets/css/gpu.css?v=90916a2997">
   <link rel="stylesheet" href="assets/css/art.css?v=f1050c9796">
+  <link rel="stylesheet" href="assets/css/neural.css?v=513c9a2eec">
 </head>
 <body class="home" id="intro">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
@@ -101,6 +102,18 @@
       <div class="stack">Unity Editor · C# · URP</div>
       <h3><a href="shader-variants.html"><span lang="en">Shader Variant Analyzer</span><span lang="zh-CN">Shader 变体分析与裁剪</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
       <p><span lang="en">An editor tool cut shader memory from 29.0 to 6.3 MB in an Android test build. All 24 image pairs matched.</span><span lang="zh-CN">编辑器工具将安卓测试包的 Shader 内存从 29.0 降至 6.3 MB，24 组对照截图逐像素一致。</span></p>
+    </article>
+<article class="project nt-feature" data-groups="rendering performance">
+      <div class="visual">
+        <img src="assets/rendering/ntc-denim.jpg" loading="lazy" alt="">
+        <span>00:30</span>
+        <a class="play" href="videos/neural-texture.mp4" data-demo="neural-texture" aria-label="Play neural texture comparison" data-zh-aria-label="播放神经纹理压缩对比演示"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg></a>
+      </div>
+      <div>
+        <div class="stack">Unity URP · HLSL · PyTorch</div>
+        <h3><a href="neural-texture.html"><span lang="en">Neural Texture Compression</span><span lang="zh-CN">神经纹理压缩</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p><span lang="en">A 2K material set fits in 3.23 MB. Compare fabric detail and GPU time with hardware block compression.</span><span lang="zh-CN">将一套 2K PBR 材质压到 3.23 MB，对比硬件块压缩与神经解码的画质和 GPU 耗时。</span></p>
+      </div>
     </article>
     </div>
   </section>
@@ -256,6 +269,7 @@
 <template id="toon-rendering"><a href="videos/lantern-bay.mp4" data-poster="assets/rendering/bay-portrait.jpg"><span lang="en">Lantern Bay · Unity URP</span><span lang="zh-CN">灯湾 · Unity URP</span></a><a href="videos/toon-unity.mp4" data-poster="assets/rendering/toon-full.jpg"><span lang="en">Unity · Face shading and effects</span><span lang="zh-CN">Unity · 面部着色与特效</span></a><a href="videos/toon-ue5.mp4" data-poster="assets/rendering/toon-ue-poster.jpg"><span lang="en">UE5 · Shading model and outlines</span><span lang="zh-CN">UE5 · 着色模型与描边</span></a></template>
 <template id="gpu-driven-rendering"><a href="videos/gpu-culling.mp4" data-poster="assets/rendering/gpu-ruins.jpg"><span lang="en">Hi-Z · Occlusion culling</span><span lang="zh-CN">Hi-Z · 遮挡剔除</span></a><a href="videos/gpu-crowd.mp4" data-poster="assets/rendering/gpu-run.jpg"><span lang="en">Animation · 10,000 characters</span><span lang="zh-CN">动画 · 万名角色的群体动画</span></a></template>
 <template id="mobile-vfx"><a href="videos/mobile-vfx.mp4" data-poster="assets/rendering/vfx-after.jpg"><span lang="en">Android · Overdraw and image quality</span><span lang="zh-CN">安卓实机 · 过度绘制与画质对比</span></a></template>
+<template id="neural-texture"><a href="videos/neural-texture.mp4" data-poster="assets/rendering/ntc-denim.jpg"><span lang="en">Neural Texture Compression · Three comparisons</span><span lang="zh-CN">神经纹理压缩 · 三组画面对比</span></a></template>
 <template id="skyward"><a href="videos/skyward.mp4" data-poster="assets/rendering/sky-poster.jpg"><span lang="en">Skyward · Day, night and weather</span><span lang="zh-CN">Skyward · 昼夜与天气</span></a></template>
 <template id="shadow-system"><a href="videos/shadows.mp4" data-poster="assets/rendering/shadow-poster.jpg"><span lang="en">Unity and UE5 · Side by side</span><span lang="zh-CN">Unity 与 UE5 · 同场景对比</span></a></template>
 

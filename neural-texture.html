@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <title data-zh="神经纹理压缩 — 李一锴">Neural Texture Compression — Yikai Li</title>
+  <meta name="description" content="A PyTorch encoder and a real-time HLSL decoder for 2K PBR materials. Compare memory, image quality and GPU time with hardware block compression in Unity URP.">
+  <meta property="og:title" content="Neural Texture Compression — Yikai Li">
+  <meta property="og:description" content="A PyTorch encoder and a real-time HLSL decoder for 2K PBR materials. Compare memory, image quality and GPU time with hardware block compression in Unity URP.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/ntc-denim.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      let choice = '';
+      try { choice = localStorage.getItem('yl-lang') } catch {}
+      if (choice === 'zh-CN' || (!choice && /^zh/i.test(navigator.language))) document.documentElement.lang = 'zh-CN';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
+  <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <link rel="stylesheet" href="assets/css/neural.css?v=513c9a2eec">
+  <script defer src="assets/js/neural.js?v=01629b2c77"></script>
+</head>
+<body class="case" id="intro">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="index.html#intro" class="brand"><img width="40" height="34" src="assets/mark.svg" alt=""><span lang="en">Yikai Li</span><span lang="zh-CN">李一锴</span></a>
+    <nav id="navigation" aria-label="Main navigation" data-zh-aria-label="主导航">
+      <a href="index.html#rendering"><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+      <a href="index.html#gpu"><span lang="en">GPU work</span><span lang="zh-CN">GPU 编程</span></a>
+      <a href="index.html#art"><span lang="en">Tech art</span><span lang="zh-CN">技术美术</span></a>
+      <a href="index.html#archive"><span lang="en">Archive</span><span lang="zh-CN">更多项目</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+    </nav>
+    <div class="utilities">
+      <button class="language" type="button" aria-label="切换至中文" data-zh-aria-label="Switch to English"><svg class="icon world" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+      <a href="https://github.com/sqqqqqqs" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-aria-label="菜单"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap case-content neural">
+  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <h1><span lang="en">Neural Texture Compression</span><span lang="zh-CN">神经纹理压缩</span></h1>
+  <p class="sub"><span lang="en">In Unity URP, the M32 network decodes nine texture channels on demand. Each 2K material set fits in 3.23 MB. How much detail survives compared with hardware block compression (BC)?</span><span lang="zh-CN">在 Unity URP 中，M32 网络按需解码 9 个贴图通道，每套 2K 材质占用 3.23 MB。与硬件块压缩（BC）相比，近看还能保留多少细节？</span></p>
+  <div class="nt-links">
+    <a href="videos/neural-texture.mp4" data-demo="neural-texture"><svg class="icon triangle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z" stroke="none" fill="currentColor"/></svg><span lang="en">Watch comparison · 00:30</span><span lang="zh-CN">播放对比演示 · 00:30</span></a>
+    <a href="#cost"><span lang="en">GPU timings</span><span lang="zh-CN">查看 GPU 耗时</span> ↓</a>
+  </div>
+  <template id="neural-texture"><a href="videos/neural-texture.mp4" data-poster="assets/rendering/ntc-denim.jpg"><span lang="en">Neural Texture Compression · Three comparisons</span><span lang="zh-CN">神经纹理压缩 · 三组画面对比</span></a></template>
+  <section class="nt-lab" aria-label="Interactive comparison" data-zh-aria-label="交互式画质对比">
+    <figure>
+      <div class="nt-split">
+        <img class="nt-base" data-show="sack" width="960" height="600" src="assets/rendering/ntc-sack-m32.jpg" alt="Denim · M32" data-zh-alt="布料 · M32">
+        <img class="nt-left" data-show="sack half" width="960" height="600" src="assets/rendering/ntc-sack-half.jpg" alt="Denim · half-resolution BC" data-zh-alt="布料 · 半分辨率 BC">
+        <img class="nt-left" data-show="sack bc" hidden width="960" height="600" src="assets/rendering/ntc-sack-bc.jpg" alt="Denim · full-resolution BC" data-zh-alt="布料 · 全分辨率 BC">
+        <img class="nt-base" data-show="ground" hidden width="960" height="600" src="assets/rendering/ntc-ground-m32.jpg" alt="Grass · M32" data-zh-alt="草地 · M32">
+        <img class="nt-left" data-show="ground half" hidden width="960" height="600" src="assets/rendering/ntc-ground-half.jpg" alt="Grass · half-resolution BC" data-zh-alt="草地 · 半分辨率 BC">
+        <img class="nt-left" data-show="ground bc" hidden width="960" height="600" src="assets/rendering/ntc-ground-bc.jpg" alt="Grass · full-resolution BC" data-zh-alt="草地 · 全分辨率 BC">
+        <span class="nt-label" data-show="half"><span lang="en">Half-res BC</span><span lang="zh-CN">半分辨率 BC</span></span>
+        <span class="nt-label" data-show="bc" hidden><span lang="en">Full-res BC</span><span lang="zh-CN">全分辨率 BC</span></span>
+        <span class="nt-label nt-right">M32</span>
+        <div class="nt-line" aria-hidden="true"><span class="nt-grip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal more or less of the BC image" data-zh-aria-label="调整左侧 BC 画面的显示范围">
+      </div>
+      <figcaption><span class="nt-help"><span lang="en">Drag or use the arrow keys · </span><span lang="zh-CN">拖动分界线或使用方向键 · </span></span><span lang="en">320 × 200 crop from a 1080p capture, averaged over 256 frames.</span><span lang="zh-CN">1080p 静态画面取 256 帧平均，局部截取 320 × 200 像素。</span></figcaption>
+    </figure>
+    <div class="nt-panel">
+      <h2><span lang="en">Compare the detail</span><span lang="zh-CN">同一机位下的细节</span></h2>
+      <div class="nt-choice" role="group" aria-label="View" data-zh-aria-label="场景"><span lang="en">View</span><span lang="zh-CN">场景</span><div><button type="button" aria-pressed="true" value="sack"><span lang="en">Denim</span><span lang="zh-CN">布料</span></button><button type="button" aria-pressed="false" value="ground"><span lang="en">Grass</span><span lang="zh-CN">草地</span></button></div></div>
+      <div class="nt-choice" role="group" aria-label="BC scale" data-zh-aria-label="BC 分辨率"><span lang="en">BC scale</span><span lang="zh-CN">BC 分辨率</span><div><button type="button" aria-pressed="true" value="half"><span lang="en">Half</span><span lang="zh-CN">半分辨率</span></button><button type="button" aria-pressed="false" value="bc"><span lang="en">Full</span><span lang="zh-CN">全分辨率</span></button></div></div>
+      <div class="nt-data" aria-live="polite" aria-atomic="true">
+        <small><span lang="en">Full-frame PSNR · higher is better</span><span lang="zh-CN">整幅画面 PSNR · 越高越接近未压缩参考图</span></small>
+        <p>
+          <span data-show="half"><span lang="en">Half-res BC</span><span lang="zh-CN">半分辨率 BC</span> · 5.05 MB</span>
+          <span data-show="bc" hidden><span lang="en">Full-res BC</span><span lang="zh-CN">全分辨率 BC</span> · 19.73 MB</span>
+          <b data-show="sack half">33.98 dB</b>
+          <b data-show="sack bc" hidden>48.80 dB</b>
+          <b data-show="ground half" hidden>36.88 dB</b>
+          <b data-show="ground bc" hidden>49.53 dB</b>
+        </p>
+        <p><span>M32 · 3.23 MB</span>
+          <b data-show="sack">37.10 dB</b>
+          <b data-show="ground" hidden>34.70 dB</b>
+        </p>
+      </div>
+      <p class="nt-take" aria-live="polite">
+          <span data-show="sack half"><span lang="en">Look at the diagonal weave. M32 retains more of the individual threads at 36% less memory than half-resolution BC.</span><span lang="zh-CN">留意斜向交织的纱线。M32 比半分辨率 BC 少用 36% 的显存，仍能分辨更多织纹。</span></span>
+          <span data-show="ground half" hidden><span lang="en">The ranking flips on grass. Half-resolution BC preserves this view better, especially away from the camera.</span><span lang="zh-CN">换到草地，结果反过来了。远处用不到最高分辨率的 Mip，半分辨率 BC 的整幅画面更接近参考图。</span></span>
+          <span data-show="bc" hidden><span lang="en">Full-resolution BC is closer to the original in both views. M32 saves about 84% of the memory per material set at a cost in fidelity.</span><span lang="zh-CN">两个视角下，全分辨率 BC 都更接近原图。M32 每套材质少用约 84% 的显存，也损失了一部分细节。</span></span>
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2><span lang="en">Decoding a material at a single UV</span><span lang="zh-CN">从一个 UV 还原整套材质</span></h2>
+    <p><span lang="en">For each material, PyTorch jointly optimizes two grids of 4-bit features per mip level and a small decoder shared across levels. Unity loads the packed grids and weights. The HLSL shader reads only the features it needs at the current UV.</span><span lang="zh-CN">用 PyTorch 为每套材质联合训练特征图和解码网络。每级 Mip 各有一粗一细两张 4 位特征图，所有层级共享网络权重。Unity 载入打包后的特征和权重，HLSL 只读取当前 UV 附近的数据。</span></p>
+    <p><span lang="en">M32 combines 64 fine features, 8 coarse features, 12 position values and the mip level. Its 85 → 32 → 32 → 9 network predicts base color, normal XY, ambient occlusion, roughness, metallic and height. The scene uses all but height.</span><span lang="zh-CN">M32 将 64 个细网格特征、8 个粗网格特征、12 个位置编码值和 Mip 层级送入 85 → 32 → 32 → 9 的网络，输出基础色、法线 XY、环境光遮蔽、粗糙度、金属度和高度。场景着色使用其中除高度外的 8 个通道。</span></p>
+  </section>
+
+  <section class="chapter">
+    <h2><span lang="en">Stochastic filtering with one decode per pixel</span><span lang="zh-CN">随机过滤让每个像素只需解码一次</span></h2>
+    <p><span lang="en">A nonlinear decoder makes it unsafe to interpolate packed features as colors. Exact trilinear filtering would decode four texels on each of two mip levels. Instead, the shader samples one of the eight according to its filter weight. TAA reduces the resulting noise and slightly softens the weave.</span><span lang="zh-CN">解码网络是非线性的，直接混合打包后的特征无法得到正确颜色。精确三线性过滤需要在相邻两级 Mip 各解码 4 个纹素。这里按过滤权重随机选出 1 个纹素解码，再用 TAA 抑制噪点。对比下图，可以看到累积后织纹也略微变软。</span></p>
+    <div class="shots s3">
+      <figure><a class="zoom-in" href="assets/rendering/ntc-filter-one.jpg"><img width="960" height="600" loading="lazy" src="assets/rendering/ntc-filter-one.jpg" alt="One stochastic sample per pixel" data-zh-alt="单帧 · 每像素一次随机采样"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">One stochastic sample per pixel</span><span lang="zh-CN">单帧 · 每像素一次随机采样</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/rendering/ntc-filter-taa.jpg"><img width="960" height="600" loading="lazy" src="assets/rendering/ntc-filter-taa.jpg" alt="TAA after 48 frames" data-zh-alt="TAA · 第 48 帧"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">TAA after 48 frames</span><span lang="zh-CN">TAA · 第 48 帧</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/rendering/ntc-filter-mean.jpg"><img width="960" height="600" loading="lazy" src="assets/rendering/ntc-filter-mean.jpg" alt="Mean of 256 frames" data-zh-alt="静止机位 · 256 帧平均"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Mean of 256 frames</span><span lang="zh-CN">静止机位 · 256 帧平均</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="cost">
+    <h2><span lang="en">Memory, texture quality and GPU time</span><span lang="zh-CN">显存、贴图画质与 GPU 耗时</span></h2>
+    <p><span lang="en">Reducing both hidden layers from 64 units (M) to 32 (M32) cut the opaque pass from 6.26 to 1.86 ms. Average texture PSNR fell by 1.25 dB. Full-resolution BC still leads on both quality and speed.</span><span lang="zh-CN">将两个隐藏层的宽度从 64（M）减到 32（M32），不透明 Pass 的 GPU 耗时从 6.26 ms 降到 1.86 ms，平均贴图 PSNR 下降 1.25 dB。全分辨率 BC 在画质和速度上依然领先。</span></p>
+    <div class="overflow">
+      <table aria-label="Texture compression measurements" data-zh-aria-label="纹理压缩实测结果">
+        <thead><tr><th scope="col"><span lang="en">Method</span><span lang="zh-CN">方案</span></th><th scope="col"><span lang="en">Memory per set</span><span lang="zh-CN">每套显存</span><br>(MB)</th><th scope="col"><span lang="en">Mip 0 PSNR</span><span lang="zh-CN">贴图 PSNR</span><br>(dB)</th><th scope="col"><span lang="en">Opaque pass</span><span lang="zh-CN">不透明 Pass</span><br>(ms)</th></tr></thead>
+        <tbody>
+          <tr><td><span lang="en">Full-res BC</span><span lang="zh-CN">全分辨率 BC</span></td><td>19.73</td><td>44.82</td><td>0.18</td></tr>
+          <tr><td><span lang="en">Half-res BC</span><span lang="zh-CN">半分辨率 BC</span></td><td>5.05</td><td>31.06</td><td><span lang="en">Untested</span><span lang="zh-CN">未测</span></td></tr>
+          <tr><td>M</td><td>3.25</td><td>36.21</td><td>6.26</td></tr>
+          <tr><td>M32</td><td>3.23</td><td>34.96</td><td>1.86</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><span lang="en">Memory includes the mip chain. BC uses BC7, BC5, BC7 and BC4. Texture PSNR averages the nonconstant channels of five 2K material sets at mip 0. The comparison above measures rendered frames separately.</span><span lang="zh-CN">显存包含完整 Mip 链。BC 组合使用 BC7、BC5、BC7 和 BC4。表中 PSNR 取 5 套 2K 材质最高分辨率贴图的平均值，排除常量通道。页首的对比则测量渲染后的整幅画面。</span></p>
+    <p class="note"><span lang="en">RTX 5080 Laptop GPU · D3D12 · 1440p · TAA off. Median of three scene runs for DrawOpaqueObjects. The video labels refer to a separate full-screen decoder test.</span><span lang="zh-CN">RTX 5080 Laptop GPU · D3D12 · 1440p · 关闭 TAA。计时取场景中 DrawOpaqueObjects 三次测试的中位数。视频角标另列全屏解码测试的耗时。</span></p>
+  </section>
+  <section class="chapter">
+    <h2><span lang="en">Three comparisons in motion</span><span lang="zh-CN">移动镜头下的三组对比</span></h2>
+    <div class="reel">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/rendering/ntc-denim.jpg" src="videos/neural-texture.mp4" aria-label="Side-by-side texture compression demo" data-zh-aria-label="神经纹理压缩分屏对比"><a href="videos/neural-texture.mp4"><span lang="en">Open video</span><span lang="zh-CN">打开视频</span></a></video>
+        <figcaption><span lang="en">1080p · TAA on. M32 stays on the right. The left shows full-resolution BC at 00:00, half-resolution BC at 00:10 and M at 00:20. The last two sections use a 3× crop.</span><span lang="zh-CN">1080p · 开启 TAA。右侧始终为 M32，左侧依次为全分辨率 BC（00:00）、半分辨率 BC（00:10）和 M（00:20）。后两段局部放大 3 倍。</span></figcaption>
+      </figure>
+    </div>
+    <div class="references"><span lang="en">Materials</span><span lang="zh-CN">测试材质</span> · <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a> (CC0)<br><span lang="en">Method inspired by</span><span lang="zh-CN">方法参考</span> · <cite>Random-Access Neural Compression of Material Textures</cite> (2023)</div>
+  </section>
+  <a class="next-case" href="lumen-grid.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">Multi-Light Rendering</span><span lang="zh-CN">多光源实时渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</main>
+<footer class="wrap">
+  <div>© Yikai Li</div>
+  <a href="mailto:liyikai@umich.edu">liyikai@umich.edu</a>
+  <a class="to-top" href="#intro"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span><svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" data-zh-aria-label="关闭" type="button"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="stage"></div>
+  <div class="viewer-nav"></div>
+</dialog>
+</body>
+</html>
