@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101115">
   <title data-zh="二次元角色渲染 — 李一锴">Toon Character Rendering — Yikai Li</title>
-  <meta name="description" content="Directional face shading and screen-space fringe shadows in Unity. Custom Toon shading and RDG outlines in UE5.">
+  <meta name="description" content="Elysia in Unity URP and Unreal Engine 5.7. Compare face shading, fringe shadows and outlines in two real-time renderers.">
   <meta property="og:title" content="Toon Character Rendering — Yikai Li">
-  <meta property="og:description" content="Face SDFs for left and right lighting and screen-space fringe shadows in Unity. Custom Toon shading and RDG outlines in UE5.">
+  <meta property="og:description" content="The same Elysia character in Unity URP and UE5.7, with a breakdown of the custom Toon shading model and RDG outlines.">
   <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/elysia/cover.jpg">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>
@@ -19,9 +19,9 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
-  <link rel="stylesheet" href="assets/css/toon.css?v=14e8236223">
+  <link rel="stylesheet" href="assets/css/toon.css?v=68394e78">
   <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
-  <script defer src="assets/js/toon.js?v=c16957b603"></script>
+  <script defer src="assets/js/toon.js?v=5861eb85"></script>
 </head>
 <body class="case" id="intro">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
@@ -49,11 +49,11 @@
       <a href="#lighting"><span lang="en">Face lighting</span><span lang="zh-CN">面部扫光</span></a>
       <a href="#layers"><span lang="en">Shading layers</span><span lang="zh-CN">着色分层</span></a>
       <a href="#compare"><span lang="en">Comparisons</span><span lang="zh-CN">效果对照</span></a>
-      <a href="#ue5"><span lang="en">UE5 outlines</span><span lang="zh-CN">UE5 描边</span></a>
+      <a href="#ue5"><span lang="en">Elysia in UE5</span><span lang="zh-CN">UE5 角色渲染</span></a>
     </div>
   </div>
   <h1><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span></h1>
-  <p class="sub"><span lang="en">Facial shadows, hair and metal in Unity URP 14. A custom deferred shading model and compute outlines in Unreal Engine 5.7.</span><span lang="zh-CN">在 Unity URP 14 中处理面部明暗、发丝与金饰，在 UE5.7 中扩展延迟着色模型与 RDG 描边。</span></p>
+  <p class="sub"><span lang="en">I rendered Elysia in Unity URP 14 and Unreal Engine 5.7. Both versions share a face shadow map, but use different passes to cast shadows from the bangs and draw outlines.</span><span lang="zh-CN">我在 Unity URP 14 和 UE5.7 中渲染同一个角色 Elysia。两版共用一张面部阈值图，刘海投影和描边则根据各自的渲染管线实现。</span></p>
   <figure class="bay-video">
     <div class="bay-screen">
       <video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/elysia/cover.jpg" aria-label="Lantern Bay · Unity URP" data-zh-aria-label="灯湾 · Unity URP"><source src="videos/elysia-bay.mp4" type="video/mp4"></video>
@@ -167,32 +167,49 @@
     </div>
   </section>
   <section class="chapter" id="ue5">
-    <h2><span lang="en">Unity and Unreal in motion</span><span lang="zh-CN">Unity 与 UE5 实机演示</span></h2>
-    <p><span lang="en">In Unity, the iris shifts with the view while its rim stays fixed. Two Kajiya–Kay highlights follow the strands, with a texture breaking up the bands and backlight picking out the tips.</span><span lang="zh-CN">在 Unity 中，虹膜随视角轻微偏移，边缘保持固定。我用贴图打断沿发丝分布的两层 Kajiya–Kay 高光，逆光时再给发梢加上暖色透光。</span></p>
+    <h2><span lang="en">Elysia in Unity and Unreal</span><span lang="zh-CN">Elysia 在两个引擎中的表现</span></h2>
+    <p><span lang="en">Watch the nose shadow switch sides as the key light moves. Both versions read the same left and right thresholds in head space. The iris highlights respond to the light and the camera, while two Kajiya–Kay lobes follow the hair.</span><span lang="zh-CN">主光从一侧扫向另一侧时，注意鼻影如何换边。两版都在头部空间判断来光方向，读取同一张图中的左右阈值。眼中亮点跟着光源和镜头移动，头发用两层 Kajiya–Kay 高光表现发丝走向。</span></p>
     <div class="reel clips2">
       <figure><video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/elysia/expression.webp" aria-label="Light and expression · Unity URP" data-zh-aria-label="扫光与表情 · Unity URP"><source src="videos/elysia-portrait.mp4" type="video/mp4"></video>
-        <figcaption><span lang="en">Unity URP · Elysia. Iris highlights follow the light and camera. The upper lashes follow the eyelids through each blink.</span><span lang="zh-CN">Unity URP · Elysia。虹膜高光随光向与视角移动，新增的上睫毛在眨眼时跟随眼睑变形。</span></figcaption>
+        <figcaption><span lang="en">Unity URP · The forward pass samples a separate hair depth texture. An inverted hull draws the silhouette.</span><span lang="zh-CN">Unity URP · 前向着色时采样独立的前发深度图，沿平滑法线外扩背面画轮廓。</span></figcaption>
       </figure>
-      <figure><video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/toon-ue-poster.jpg" aria-label="Toon shading · UE5" data-zh-aria-label="着色模型与描边 · UE5"><source src="videos/toon-ue5.mp4" type="video/mp4"></video>
-        <figcaption><span lang="en">UE5.7 · Arisa. A custom Toon shading model in the deferred renderer with a separate RDG outline pass.</span><span lang="zh-CN">UE5.7 · Arisa。延迟渲染管线中的 Toon 着色模型与独立的 RDG 描边。</span></figcaption>
+      <figure><video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/elysia/ue-side.webp" aria-label="Elysia · UE5.7" data-zh-aria-label="Elysia 角色扫光 · UE5.7"><source src="videos/elysia-ue5.mp4" type="video/mp4"></video>
+        <figcaption><span lang="en">UE5.7 · The RDG pass reads visible hair from the GBuffer and composites the shadow and outlines after lighting.</span><span lang="zh-CN">UE5.7 · 延迟光照后，RDG 从 GBuffer 识别可见的前发，把刘海投影和描边合成到场景颜色。</span></figcaption>
       </figure>
     </div>
   </section>
-  <section class="chapter">
-    <h2><span lang="en">Extending the UE5 deferred renderer</span><span lang="zh-CN">扩展 UE5 延迟渲染管线</span></h2>
-    <p><span lang="en">The Toon material writes shadow tint and transition width into the GBuffer. The deferred lighting pass reads these parameters to shade the character under engine lights and shadows. A separate RDG compute pass detects edges using depth, normals and shading model ID.</span><span lang="zh-CN">Toon 材质将阴影色与明暗过渡宽度写入 GBuffer，延迟光照阶段读取参数并计算卡通明暗，沿用引擎光源与阴影。独立的 RDG 计算着色器读取深度、法线和着色模型 ID 来提取描边。</span></p>
-    <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/toon-ue-lit.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-lit.jpg" alt="Default Lit" data-zh-alt="Default Lit"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption>Default Lit</figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-model.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-model.jpg" alt="Toon shading model" data-zh-alt="Toon 着色模型"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon shading model</span><span lang="zh-CN">Toon 着色模型</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-outline.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-outline.jpg" alt="Toon + RDG outline" data-zh-alt="Toon 与 RDG 描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon + RDG outline</span><span lang="zh-CN">Toon 与 RDG 描边</span></figcaption></figure></div>
-  </section><section class="chapter"><h2><span lang="en">Is tile classification worth it?</span><span lang="zh-CN">分块筛选能让描边更快吗？</span></h2>
-    <p><span lang="en">In this 4K close-up on an RTX 5080 Laptop GPU, a direct compute dispatch was fastest. Pixels outside the character already exit after a single read. Classifying tiles and building indirect arguments added more work than they saved.</span><span lang="zh-CN">在 RTX 5080 Laptop GPU 上测试 4K 面部特写，直接调度计算着色器最快。角色外的像素只需一次读取就能退出，分块筛选和构建间接调度参数的开销超过了节省的计算。</span></p>
+  <section class="chapter toon-light" id="ue-breakdown">
+    <div class="light-copy">
+      <h2><span lang="en">How the UE5 frame comes together</span><span lang="zh-CN">UE5 从材质到最终画面</span></h2>
+      <p><span lang="en">I added a Toon shading model to the deferred renderer. Hair and clothing store separate light and shadow colors in the GBuffer. For the face, I write the same SDF result to both so the main light does not draw a second shadow boundary.</span><span lang="zh-CN">我在延迟渲染管线里加入 Toon 着色模型。头发和服装把亮色、暗色分别写进 GBuffer。脸部已经按 SDF 分好明暗，我把同一结果写到两端，避免主光再按法线切出第二条阴影线。</span></p>
+      <p><span lang="en">The RDG compute pass projects a point 1.6 cm toward the light and checks for hair in front of the face. Reusing scene depth saves a dedicated hair pass, but hidden strands leave no trace in the GBuffer.</span><span lang="zh-CN">RDG 将脸部点沿光向偏移 1.6 厘米，投回屏幕检查前发是否挡在原脸部点前面。复用场景深度省去一次前发绘制，代价是被遮住的发片不会出现在 GBuffer 中。</span></p>
+    </div>
+    <div class="light-lab">
+      <div class="toon-angles ue-stages" role="group" aria-label="UE5 rendering stages" data-zh-aria-label="UE5 同机位渲染对照">
+        <button type="button" data-ue="0" aria-pressed="false"><span lang="en">Default Lit</span><span lang="zh-CN">默认光照</span></button>
+        <button type="button" data-ue="1" aria-pressed="false"><span lang="en">Toon</span><span lang="zh-CN">卡通着色</span></button>
+        <button type="button" data-ue="2" aria-pressed="false"><span lang="en">Lines</span><span lang="zh-CN">描边提取</span></button>
+        <button type="button" data-ue="3" aria-pressed="true"><span lang="en">Final</span><span lang="zh-CN">最终合成</span></button>
+      </div>
+      <div class="shots light-takes" aria-live="polite">
+        <figure data-ue-view="0" hidden><a class="zoom-in" href="assets/rendering/elysia/ue-lit.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/ue-lit.webp" alt="Default Lit · The original normals shape the shadows around the eyes and nose." data-zh-alt="默认光照 · 眼窝和鼻翼的明暗随模型法线变化。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Default Lit · The original normals shape the shadows around the eyes and nose.</span><span lang="zh-CN">默认光照 · 眼窝和鼻翼的明暗随模型法线变化。</span></figcaption></figure>
+        <figure data-ue-view="1" hidden><a class="zoom-in" href="assets/rendering/elysia/ue-toon.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/ue-toon.webp" alt="Toon · The face map controls the cheek boundary and nose shadow. The RDG pass is off." data-zh-alt="卡通着色 · 面部阈值图控制脸颊分界和鼻影，此时尚未叠加 RDG 效果。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon · The face map controls the cheek boundary and nose shadow. The RDG pass is off.</span><span lang="zh-CN">卡通着色 · 面部阈值图控制脸颊分界和鼻影，此时尚未叠加 RDG 效果。</span></figcaption></figure>
+        <figure data-ue-view="2" hidden><a class="zoom-in" href="assets/rendering/elysia/ue-lines.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/ue-lines.webp" alt="Outline mask · Depth finds the silhouette. Normals pick out creases inside the character." data-zh-alt="描边提取 · 深度差勾出轮廓，法线变化补出衣领和发束内线。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Outline mask · Depth finds the silhouette. Normals pick out creases inside the character.</span><span lang="zh-CN">描边提取 · 深度差勾出轮廓，法线变化补出衣领和发束内线。</span></figcaption></figure>
+        <figure data-ue-view="3"><a class="zoom-in" href="assets/rendering/elysia/ue-final.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/ue-final.webp" alt="Final · Compare the jawline, individual locks and the shadow beneath the bangs with the Toon view." data-zh-alt="最终合成 · 切回「卡通着色」，对比下颌轮廓、发束边缘和刘海下的阴影。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Final · Compare the jawline, individual locks and the shadow beneath the bangs with the Toon view.</span><span lang="zh-CN">最终合成 · 切回「卡通着色」，对比下颌轮廓、发束边缘和刘海下的阴影。</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter"><h2><span lang="en">Outline performance on the original Arisa scene</span><span lang="zh-CN">描边性能对照 · 原版 Arisa 场景</span></h2>
+    <p><span lang="en">I measured the outline pass on an RTX 5080 Laptop GPU before adding fringe shadows for Elysia. A full-screen compute dispatch was fastest. Background pixels exit after one read, so tile classification and indirect arguments cost more than they saved.</span><span lang="zh-CN">这组数据测自加入 Elysia 刘海投影前的 Arisa 场景，记录的是 RTX 5080 Laptop GPU 上的描边耗时。全屏计算最快，原因是背景像素读一次就能退出，分块筛选和构建间接参数的成本超过了节省的计算。</span></p>
     <div class="overflow" tabindex="0"><table>
       <thead><tr><th><span lang="en">Outline, 4K, face close-up</span><span lang="zh-CN">4K 面部特写描边</span></th><th><span lang="en">GPU time</span><span lang="zh-CN">GPU 耗时</span></th></tr></thead>
-      <tbody><tr><td><span lang="en">Copy + pixel shader</span><span lang="zh-CN">拷贝与像素着色器</span></td><td>0.371 ms</td></tr><tr><td><span lang="en">Compute shader (used)</span><span lang="zh-CN">计算着色器（采用）</span></td><td>0.183 ms</td></tr><tr><td><span lang="en">Tiles + indirect dispatch</span><span lang="zh-CN">分块筛选与间接调度</span></td><td>0.256 ms</td></tr></tbody>
+      <tbody><tr><td><span lang="en">Copy + pixel shader</span><span lang="zh-CN">拷贝与像素着色器</span></td><td>0.371 ms</td></tr><tr><td><span lang="en">Full-screen compute</span><span lang="zh-CN">全屏计算着色器</span></td><td>0.183 ms</td></tr><tr><td><span lang="en">Tiles + indirect dispatch</span><span lang="zh-CN">分块筛选与间接调度</span></td><td>0.256 ms</td></tr></tbody>
     </table></div>
   </section>
   <section class="toon-credit">
     <h2><span lang="en">Models and animation</span><span lang="zh-CN">模型与动作来源</span></h2>
-    <p><a href="https://www.artstation.com/marketplace/p/POPJ9/elysia-beginner-warrior" target="_blank" rel="noopener noreferrer">Elysia – Beginner Warrior <svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · LessaB3D<br><span lang="en">Unity model. I adapted the meshes and materials for the lighting study.</span><span lang="zh-CN">Unity 展示模型。针对角色渲染调整了网格和材质。</span></p>
-    <p><a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · alex94i60 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br><span lang="en">UE5 model and source of the Unity body animations. The walk cycle and character materials were modified.</span><span lang="zh-CN">UE5 展示模型及 Unity 角色身体动作来源。调整了行走动作和角色材质。</span></p>
+    <p><a href="https://www.artstation.com/marketplace/p/POPJ9/elysia-beginner-warrior" target="_blank" rel="noopener noreferrer">Elysia – Beginner Warrior <svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · LessaB3D<br><span lang="en">Character in both demos. I adapted the meshes and materials for Unity and Unreal.</span><span lang="zh-CN">Unity 与 UE5 的展示模型。针对两套管线调整了网格和材质。</span></p>
+    <p><a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · alex94i60 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br><span lang="en">Original benchmark model and source of the body animations in both demos. I adapted the walk cycle and transferred the animations to Elysia.</span><span lang="zh-CN">早期测试模型及两版身体动作的来源。调整了行走动作，并将动画转到 Elysia 骨架。</span></p>
   </section>
   <a class="next-case" href="gpu-driven-rendering.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">GPU-Driven Rendering</span><span lang="zh-CN">GPU 驱动渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 </main>

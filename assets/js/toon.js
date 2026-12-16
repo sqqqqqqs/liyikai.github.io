@@ -5,6 +5,7 @@
 
   function switchSet(buttonSelector, viewSelectors) {
     const buttons = Array.from(root.querySelectorAll(buttonSelector));
+    if (!buttons.length) return;
     const groups = viewSelectors.map(selector => Array.from(root.querySelectorAll(selector)));
     const select = n => {
       buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === n)));
@@ -37,6 +38,7 @@
     }
   }
   switchSet('[data-angle]', ['[data-angle-view]']);
+  switchSet('[data-ue]', ['[data-ue-view]']);
   switchSet('[data-pair]', ['[data-pair-view]', '[data-pair-note]']);
 
   const wipe = root.querySelector('.toon-wipe');
