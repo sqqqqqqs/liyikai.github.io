@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101115">
   <title data-zh="二次元角色渲染 — 李一锴">Toon Character Rendering — Yikai Li</title>
-  <meta name="description" content="Face shadows driven by an SDF in Unity, with a custom shading model and compute outlines in UE5.">
+  <meta name="description" content="Directional face shading and screen-space fringe shadows in Unity. Custom Toon shading and RDG outlines in UE5.">
   <meta property="og:title" content="Toon Character Rendering — Yikai Li">
-  <meta property="og:description" content="Face shadows driven by an SDF in Unity, with a custom shading model and compute outlines in UE5.">
-  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/bay-portrait.jpg">
+  <meta property="og:description" content="Face SDFs for left and right lighting and screen-space fringe shadows in Unity. Custom Toon shading and RDG outlines in UE5.">
+  <meta property="og:image" content="https://sqqqqqqs.github.io/liyikai.github.io/assets/rendering/elysia/cover.jpg">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>
     (() => {
@@ -19,7 +19,9 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/portfolio.css?v=e4a365e522">
+  <link rel="stylesheet" href="assets/css/toon.css?v=14e8236223">
   <script defer src="assets/js/portfolio.js?v=b6823baaa1"></script>
+  <script defer src="assets/js/toon.js?v=c16957b603"></script>
 </head>
 <body class="case" id="intro">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
@@ -41,14 +43,56 @@
   </div>
 </header>
 <main id="main" class="wrap case-content toon-rendering">
-  <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+  <div class="toon-top">
+    <a class="return" href="index.html#rendering"><svg class="icon prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span lang="en">Selected work</span><span lang="zh-CN">精选作品</span></a>
+    <div class="toon-jump">
+      <a href="#lighting"><span lang="en">Face lighting</span><span lang="zh-CN">面部扫光</span></a>
+      <a href="#layers"><span lang="en">Shading layers</span><span lang="zh-CN">着色分层</span></a>
+      <a href="#compare"><span lang="en">Comparisons</span><span lang="zh-CN">效果对照</span></a>
+      <a href="#ue5"><span lang="en">UE5 outlines</span><span lang="zh-CN">UE5 描边</span></a>
+    </div>
+  </div>
   <h1><span lang="en">Toon Character Rendering</span><span lang="zh-CN">二次元角色渲染</span></h1>
-  <p class="sub"><span lang="en">A forward shader stack in Unity URP 14 and a custom deferred shading model in Unreal Engine 5.7.</span><span lang="zh-CN">在 Unity URP 14 搭建前向着色管线，在 Unreal Engine 5.7 源码中扩展延迟着色模型。</span></p>
-  <dl class="metrics"><div><dt><span lang="en">Face lighting angles</span><span lang="zh-CN">面部光照角度</span></dt><dd>16</dd></div><div><dt><span lang="en">Draw calls · Unity baseline</span><span lang="zh-CN">Unity 角色基准 · 绘制调用</span></dt><dd>159 → 39</dd></div><div><dt><span lang="en">UE5 outline · 4K close-up</span><span lang="zh-CN">UE5 描边 · 4K 特写</span></dt><dd>0.183 ms</dd></div></dl>
+  <p class="sub"><span lang="en">Facial shadows, hair and metal in Unity URP 14. A custom deferred shading model and compute outlines in Unreal Engine 5.7.</span><span lang="zh-CN">在 Unity URP 14 中处理面部明暗、发丝与金饰，在 UE5.7 中扩展延迟着色模型与 RDG 描边。</span></p>
   <figure class="bay-video">
-    <video controls preload="none" playsinline poster="assets/rendering/bay-portrait.jpg" aria-label="Lantern Bay" data-zh-aria-label="灯湾"><source src="videos/lantern-bay.mp4" type="video/mp4"></video>
-    <figcaption><span lang="en">Lantern Bay · Unity URP</span><span lang="zh-CN">灯湾 · Unity URP</span>　·　<span lang="en">30 s of gameplay capture. The moving key light is independent of the sunset. The six-step breakdown starts at 00:11.</span><span lang="zh-CN">30 秒实机录制。角色主光独立于落日运动，00:11 起展示同机位的六步着色。</span></figcaption>
+    <div class="bay-screen">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/elysia/cover.jpg" aria-label="Lantern Bay · Unity URP" data-zh-aria-label="灯湾 · Unity URP"><source src="videos/elysia-bay.mp4" type="video/mp4"></video>
+      <button class="bay-start" type="button" hidden aria-label="Play Lantern Bay" data-zh-aria-label="播放灯湾">
+        <span class="bay-start-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z"/></svg><span lang="en">Play Lantern Bay</span><span lang="zh-CN">播放灯湾</span></span>
+      </button>
+    </div>
+    <figcaption>
+      <span><span lang="en">Lantern Bay · Unity URP</span><span lang="zh-CN">灯湾 · Unity URP</span> · 1080p / 30 s</span>
+      <span class="bay-cues"><button type="button" data-jump-time="5"><time datetime="PT5S">00:05</time> <span lang="en">Portrait</span><span lang="zh-CN">近景扫光</span></button>
+        <button type="button" data-jump-time="11"><time datetime="PT11S">00:11</time> <span lang="en">Breakdown</span><span lang="zh-CN">逐层着色</span></button>
+        <button type="button" data-jump-time="20"><time datetime="PT20S">00:20</time> <span lang="en">Orbit</span><span lang="zh-CN">环绕特写</span></button></span>
+    </figcaption>
   </figure>
+  <section class="chapter toon-light" id="lighting">
+    <div class="light-copy">
+      <h2><span lang="en">Shaping the cheek and nose</span><span lang="zh-CN">面部 SDF 与独立鼻影</span></h2>
+      <p><span lang="en">On Arisa, I baked 16 light directions into one angle map and mirrored the UVs for the other side. On Elysia, the nose has its own UV island. Mirroring the lookup would sample another part of the face.</span><span lang="zh-CN">在早期的 Arisa 模型上，我用 16 个光向的遮罩烘焙面部转暗角，来光换边时翻转 UV。换成 Elysia 后，鼻尖独占一个 UV 岛，翻转后会采到别处。</span></p>
+      <p><span lang="en">I shape the light boundary around the eye sockets, cheeks and jaw. R and G store the two angles at which each point falls into shadow. B and A control the nose separately, leaving a triangle of light under the eye.</span><span lang="zh-CN">我按眼窝、颧部和下颌的位置设计明暗线，把左右来光的转暗角分别烘进同一纹素的 R、G 通道。B、A 单独控制两侧鼻影，让眼下保留一块亮区的同时，鼻影能从鼻尖向外展开。</span></p>
+    </div>
+    <div class="light-lab">
+      <div class="shots light-takes" aria-live="polite">
+        <figure data-angle-view="0" hidden><a class="zoom-in" href="assets/rendering/elysia/light-m72.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-m72.webp" alt="Key light at −72° · The nose shadow opens to the left of the image." data-zh-alt="主光 −72° · 鼻影沿画面左侧展开，左脸外缘逐渐转暗。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The nose shadow opens to the left of the image.</span><span lang="zh-CN">鼻影沿画面左侧展开，左脸外缘逐渐转暗。</span></figcaption></figure>
+        <figure data-angle-view="1" hidden><a class="zoom-in" href="assets/rendering/elysia/light-m45.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-m45.webp" alt="Key light at −45° · The nose shadow contracts as the light moves forward." data-zh-alt="主光 −45° · 主光靠近正面，鼻影向鼻尖收拢。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The nose shadow contracts as the light moves forward.</span><span lang="zh-CN">主光靠近正面，鼻影向鼻尖收拢。</span></figcaption></figure>
+        <figure data-angle-view="2" hidden><a class="zoom-in" href="assets/rendering/elysia/light-0.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-0.webp" alt="Key light at 0° · Front light clears the nose shadow." data-zh-alt="主光 0° · 正面来光，鼻侧的暗三角收起。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Front light clears the nose shadow.</span><span lang="zh-CN">正面来光，鼻侧的暗三角收起。</span></figcaption></figure>
+        <figure data-angle-view="3" hidden><a class="zoom-in" href="assets/rendering/elysia/light-45.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-45.webp" alt="Key light at +45° · The nose shadow reappears on the opposite side." data-zh-alt="主光 +45° · 光线换边，暗三角在鼻尖另一侧出现。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The nose shadow reappears on the opposite side.</span><span lang="zh-CN">光线换边，暗三角在鼻尖另一侧出现。</span></figcaption></figure>
+        <figure data-angle-view="4" hidden><a class="zoom-in" href="assets/rendering/elysia/light-72.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-72.webp" alt="Key light at +72° · The shadow reaches the outer cheek on the right." data-zh-alt="主光 +72° · 画面右侧脸颊开始转暗，鼻影也随之展开。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The shadow reaches the outer cheek on the right.</span><span lang="zh-CN">画面右侧脸颊开始转暗，鼻影也随之展开。</span></figcaption></figure>
+        <figure data-angle-view="5"><a class="zoom-in" href="assets/rendering/elysia/light-88.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/light-88.webp" alt="Key light at +88° · A triangle of light remains beneath the eye on the right." data-zh-alt="主光 +88° · 画面右眼下方仍有一块亮三角，鼻侧保留独立的暗三角。"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">A triangle of light remains beneath the eye on the right.</span><span lang="zh-CN">画面右眼下方仍有一块亮三角，鼻侧保留独立的暗三角。</span></figcaption></figure>
+      </div>
+      <div class="toon-angles" role="group" aria-label="Key light angle" data-zh-aria-label="主光水平角">
+        <button type="button" data-angle="0" aria-pressed="false">−72°</button>
+        <button type="button" data-angle="1" aria-pressed="false">−45°</button>
+        <button type="button" data-angle="2" aria-pressed="false">0°</button>
+        <button type="button" data-angle="3" aria-pressed="false">+45°</button>
+        <button type="button" data-angle="4" aria-pressed="false">+72°</button>
+        <button type="button" data-angle="5" aria-pressed="true">+88°</button>
+      </div>
+    </div>
+  </section>
   <section class="chapter bay-steps" id="layers">
     <h2><span lang="en">From base color to final lighting</span><span lang="zh-CN">从基础色到最终光照</span></h2>
     <div class="bay-options" role="group" aria-label="Shading layers" data-zh-aria-label="着色分层">
@@ -60,30 +104,82 @@
 <button type="button" data-step-id="5" aria-pressed="true"><b>06</b><span lang="en">Final</span><span lang="zh-CN">最终光照</span></button>
     </div>
     <div class="bay-panels" aria-live="polite">
-<figure data-panel-id="0" hidden><a class="zoom-in" href="assets/rendering/bay-layer0.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer0.jpg" alt="Base color" data-zh-alt="基础色"></a><figcaption><span lang="en">The original albedo and eye decals. Compare every step at the same pose and exposure.</span><span lang="zh-CN">基础色与眼部贴片。六张图共用机位、姿势和曝光。</span></figcaption></figure>
-<figure data-panel-id="1" hidden><a class="zoom-in" href="assets/rendering/bay-layer1.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer1.jpg" alt="Face SDF" data-zh-alt="面部 SDF"></a><figcaption><span lang="en">The head-relative light angle drives the face threshold. Hair and clothing use a two-tone half-Lambert response.</span><span lang="zh-CN">在头部局部空间比较光照角与面部阈值。发丝和衣物暂用半兰伯特光照分成明暗两档。</span></figcaption></figure>
-<figure data-panel-id="2" hidden><a class="zoom-in" href="assets/rendering/bay-layer2.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer2.jpg" alt="ILM bias" data-zh-alt="ILM 偏移"></a><figcaption><span lang="en">The green channel offsets the shadow threshold on non-face materials. Look at the collar and the folds of the vest.</span><span lang="zh-CN">用 ILM 绿通道调整非面部材质的明暗分界。对比衣领与背心褶皱处的暗部。</span></figcaption></figure>
-<figure data-panel-id="3" hidden><a class="zoom-in" href="assets/rendering/bay-layer3.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer3.jpg" alt="Ramp" data-zh-alt="Ramp 色阶"></a><figcaption><span lang="en">The lighting term selects a column in the ramp atlas. Materials can use a fixed row or select one with ILM alpha.</span><span lang="zh-CN">用明暗值查找 Ramp 图集的横坐标。材质可指定固定行，也可通过 ILM 的透明通道选行。</span></figcaption></figure>
-<figure data-panel-id="4" hidden><a class="zoom-in" href="assets/rendering/bay-layer4.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer4.jpg" alt="Outline" data-zh-alt="外扩描边"></a><figcaption><span lang="en">An inverted hull extrudes along smoothed normals. Compare the jawline and shoulders with the previous step.</span><span lang="zh-CN">沿烘焙的平滑法线外扩背面，对比下颌与双肩的轮廓。</span></figcaption></figure>
-<figure data-panel-id="5" ><a class="zoom-in" href="assets/rendering/bay-layer5.jpg"><img loading="lazy" width="1920" src="assets/rendering/bay-layer5.jpg" alt="Final" data-zh-alt="最终光照"></a><figcaption><span lang="en">The complete shader adds scene and fringe shadows, ambient fill, specular highlights and a warm depth rim.</span><span lang="zh-CN">回到完整着色，加入场景阴影、刘海投影、环境补光、高光与暖色深度边缘光。</span></figcaption></figure>
+      <figure data-panel-id="0" hidden><a class="zoom-in" href="assets/rendering/elysia/layer-0.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-0.webp" alt="Base color" data-zh-alt="基础色"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">I removed large painted shadows from the base textures so that a moving light would not leave a second shadow under the bangs.</span><span lang="zh-CN">先减弱原贴图里的大块明暗，并清掉额头上的固定刘海影。光线移动时，额头上只留下实时投影。</span></figcaption></figure>
+      <figure data-panel-id="1" hidden><a class="zoom-in" href="assets/rendering/elysia/layer-1.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-1.webp" alt="Face SDF" data-zh-alt="面部 SDF"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The face uses the light angle in head space. The nose has its own shadow shape. Hair and clothing start with two bands of diffuse light.</span><span lang="zh-CN">脸部按头部空间的光照角度分色，鼻影单独着色。头发和衣服先用半兰伯特光照分成明暗两档。</span></figcaption></figure>
+      <figure data-panel-id="2" hidden><a class="zoom-in" href="assets/rendering/elysia/layer-2.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-2.webp" alt="ILM bias" data-zh-alt="ILM 偏移"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The green channel shifts the light boundary on hair and clothing. Look at the folds beneath the cape and around the collar.</span><span lang="zh-CN">用 ILM 绿通道移动发丝和服装上的明暗线。对比披肩下方和领口的暗部。</span></figcaption></figure>
+      <figure data-panel-id="3" hidden><a class="zoom-in" href="assets/rendering/elysia/layer-3.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-3.webp" alt="Ramp" data-zh-alt="Ramp 色阶"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Cloth, metal and hair use different rows of the ramp atlas. The face uses two skin tones so that the deepest ramp color never covers the cheek.</span><span lang="zh-CN">布料、金属和头发各自查找 Ramp 色阶。脸部单独用亮暗双色，避开最深一档阴影色。</span></figcaption></figure>
+      <figure data-panel-id="4" hidden><a class="zoom-in" href="assets/rendering/elysia/layer-4.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-4.webp" alt="Outline" data-zh-alt="外扩描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The back faces expand along baked smooth normals. Look at the contour of the hair and shoulders.</span><span lang="zh-CN">沿烘焙的平滑法线外扩背面，观察发梢与双肩的轮廓。</span></figcaption></figure>
+      <figure data-panel-id="5"><a class="zoom-in" href="assets/rendering/elysia/layer-5.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/layer-5.webp" alt="Final" data-zh-alt="最终光照"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">The final pass adds fringe shadows on the forehead, highlights on hair and metal, ambient fill and cast shadows on the outfit.</span><span lang="zh-CN">加入额头上的刘海投影、发丝和金饰高光、环境补光，以及服装接收的投影。</span></figcaption></figure>
+    </div>
+    <div class="shots s3 toon-maps">
+      <figure><a class="zoom-in" href="assets/rendering/elysia/map-0.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/map-0.webp" alt="Face threshold · R channel" data-zh-alt="面部转暗角 · R 通道"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Face threshold · R channel</span><span lang="zh-CN">面部转暗角 · R 通道</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/rendering/elysia/map-1.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/map-1.webp" alt="Shadow bias · ILM green × 2" data-zh-alt="阴影偏移 · ILM 绿通道 × 2"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Shadow bias · ILM green × 2</span><span lang="zh-CN">阴影偏移 · ILM 绿通道 × 2</span></figcaption></figure>
+      <figure><a class="zoom-in" href="assets/rendering/elysia/map-2.webp"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/map-2.webp" alt="Ramp row IDs · false color" data-zh-alt="Ramp 行号 · 伪彩色"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Ramp row IDs · false color</span><span lang="zh-CN">Ramp 行号 · 伪彩色</span></figcaption></figure>
     </div>
   </section>
-  <div class="shots s3">
-    <figure><a class="zoom-in" href="assets/rendering/bay-map0.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-map0.jpg" alt="Face SDF threshold" data-zh-alt="面部 SDF 阈值"></a><figcaption><span lang="en">Face SDF threshold</span><span lang="zh-CN">面部 SDF 阈值</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/bay-map1.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-map1.jpg" alt="ILM green channel × 2" data-zh-alt="ILM 绿通道放大两倍"></a><figcaption><span lang="en">ILM green channel × 2</span><span lang="zh-CN">ILM 绿通道放大两倍</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/bay-map2.jpg"><img loading="lazy" width="1920" height="1080" src="assets/rendering/bay-map2.jpg" alt="Ramp row IDs" data-zh-alt="Ramp 行号伪彩色"></a><figcaption><span lang="en">Ramp row IDs</span><span lang="zh-CN">Ramp 行号伪彩色</span></figcaption></figure>
-  </div>
-  <section class="chapter"><h2><span lang="en">Two engines, two approaches</span><span lang="zh-CN">两套管线的实现对比</span></h2>
-    <p><span lang="en">Unity handles the face SDF and hair lighting in the forward pass. The UE5 build focuses on a custom deferred shading model and RDG outlines. The draw counts above refer to the original Unity character test with one shadow cascade, excluding the new environment.</span><span lang="zh-CN">Unity 版在前向管线中处理面部 SDF 和发丝高光，UE5 版展示自定义延迟着色模型和 RDG 描边。上方绘制次数沿用 Unity 原始单级联角色测试，不包含灯湾环境。</span></p>
-  <div class="reel clips2"><figure><video controls preload="none" playsinline poster="assets/rendering/toon-full.jpg" aria-label="Unity · Face shading and effects" data-zh-aria-label="Unity · 面部着色与特效"><source src="videos/toon-unity.mp4" type="video/mp4"></video>
-      <figcaption><span lang="en">Unity · Face shading and effects</span><span lang="zh-CN">Unity · 面部着色与特效</span></figcaption></figure><figure><video controls preload="none" playsinline poster="assets/rendering/toon-ue-poster.jpg" aria-label="UE5 · Shading model and outlines" data-zh-aria-label="UE5 · 着色模型与描边"><source src="videos/toon-ue5.mp4" type="video/mp4"></video>
-      <figcaption><span lang="en">UE5 · Shading model and outlines</span><span lang="zh-CN">UE5 · 着色模型与描边</span></figcaption></figure></div>
+  <section class="chapter" id="compare">
+    <h2><span lang="en">Same camera, different shading</span><span lang="zh-CN">同机位效果对照</span></h2>
+    <div class="toon-lab">
+      <div class="toon-choices" role="group" aria-label="Choose a rendering comparison" data-zh-aria-label="选择对照项">
+        <button type="button" data-pair="0" aria-pressed="true"><span lang="en">Face SDF</span><span lang="zh-CN">面部 SDF</span></button>
+        <button type="button" data-pair="1" aria-pressed="false"><span lang="en">Fringe</span><span lang="zh-CN">刘海投影</span></button>
+        <button type="button" data-pair="2" aria-pressed="false"><span lang="en">Brows</span><span lang="zh-CN">透眉</span></button>
+        <button type="button" data-pair="3" aria-pressed="false"><span lang="en">Outlines</span><span lang="zh-CN">外扩描边</span></button>
+        <button type="button" data-pair="4" aria-pressed="false"><span lang="en">Outfit</span><span lang="zh-CN">服装材质</span></button>
+      </div>
+      <div class="toon-wipe">
+        <div data-pair-view="0">
+          <img class="wipe-base" loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/normal.webp" alt="Face SDF · Normals" data-zh-alt="面部 SDF · 法线分色">
+          <span class="wipe-result"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/threshold.webp" alt="Face SDF · Face SDF" data-zh-alt="面部 SDF · 面部 SDF"></span>
+          <span class="wipe-label"><span lang="en">Normals</span><span lang="zh-CN">法线分色</span></span><span class="wipe-label after"><span lang="en">Face SDF</span><span lang="zh-CN">面部 SDF</span></span>
+        </div>
+        <div data-pair-view="1" hidden>
+          <img class="wipe-base" loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/fringe-off.webp" alt="Fringe shadow · Off" data-zh-alt="刘海投影 · 关闭">
+          <span class="wipe-result"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/fringe-on.webp" alt="Fringe shadow · On" data-zh-alt="刘海投影 · 开启"></span>
+          <span class="wipe-label"><span lang="en">Off</span><span lang="zh-CN">关闭</span></span><span class="wipe-label after"><span lang="en">On</span><span lang="zh-CN">开启</span></span>
+        </div>
+        <div data-pair-view="2" hidden>
+          <img class="wipe-base" loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/brows-off.webp" alt="Brows · Off" data-zh-alt="透眉 · 关闭">
+          <span class="wipe-result"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/brows-on.webp" alt="Brows · On" data-zh-alt="透眉 · 开启"></span>
+          <span class="wipe-label"><span lang="en">Off</span><span lang="zh-CN">关闭</span></span><span class="wipe-label after"><span lang="en">On</span><span lang="zh-CN">开启</span></span>
+        </div>
+        <div data-pair-view="3" hidden>
+          <img class="wipe-base" loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/outline-off.webp" alt="Outlines · Off" data-zh-alt="外扩描边 · 关闭">
+          <span class="wipe-result"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/outline-on.webp" alt="Outlines · On" data-zh-alt="外扩描边 · 开启"></span>
+          <span class="wipe-label"><span lang="en">Off</span><span lang="zh-CN">关闭</span></span><span class="wipe-label after"><span lang="en">On</span><span lang="zh-CN">开启</span></span>
+        </div>
+        <div data-pair-view="4" hidden>
+          <img class="wipe-base" loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/cloth-off.webp" alt="Outfit · Base shading" data-zh-alt="服装材质 · 基础着色">
+          <span class="wipe-result"><img loading="lazy" width="1920" height="1080" src="assets/rendering/elysia/cloth-on.webp" alt="Outfit · Full materials" data-zh-alt="服装材质 · 材质分区"></span>
+          <span class="wipe-label"><span lang="en">Base shading</span><span lang="zh-CN">基础着色</span></span><span class="wipe-label after"><span lang="en">Full materials</span><span lang="zh-CN">材质分区</span></span>
+        </div>
+        <div class="wipe-rule" aria-hidden="true"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14-6 6 6 6m10-12 6 6-6 6"/></svg></div>
+        <input type="range" min="0" max="100" value="46" aria-label="Before and after split" data-zh-aria-label="左右图分界位置">
+      </div>
+      <div class="pair-caption" aria-live="polite">
+        <p data-pair-note="0"><span lang="en">With the light at 70°, the nose and lip normals break the shadow into small patches. The angle map lets one continuous edge travel across the cheek.</span><span lang="zh-CN">光源转到 70°，鼻翼和嘴角的法线让阴影碎成小块。改用面部阈值图后，明暗线能连续扫过脸颊。</span></p>
+        <p data-pair-note="1" hidden><span lang="en">I render the nearest bangs into a screen-space depth texture. To shade the forehead, I offset the lookup toward the light and test the hair against the original face depth.</span><span lang="zh-CN">单独记录离相机最近的前发深度。把脸部点沿光向偏移约 2 厘米，投影到屏幕查找头发，再和原脸部深度比较。只有靠近额头的前发才会投影。</span></p>
+        <p data-pair-note="2" hidden><span lang="en">A stencil mask selects the bangs. A depth test picks out just the hidden eyebrows and lashes for a translucent second pass that fades at side angles.</span><span lang="zh-CN">用模板标出前发区域，深度测试只放行被遮挡的眉睫。将这部分半透明叠回，转向侧脸时逐渐淡出，保留正面的表情。</span></p>
+        <p data-pair-note="3" hidden><span lang="en">I extrude an inverted hull along baked smooth normals so the outline stays connected across hard edges and UV seams. The face gets a finer line than the hair.</span><span lang="zh-CN">用烘焙的平滑方向外扩背面，减少硬边和 UV 接缝处的断线。脸部的线比头发更细，保留下颌轮廓。</span></p>
+        <p data-pair-note="4" hidden><span lang="en">The right side adds ILM bias, material-specific ramps and highlights. A point-sampled ID texture separates gold from cloth. Each mip keeps the most common original ID, so filtering cannot invent a material between them.</span><span lang="zh-CN">右侧开启 ILM 偏移、材质分区和高光。服装用独立的 R8 图存行号，点采样读取，每级 Mip 选原图覆盖最多的编号。这样布料金边不会混出第三种材质，金饰还能单独查 MatCap。</span></p>
+        <span class="wipe-help"><span lang="en">Drag across the image or use the arrow keys.</span><span lang="zh-CN">左右拖动分界线，或选中后用方向键微调。</span></span>
+      </div>
+    </div>
   </section>
-  <section class="chapter"><h2><span lang="en">Controlling face shadows</span><span lang="zh-CN">用 SDF 控制面部阴影</span></h2>
-    <p><span lang="en">Lighting the face directly from mesh normals breaks the shadow into small patches around the nose and mouth. Masks from 16 light directions are baked into a face SDF threshold map. Comparing the light angle against this map gives a clean, continuous shadow edge.</span><span lang="zh-CN">直接使用模型法线会让鼻翼和嘴角出现零碎阴影。将 16 个光照角度的遮罩烘焙为面部 SDF 阈值图，再用光照角度判断明暗，让阴影边界随光源平滑移动。</span></p>
-    <div class="shots s2"><figure><a class="zoom-in" href="assets/rendering/toon-face-ndotl.jpg"><img loading="lazy" width="512" height="483" src="assets/rendering/toon-face-ndotl.jpg" alt="Normal-based lighting" data-zh-alt="法线光照"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Normal-based lighting</span><span lang="zh-CN">法线光照</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-face-sdf.jpg"><img loading="lazy" width="512" height="483" src="assets/rendering/toon-face-sdf.jpg" alt="SDF face shadow" data-zh-alt="面部 SDF 阴影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">SDF face shadow</span><span lang="zh-CN">面部 SDF 阴影</span></figcaption></figure></div>
-  </section><section class="chapter"><h2><span lang="en">Hair and outlines in Unity</span><span lang="zh-CN">Unity 中的刘海投影与描边</span></h2>
-    <p><span lang="en">A screen-space depth test projects the fringe onto the face. A stencil test keeps the eyebrows visible through the hair. Baking smoothed normals into the mesh keeps the inverted hull together along hard edges.</span><span lang="zh-CN">通过屏幕空间深度判断实现刘海投影，用模板测试让眉毛透过头发可见。将平滑法线烘焙进网格，避免反向外壳描边在硬边处开裂。</span></p>
-    <div class="shots s4"><figure><a class="zoom-in" href="assets/rendering/toon-hair-off.jpg"><img loading="lazy" width="780" height="720" src="assets/rendering/toon-hair-off.jpg" alt="Hair shadow off" data-zh-alt="关闭刘海投影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Hair shadow off</span><span lang="zh-CN">关闭刘海投影</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-hair-on.jpg"><img loading="lazy" width="780" height="720" src="assets/rendering/toon-hair-on.jpg" alt="Hair shadow on" data-zh-alt="开启刘海投影"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Hair shadow on</span><span lang="zh-CN">开启刘海投影</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-outline-off.jpg"><img loading="lazy" width="720" height="720" src="assets/rendering/toon-outline-off.jpg" alt="Outline off" data-zh-alt="关闭描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Outline off</span><span lang="zh-CN">关闭描边</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-outline-on.jpg"><img loading="lazy" width="720" height="720" src="assets/rendering/toon-outline-on.jpg" alt="Outline on" data-zh-alt="开启描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Outline on</span><span lang="zh-CN">开启描边</span></figcaption></figure></div>
-  </section><section class="chapter"><h2><span lang="en">Extending the UE5 deferred renderer</span><span lang="zh-CN">扩展 UE5 延迟渲染管线</span></h2>
+  <section class="chapter" id="ue5">
+    <h2><span lang="en">Unity and Unreal in motion</span><span lang="zh-CN">Unity 与 UE5 实机演示</span></h2>
+    <p><span lang="en">In Unity, the iris shifts with the view while its rim stays fixed. Two Kajiya–Kay highlights follow the strands, with a texture breaking up the bands and backlight picking out the tips.</span><span lang="zh-CN">在 Unity 中，虹膜随视角轻微偏移，边缘保持固定。我用贴图打断沿发丝分布的两层 Kajiya–Kay 高光，逆光时再给发梢加上暖色透光。</span></p>
+    <div class="reel clips2">
+      <figure><video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/elysia/expression.webp" aria-label="Light and expression · Unity URP" data-zh-aria-label="扫光与表情 · Unity URP"><source src="videos/elysia-portrait.mp4" type="video/mp4"></video>
+        <figcaption><span lang="en">Unity URP · Elysia. Iris highlights follow the light and camera. The upper lashes follow the eyelids through each blink.</span><span lang="zh-CN">Unity URP · Elysia。虹膜高光随光向与视角移动，新增的上睫毛在眨眼时跟随眼睑变形。</span></figcaption>
+      </figure>
+      <figure><video controls preload="none" playsinline width="1920" height="1080" poster="assets/rendering/toon-ue-poster.jpg" aria-label="Toon shading · UE5" data-zh-aria-label="着色模型与描边 · UE5"><source src="videos/toon-ue5.mp4" type="video/mp4"></video>
+        <figcaption><span lang="en">UE5.7 · Arisa. A custom Toon shading model in the deferred renderer with a separate RDG outline pass.</span><span lang="zh-CN">UE5.7 · Arisa。延迟渲染管线中的 Toon 着色模型与独立的 RDG 描边。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="chapter">
+    <h2><span lang="en">Extending the UE5 deferred renderer</span><span lang="zh-CN">扩展 UE5 延迟渲染管线</span></h2>
     <p><span lang="en">The Toon material writes shadow tint and transition width into the GBuffer. The deferred lighting pass reads these parameters to shade the character under engine lights and shadows. A separate RDG compute pass detects edges using depth, normals and shading model ID.</span><span lang="zh-CN">Toon 材质将阴影色与明暗过渡宽度写入 GBuffer，延迟光照阶段读取参数并计算卡通明暗，沿用引擎光源与阴影。独立的 RDG 计算着色器读取深度、法线和着色模型 ID 来提取描边。</span></p>
     <div class="shots s3"><figure><a class="zoom-in" href="assets/rendering/toon-ue-lit.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-lit.jpg" alt="Default Lit" data-zh-alt="Default Lit"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption>Default Lit</figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-model.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-model.jpg" alt="Toon shading model" data-zh-alt="Toon 着色模型"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon shading model</span><span lang="zh-CN">Toon 着色模型</span></figcaption></figure><figure><a class="zoom-in" href="assets/rendering/toon-ue-outline.jpg"><img loading="lazy" width="800" height="1080" src="assets/rendering/toon-ue-outline.jpg" alt="Toon + RDG outline" data-zh-alt="Toon 与 RDG 描边"><svg class="icon zoom" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></a><figcaption><span lang="en">Toon + RDG outline</span><span lang="zh-CN">Toon 与 RDG 描边</span></figcaption></figure></div>
   </section><section class="chapter"><h2><span lang="en">Is tile classification worth it?</span><span lang="zh-CN">分块筛选能让描边更快吗？</span></h2>
@@ -93,7 +189,11 @@
       <tbody><tr><td><span lang="en">Copy + pixel shader</span><span lang="zh-CN">拷贝与像素着色器</span></td><td>0.371 ms</td></tr><tr><td><span lang="en">Compute shader (used)</span><span lang="zh-CN">计算着色器（采用）</span></td><td>0.183 ms</td></tr><tr><td><span lang="en">Tiles + indirect dispatch</span><span lang="zh-CN">分块筛选与间接调度</span></td><td>0.256 ms</td></tr></tbody>
     </table></div>
   </section>
-  <div class="reading-links"><span lang="en">Character model</span><span lang="zh-CN">角色模型</span> <a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> alex94i60 · CC Attribution</div>
+  <section class="toon-credit">
+    <h2><span lang="en">Models and animation</span><span lang="zh-CN">模型与动作来源</span></h2>
+    <p><a href="https://www.artstation.com/marketplace/p/POPJ9/elysia-beginner-warrior" target="_blank" rel="noopener noreferrer">Elysia – Beginner Warrior <svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · LessaB3D<br><span lang="en">Unity model. I adapted the meshes and materials for the lighting study.</span><span lang="zh-CN">Unity 展示模型。针对角色渲染调整了网格和材质。</span></p>
+    <p><a href="https://sketchfab.com/3d-models/anime-characterarisa-free-unity-3d-284317925844496994d76ef4ea6024b6" target="_blank" rel="noopener noreferrer">Arisa<svg class="icon go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · alex94i60 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br><span lang="en">UE5 model and source of the Unity body animations. The walk cycle and character materials were modified.</span><span lang="zh-CN">UE5 展示模型及 Unity 角色身体动作来源。调整了行走动作和角色材质。</span></p>
+  </section>
   <a class="next-case" href="gpu-driven-rendering.html"><span><span lang="en">Next project</span><span lang="zh-CN">下一个项目</span></span><strong><span lang="en">GPU-Driven Rendering</span><span lang="zh-CN">GPU 驱动渲染</span></strong><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 </main>
 <footer class="wrap">
